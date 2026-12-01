@@ -2,6 +2,7 @@
 // bank's own pages itself, and answers with the number, the exact quote and the page. It never gets OpenWallet's value,
 // quote or source, and openwallet.vn is blocked for its search and fetch tools.
 import Anthropic from '@anthropic-ai/sdk';
+import {CRITERIA} from './criteria.js';
 
 export const MODEL = 'claude-haiku-5-5';
 const PRICE = {in: 0.10, out: 0.50, search: 0.01}; // $ per 1M tokens; $ per web search
@@ -15,6 +16,7 @@ const SYSTEM = [
     'Answer in the JSON shape the user asks for; for one fact: {"value": <number or null>, "quote": "<exact text copied from the document that states it>", "url": "<the document>"}.',
     'value is null when the bank\'s documents do not state it. Never guess, never round, never use comparison sites or news.',
     'Write amounts as plain numbers: 800.000 VND is 800000; 2,27% is 2.27.',
+    CRITERIA,
 ].join(' ');
 
 export async function answer(client: Anthropic, question: string, site: string | undefined): Promise<Answer> {

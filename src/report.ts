@@ -32,6 +32,16 @@ function main() {
     const run = JSON.parse(fs.readFileSync(file, 'utf8'));
     const discord = process.env.OWALSKI_DISCORD_WEBHOOK;
     for (const c of run.checks) {
+        // A filed finding that a later tiebreak sides against (openwallet.vn was right): close it, saying why.
+        if (c.reported && !c.reported.closed && c.tiebreak?.winner === 'openwallet') {
+            const n = c.reported.url.split('/').pop();
+            const note = `Owalski đã phân xử lại theo tiêu chí kiểm toán mới (biểu phí được ưu tiên hơn trang giới thiệu thẻ; phí áp dụng cho khách hàng thông thường). `
+                + `Kết quả: số trên OpenWallet đúng ("${c.tiebreak.quote ?? ''}"). Đề xuất này là báo động nhầm và được tính vào thẻ điểm của Owalski, không phải lỗi dữ liệu của OpenWallet.`;
+            execFileSync('gh', ['issue', 'close', n, '--comment', note], {encoding: 'utf8'});
+            c.reported.closed = {at: new Date().toISOString(), reason: 'false alarm'};
+            console.log(`closed ${c.reported.url} (false alarm)`);
+            continue;
+        }
         if (c.planted || c.reported || c.tiebreak?.winner !== 'bank') continue;
         const title = `[Đề xuất sửa] ${c.card}: ${c.field}`;
         const url = execFileSync('gh', ['issue', 'create', '--title', title, '--label', LABEL, '--body', issueBody(c, file)], {encoding: 'utf8'}).trim();

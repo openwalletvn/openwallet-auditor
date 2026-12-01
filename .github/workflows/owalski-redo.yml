@@ -1,0 +1,41 @@
+# Decide named checks again (e.g. after the audit criteria changed), then close any finding that no longer holds and
+# update the scorecard. The earlier decision stays in the trace (tiebreak_history).
+name: owalski-redo
+
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: 'Run file, e.g. runs/2026-12-01-week-2.json'
+        required: true
+      checks:
+        description: 'card:field,card:field'
+        required: true
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  redo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run audit:tiebreak -- "${{ inputs.run }}" --redo "${{ inputs.checks }}"
+      - run: npm run audit:report -- "${{ inputs.run }}"
+      - run: npm run audit:scorecard
+      - name: Commit
+        run: |
+          git config user.name "Owalski"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add runs results
+          git diff --cached --quiet || { git commit -q -m "audit: decided again under the audit criteria"; git pull --rebase -q; git push -q; }

@@ -23,6 +23,16 @@ The method follows standard data-audit practice: double data entry, source data 
 
 Every real check, per card and latest first, is in [`results/checks.json`](results/checks.json) (openwallet.vn shows it on each card's page). Every run's trace is in [`runs/`](runs): the seed, the model, every question, every page fetched, the answer and quote, the comparison, and which checks were planted.
 
+## Audit criteria
+
+When the bank's own documents disagree, Owalski counts them in this order (the answering step and the tiebreak both use these rules word for word, `src/criteria.ts`):
+
+1. The fee schedule ("biểu phí") wins over the card page.
+2. When a fee depends on the customer group (for example priority customers "KHUT" against everyone else), the fee is the standard customer's.
+3. A promotion or a waiver condition ("miễn phí năm đầu", fee refunded after some spending) doesn't change the fee itself.
+
+These were added on 2026-12-01, after Owalski's first two findings ([#1](https://github.com/openwalletvn/openwallet-auditor/issues/1), [#2](https://github.com/openwalletvn/openwallet-auditor/issues/2)) trusted a card page's "Miễn phí thường niên" over the fee schedule's "KHUT: Miễn phí | KH khác: 200.000 VND/năm". Both were decided again under these criteria; the earlier decision stays in the trace.
+
 ## Scorecards
 
 [`results/SCORECARD.md`](results/SCORECARD.md) (data in `results/scorecard.json`) has two parts:

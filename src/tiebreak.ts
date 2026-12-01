@@ -1,4 +1,6 @@
-// O5: settle each "differ" of the latest weekly run. A fresh Claude Sonnet call gets two answers as "A" and "B"
+// O5: settle each "differ" of the latest weekly run.
+//   npm run audit:tiebreak -- <run file> --redo card:field,card:field   decide named checks again (e.g. after the audit
+//   criteria changed); the earlier decision stays in the check's tiebreak_history, nothing is deleted. A fresh Claude Sonnet call gets two answers as "A" and "B"
 // (which one is openwallet.vn's is decided by a coin flip and not told), the pages behind them, and reads them itself.
 // Planted checks are settled without a call: their "shown" value is known to be wrong.
 //
@@ -6,6 +8,7 @@
 import fs from 'node:fs';
 import Anthropic from '@anthropic-ai/sdk';
 import {mcp} from './public.js';
+import {CRITERIA} from './criteria.js';
 import {rng} from './sample.js';
 import {acquireLock, releaseLock} from './run.js';
 
@@ -21,7 +24,9 @@ export function latestRun(): string {
 }
 
 async function main() {
-    const file = process.argv[2] ?? latestRun();
+    const args = process.argv.slice(2);
+    const file = args.find(a => a.endsWith('.json')) ?? latestRun();
+    const redo = new Set(args.includes('--redo') ? args[args.indexOf('--redo') + 1].split(',') : []);
     acquireLock('tiebreak');
     try {
         const run = JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -29,6 +34,10 @@ async function main() {
         const coin = rng(run.seed ^ 0x71e);
         let cost = 0;
         for (const c of run.checks) {
+            if (redo.has(`${c.card}:${c.field}`) && c.tiebreak) {
+                c.tiebreak_history = [...(c.tiebreak_history ?? []), {...c.tiebreak, replaced_at: new Date().toISOString(), why: 'audit criteria added'}];
+                delete c.tiebreak;
+            }
             if (c.verdict !== 'differ' || c.tiebreak) continue;
             if (c.planted) { c.tiebreak = {winner: 'bank', planted: true}; continue; }
             // OpenWallet's side, with its quote and source: the tie-breaker may read both pages.
@@ -42,7 +51,7 @@ async function main() {
                 model: MODEL, max_tokens: 4000,
                 system: 'You settle a disagreement about one fact of a Vietnamese bank card. Read the bank\'s own current pages '
                     + '(fetch the URLs given, or search the bank\'s site). Reply with JSON only: {"correct": "A" | "B" | "neither", '
-                    + '"value": <number the bank states now, or null>, "quote": "<exact text>", "url": "<page>"}.',
+                    + '"value": <number the bank states now, or null>, "quote": "<exact text>", "url": "<page>"}. ' + CRITERIA,
                 tools: [{type: 'web_fetch_20250910', name: 'web_fetch', max_uses: 4, blocked_domains: ['openwallet.vn']},
                     {type: 'web_search_20250305', name: 'web_search', max_uses: 2, blocked_domains: ['openwallet.vn']}] as any,
                 messages: [{role: 'user', content: `${c.question}\n\nAnswer A: ${JSON.stringify(A)}\nAnswer B: ${JSON.stringify(B)}\nThe bank's website: ${c.site}`}],
