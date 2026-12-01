@@ -1,0 +1,57 @@
+# Owalski's weekly audit (plan 028 of OpenWallet, but nothing here is OpenWallet's): sample → blind answers → compare
+# with what openwallet.vn shows (planted errors included) → tiebreak → file findings → scorecard → commit the traces.
+# It reads only public pages: openwallet.vn's sitemap, its public MCP, and the banks' own sites.
+name: owalski
+
+on:
+  schedule:
+    - cron: '0 0 * * 3' # Wednesday 07:00 Vietnam time
+  workflow_dispatch:
+    inputs:
+      n:
+        description: 'Fields to check'
+        default: '25'
+
+concurrency:
+  group: owalski
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      OWALSKI_DISCORD_WEBHOOK: ${{ secrets.OWALSKI_DISCORD_WEBHOOK }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Label for findings
+        run: gh label create de-xuat-sua --color D93F0B --description "Owalski's finding: what openwallet.vn shows differs from the bank's page" 2>/dev/null || true
+      - name: Weekly sample, blind answers, compare
+        run: npm run audit:week -- --n "${{ inputs.n || '25' }}"
+      - name: Tiebreak the disagreements
+        run: npm run audit:tiebreak
+      - name: File findings
+        run: npm run audit:report
+      - name: Scorecard
+        run: |
+          npm run audit:scorecard
+          cat results/SCORECARD.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit the traces and the scorecard
+        if: always()
+        run: |
+          git config user.name "Owalski"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add runs results
+          git diff --cached --quiet || { git commit -q -m "audit: $(date -u +%F)"; git pull --rebase -q; git push -q; }

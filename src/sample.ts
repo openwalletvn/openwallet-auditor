@@ -1,0 +1,38 @@
+// O1: pick this week's fields at random, weighted to fees, rates and cashback. The seed is recorded, so anyone can
+// re-run the pick: same seed + same public cards = same sample.
+import {KINDS, kindOf} from './fields.js';
+
+export interface Pick { card: string; field: string }
+
+/** A small seeded random number generator (mulberry32). */
+export function rng(seed: number) {
+    let a = seed >>> 0;
+    return () => {
+        a = (a + 0x6d2b79f5) >>> 0;
+        let t = a;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+}
+
+/** The seed of a run: the date (YYYY-MM-DD) as a number, written in the run log. */
+export const seedOf = (date: string) => Number(date.replaceAll('-', ''));
+
+/** Weighted pick of `n` (card, field) pairs from the cards given; at most one field per card. */
+export function pick(cards: any[], n: number, seed: number): Pick[] {
+    const pool: {card: string; field: string; w: number}[] = [];
+    for (const c of cards) for (const k of Object.values(KINDS)) for (const field of k.path(c)) pool.push({card: c.id, field, w: k.weight});
+    pool.sort((a, b) => (a.card + a.field).localeCompare(b.card + b.field)); // order independent of fetch order
+    const r = rng(seed), out: Pick[] = [], used = new Set<string>();
+    while (out.length < n && pool.length) {
+        const total = pool.reduce((s, p) => s + p.w, 0);
+        let x = r() * total, i = 0;
+        while ((x -= pool[i].w) > 0) i++;
+        const [p] = pool.splice(i, 1);
+        if (used.has(p.card) || !kindOf(p.field)) continue;
+        used.add(p.card);
+        out.push({card: p.card, field: p.field});
+    }
+    return out;
+}

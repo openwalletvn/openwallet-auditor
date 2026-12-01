@@ -1,0 +1,57 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {KINDS} from './fields.js';
+import {pick, rng, seedOf} from './sample.js';
+import {wilson, scorecard} from './scorecard.js';
+import {plantedValue, same} from './week.js';
+import {issueBody} from './report.js';
+
+const card = (id: string) => ({id, name: id, bank: {id: 'b', name: 'B'}, fees: {annual: {amount: 800000, type: 'currency'}, foreign: {amount: 2.27, type: 'rate'}},
+    interest_rate: {min: 19.5, max: 19.5}, cashback: {rules: [{rate: 0.005, intents: ['all']}, {rate: 0.02, intents: ['dining']}]}});
+
+test('the sample is reproducible from its seed and takes one field per card', () => {
+    const cards = Array.from({length: 40}, (_, i) => card(`c${i}`));
+    const a = pick(cards, 10, seedOf('2026-12-02')), b = pick([...cards].reverse(), 10, seedOf('2026-12-02'));
+    assert.deepEqual(a, b);
+    assert.equal(new Set(a.map(p => p.card)).size, 10);
+});
+
+test('questions never contain the value', () => {
+    const c = card('x');
+    for (const k of Object.values(KINDS)) for (const p of k.path(c)) {
+        const s = k.shown(c, p)!;
+        assert.ok(!k.ask(c, p, s.unit).includes(String(s.value)), p);
+    }
+    assert.deepEqual(KINDS['cashback.rules'].path(c), ['cashback.rules.0']); // a category rule is not one clear question
+});
+
+test('planted values are wrong and comparisons respect units', () => {
+    const r = rng(1);
+    for (const [v, u] of [[800000, 'VND'], [2.27, '%'], [45, 'days'], [0.5, '%']] as const) assert.ok(!same(plantedValue(v, u, r), v, u));
+    assert.ok(same(2.27, 2.2700001, '%'));
+    assert.ok(!same(800000, 800001, 'VND'));
+});
+
+test('scorecard: accuracy with its margin, planted catches, false alarms', () => {
+    const run = {date: '2026-12-02', cost_usd: 0.1, checks: [
+        {card: 'a', bank: 'b', field: 'fees.annual', verdict: 'agree', answer: {value: 1}},
+        {card: 'b', bank: 'b', field: 'fees.annual', verdict: 'differ', tiebreak: {winner: 'bank'}, answer: {value: 2}},
+        {card: 'c', bank: 'b', field: 'fees.annual', verdict: 'differ', tiebreak: {winner: 'openwallet'}, answer: {value: 3}},
+        {card: 'd', bank: 'b', field: 'fees.annual', verdict: 'differ', planted: true, shown: 9, shown_real: 5, answer: {value: 5}},
+        {card: 'e', bank: 'b', field: 'fees.annual', verdict: 'not-found', answer: {value: null}},
+    ]};
+    const s = scorecard([run]);
+    assert.equal(s.data.checked, 3);
+    assert.equal(s.data.wrong, 1);
+    assert.equal(s.auditor.planted_caught, 1);
+    assert.equal(s.auditor.false_alarms, 1);
+    assert.equal(s.auditor.not_found, 1);
+    const w = wilson(98, 100);
+    assert.ok(w.low > 0.92 && w.high < 1);
+});
+
+test('a finding carries the json block Owie reads', () => {
+    const body = issueBody({card: 'x', card_url: 'u', field: 'fees.annual', unit: 'VND', shown: 800000, answer: {value: 900000, quote: 'q', url: 'https://bank'}, tiebreak: {winner: 'bank', value: 900000, quote: 'Thẻ chính: 900.000', url: 'https://bank/p'}}, 'runs/r.json');
+    const json = JSON.parse(body.split('```json')[1].split('```')[0]);
+    assert.deepEqual([json.owalski, json.card, json.field, json.quote], [1, 'x', 'fees.annual', 'Thẻ chính: 900.000']);
+});

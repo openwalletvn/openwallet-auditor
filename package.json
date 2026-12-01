@@ -1,0 +1,21 @@
+{
+  "name": "openwallet-auditor",
+  "private": true,
+  "type": "module",
+  "description": "Owalski: OpenWallet's outside auditor",
+  "scripts": {
+    "audit:week": "tsx src/week.ts",
+    "audit:tiebreak": "tsx src/tiebreak.ts",
+    "audit:report": "tsx src/report.ts",
+    "audit:scorecard": "tsx src/scorecard.ts",
+    "test": "tsx --test src/*.test.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.15.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}
