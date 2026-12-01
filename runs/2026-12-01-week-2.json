@@ -1,0 +1,500 @@
+{
+  "date": "2026-12-01",
+  "at": "2026-12-01T07:20:53.097Z",
+  "task": "week",
+  "bot": "owalski",
+  "runner": "actions",
+  "model": "claude-haiku-5-5",
+  "seed": 20261201,
+  "sampling": "cards",
+  "cards": 5,
+  "cost_usd": 0.2451,
+  "checks": [
+    {
+      "card": "msb-mastercard-platinum-fcb",
+      "card_url": "https://openwallet.vn/the/msb-mastercard-platinum-fcb",
+      "bank": "msb",
+      "field": "fees.annual",
+      "unit": "VND",
+      "question": "The annual fee (phí thường niên) of the main card (thẻ chính) of the card \"MSB Mastercard Platinum FCB\" (MSB), in VND",
+      "site": "https://www.msb.com.vn/",
+      "answer": {
+        "value": 0,
+        "quote": "Miễn phí thường niên",
+        "url": "https://www.msb.com.vn/khach-hang-ca-nhan/the/msb-mastercard-platinum-fcb/"
+      },
+      "call": {
+        "searches": 2,
+        "fetched": [
+          "https://www.msb.com.vn/en/w/ca-nhan/the/the-mastercard-platinum-fcb-en",
+          "https://www.msb.com.vn/khach-hang-ca-nhan/the/msb-mastercard-platinum-fcb/",
+          "https://axkujhcqrnim.compat.objectstorage.ap-singapore-1.oraclecloud.com/msbweb-bucket/msb-website/2026/03/MSB_RB_HDSD_thetindung_20230112.pdf"
+        ],
+        "cost_usd": 0.04605,
+        "raw": "```json\n{\"answers\": [{\"field\": \"fees.annual\", \"value\": 0, \"quote\": \"Miễn phí thường niên\", \"url\": \"https://www.msb.com.vn/khach-hang-ca-nhan/the/msb-mastercard-platinum-fcb/\"}, {\"field\": \"fees.foreign\", \"value\": 3, \"quote\": \"Overseas transaction fee 3%\", \"url\": \"https://www.msb.com.vn/en/w/ca-nhan/the/the-mastercard-platinum-fcb-en\"}, {\"field\": \"fees.issuance\", \"value\": 0, \"quote\": \"Issuance fee 0 VND\", \"url\": \"https://www.msb.com.vn/en/w/ca-nhan/the/the-mastercard-platinum-fcb-en\"}]}\n```"
+      },
+      "shown": 200000,
+      "verdict": "differ",
+      "tiebreak": {
+        "winner": "bank",
+        "value": 0,
+        "quote": "Miễn phí thường niên",
+        "url": "https://www.msb.com.vn/khach-hang-ca-nhan/the/msb-mastercard-platinum-fcb/",
+        "ours_was": "B",
+        "model": "claude-sonnet-5-5"
+      },
+      "reported": {
+        "url": "https://github.com/openwalletvn/openwallet-auditor/issues/1",
+        "at": "2026-12-01T07:21:20.374Z"
+      }
+    },
+    {
+      "card": "msb-mastercard-platinum-fcb",
+      "card_url": "https://openwallet.vn/the/msb-mastercard-platinum-fcb",
+      "bank": "msb",
+      "field": "fees.foreign",
+      "unit": "%",
+      "question": "The fee on a transaction in a foreign currency (phí giao dịch ngoại tệ / phí xử lý giao dịch nước ngoài) of the card \"MSB Mastercard Platinum FCB\" (MSB), as a percent",
+      "site": "https://www.msb.com.vn/",
+      "answer": {
+        "value": 3,
+        "quote": "Overseas transaction fee 3%",
+        "url": "https://www.msb.com.vn/en/w/ca-nhan/the/the-mastercard-platinum-fcb-en"
+      },
+      "shown": 3,
+      "verdict": "agree"
+    },
+    {
+      "card": "msb-mastercard-platinum-fcb",
+      "card_url": "https://openwallet.vn/the/msb-mastercard-platinum-fcb",
+      "bank": "msb",
+      "field": "fees.issuance",
+      "unit": "VND",
+      "question": "The issuance fee (phí phát hành) of the main card of the card \"MSB Mastercard Platinum FCB\" (MSB), in VND",
+      "site": "https://www.msb.com.vn/",
+      "answer": {
+        "value": 0,
+        "quote": "Issuance fee 0 VND",
+        "url": "https://www.msb.com.vn/en/w/ca-nhan/the/the-mastercard-platinum-fcb-en"
+      },
+      "shown": 50000,
+      "verdict": "differ",
+      "tiebreak": {
+        "winner": "bank",
+        "value": 0,
+        "quote": "Issuance fee 0 VND",
+        "url": "https://www.msb.com.vn/en/w/ca-nhan/the/the-mastercard-platinum-fcb-en",
+        "ours_was": "B",
+        "model": "claude-sonnet-5-5"
+      },
+      "reported": {
+        "url": "https://github.com/openwalletvn/openwallet-auditor/issues/2",
+        "at": "2026-12-01T07:21:21.906Z"
+      }
+    },
+    {
+      "card": "namabank-napas-debit",
+      "card_url": "https://openwallet.vn/the/namabank-napas-debit",
+      "bank": "namabank",
+      "field": "fees.annual",
+      "unit": "VND",
+      "question": "The annual fee (phí thường niên) of the main card (thẻ chính) of the card \"Napas Debit\" (Nam A Bank), in VND",
+      "site": "https://namabank.com.vn/",
+      "answer": {
+        "value": 0,
+        "quote": "2 · Ph í thường niên · Mi ễ n ph í",
+        "url": "https://www.namabank.com.vn/Data/Sites/1/media/bieu-phi/bieu-phi-the-ghi-no-the-tra-truoc-4.9.25.pdf"
+      },
+      "call": {
+        "searches": 2,
+        "fetched": [
+          "https://namabank.com.vn/",
+          "https://www.namabank.com.vn/napas-debit-1",
+          "https://www.namabank.com.vn/Data/Sites/1/media/the/2025/bi%E1%BB%83u-m%E1%BA%ABu/Bieu%20phi%20the%20ghi%20no,%20the%20tra%20truoc%20(hieu%20luc%2004.09.2025).pdf",
+          "https://www.namabank.com.vn/Data/Sites/1/media/the/2025/biểu-mẫu/Bieu phi the ghi no, the tra truoc (hieu luc 04.09.2025).pdf"
+        ],
+        "cost_usd": 0.04174,
+        "raw": "{\"answers\": [{\"field\": \"fees.annual\", \"value\": 0, \"quote\": \"2 · Ph í thường niên · Mi ễ n ph í\", \"url\": \"https://www.namabank.com.vn/Data/Sites/1/media/bieu-phi/bieu-phi-the-ghi-no-the-tra-truoc-4.9.25.pdf\"}, {\"field\": \"fees.issuance\", \"value\": 0, \"quote\": \"1.1  | Phí ph át h ành th ẻ  |  |  | Mi ễ n phí\", \"url\": \"https://www.namabank.com.vn/Data/Sites/1/media/bieu-phi/bieu-phi-the-ghi-no-the-tra-truoc-4.9.25.pdf\"}]}"
+      },
+      "shown": 0,
+      "verdict": "agree"
+    },
+    {
+      "card": "namabank-napas-debit",
+      "card_url": "https://openwallet.vn/the/namabank-napas-debit",
+      "bank": "namabank",
+      "field": "fees.issuance",
+      "unit": "VND",
+      "question": "The issuance fee (phí phát hành) of the main card of the card \"Napas Debit\" (Nam A Bank), in VND",
+      "site": "https://namabank.com.vn/",
+      "answer": {
+        "value": 0,
+        "quote": "1.1  | Phí ph át h ành th ẻ  |  |  | Mi ễ n phí",
+        "url": "https://www.namabank.com.vn/Data/Sites/1/media/bieu-phi/bieu-phi-the-ghi-no-the-tra-truoc-4.9.25.pdf"
+      },
+      "shown": 0,
+      "verdict": "agree"
+    },
+    {
+      "card": "ocb-mastercard-world",
+      "card_url": "https://openwallet.vn/the/ocb-mastercard-world",
+      "bank": "ocb",
+      "field": "fees.annual",
+      "unit": "VND",
+      "question": "The annual fee (phí thường niên) of the main card (thẻ chính) of the card \"OCB Mastercard World\" (OCB), in VND",
+      "site": "https://www.ocb.com.vn/",
+      "answer": {
+        "value": 1999000,
+        "quote": "Thẻ chính: 1.999.000 VND/thẻ/năm",
+        "url": "https://webocb-api.ocb.com.vn/Resources/Files/20261016103427_bieu-phi-the-upweb15102026.pdf"
+      },
+      "call": {
+        "searches": 2,
+        "fetched": [
+          "https://www.ocb.com.vn/vi/ca-nhan/the/the-tin-dung/ocb-mastercard-word-2in1",
+          "https://webocb-api.ocb.com.vn/Resources/Files/20241211152428_bieu-phi-the-upweb12.12.pdf",
+          "https://www.ocb.com.vn/vi/cong-cu/bieu-phi",
+          "https://webocb-api.ocb.com.vn/Resources/Files/20261016103427_bieu-phi-the-upweb15102026.pdf"
+        ],
+        "cost_usd": 0.08655,
+        "raw": "```json\n{\"answers\": [\n{\"field\": \"fees.annual\", \"value\": 1999000, \"quote\": \"Thẻ chính: 1.999.000 VND/thẻ/năm\", \"url\": \"https://webocb-api.ocb.com.vn/Resources/Files/20261016103427_bieu-phi-the-upweb15102026.pdf\"},\n{\"field\": \"fees.foreign\", \"value\": 0.9, \"quote\": \"0.9% số tiền giao dịch\", \"url\": \"https://webocb-api.ocb.com.vn/Resources/Files/20261016103427_bieu-phi-the-upweb15102026.pdf\"},\n{\"field\": \"fees.cash_advance\", \"value\": 4, \"quote\": \"4% số tiền giao dịch, tối thiểu 100.000 VND\", \"url\": \"https://webocb-api.ocb.com.vn/Resources/Files/20261016103427_bieu-phi-the-upweb15102026.pdf\"},\n{\"field\": \"fees.late_payment\", \"value\": 5, \"quote\": \"Ngày đầu tiên: 5% số tiền đề nghị thanh toán, tối thiểu 200.000 VND.\", \"url\": \"https://webocb-api.ocb.com.vn/Resources/Files/20261016103427_bieu-phi-the-upweb15102026.pdf\"},\n{\"field\": \"fees.issuance\", \"value\": 0, \"quote\": \"Thẻ chính: miễn phí\", \"url\": \"https://webocb-api.ocb.com.vn/Resources/Files/20261016103427_bieu-phi-the-upweb15102026.pdf\"},\n{\"field\": \"fees.annual_supplementary\", \"value\": 999000, \"quote\": \"Thẻ phụ: 999.000 VND/thẻ/năm (Miễn phí đối với thẻ phụ phát hành từ 01/01/2025 trở đi)\", \"url\": \"https://webocb-api.ocb.com.vn/Resources/Files/20261016103427_bieu-phi-the-upweb15102026.pdf\"},\n{\"field\": \"interest_free_days\", \"value\": 55, \"quote\": \"Chi tiêu trước, thanh toán sau, miễn lãi thanh toán lên đến 55 ngày.\", \"url\": \"https://www.ocb.com.vn/vi/ca-nhan/the/the-tin-dung/ocb-mastercard-word-2in1\"},\n{\"field\": \"cashback.rules.6\", \"value\": 0.3, \"quote\": \"Hoàn 0,3% cho các giao dịch chi tiêu hợp lệ còn lại.\", \"url\": \"https://www.ocb.com.vn/vi/ca-nhan/the/the-tin-dung/ocb-mastercard-word-2in1\"}\n]}\n```"
+      },
+      "shown": 1999000,
+      "verdict": "agree"
+    },
+    {
+      "card": "ocb-mastercard-world",
+      "card_url": "https://openwallet.vn/the/ocb-mastercard-world",
+      "bank": "ocb",
+      "field": "fees.foreign",
+      "unit": "%",
+      "question": "The fee on a transaction in a foreign currency (phí giao dịch ngoại tệ / phí xử lý giao dịch nước ngoài) of the card \"OCB Mastercard World\" (OCB), as a percent",
+      "site": "https://www.ocb.com.vn/",
+      "answer": {
+        "value": 0.9,
+        "quote": "0.9% số tiền giao dịch",
+        "url": "https://webocb-api.ocb.com.vn/Resources/Files/20261016103427_bieu-phi-the-upweb15102026.pdf"
+      },
+      "shown": 1.4,
+      "planted": true,
+      "shown_real": 0.9,
+      "verdict": "differ",
+      "tiebreak": {
+        "winner": "bank",
+        "planted": true
+      }
+    },
+    {
+      "card": "ocb-mastercard-world",
+      "card_url": "https://openwallet.vn/the/ocb-mastercard-world",
+      "bank": "ocb",
+      "field": "fees.cash_advance",
+      "unit": "%",
+      "question": "The cash advance / cash withdrawal fee (phí rút tiền mặt / ứng tiền mặt) of the card \"OCB Mastercard World\" (OCB), as a percent",
+      "site": "https://www.ocb.com.vn/",
+      "answer": {
+        "value": 4,
+        "quote": "4% số tiền giao dịch, tối thiểu 100.000 VND",
+        "url": "https://webocb-api.ocb.com.vn/Resources/Files/20261016103427_bieu-phi-the-upweb15102026.pdf"
+      },
+      "shown": 4,
+      "verdict": "agree"
+    },
+    {
+      "card": "ocb-mastercard-world",
+      "card_url": "https://openwallet.vn/the/ocb-mastercard-world",
+      "bank": "ocb",
+      "field": "fees.late_payment",
+      "unit": "%",
+      "question": "The late payment fee (phí chậm thanh toán) of the card \"OCB Mastercard World\" (OCB), as a percent",
+      "site": "https://www.ocb.com.vn/",
+      "answer": {
+        "value": 5,
+        "quote": "Ngày đầu tiên: 5% số tiền đề nghị thanh toán, tối thiểu 200.000 VND.",
+        "url": "https://webocb-api.ocb.com.vn/Resources/Files/20261016103427_bieu-phi-the-upweb15102026.pdf"
+      },
+      "shown": 4.5,
+      "planted": true,
+      "shown_real": 5,
+      "verdict": "differ",
+      "tiebreak": {
+        "winner": "bank",
+        "planted": true
+      }
+    },
+    {
+      "card": "ocb-mastercard-world",
+      "card_url": "https://openwallet.vn/the/ocb-mastercard-world",
+      "bank": "ocb",
+      "field": "fees.issuance",
+      "unit": "VND",
+      "question": "The issuance fee (phí phát hành) of the main card of the card \"OCB Mastercard World\" (OCB), in VND",
+      "site": "https://www.ocb.com.vn/",
+      "answer": {
+        "value": 0,
+        "quote": "Thẻ chính: miễn phí",
+        "url": "https://webocb-api.ocb.com.vn/Resources/Files/20261016103427_bieu-phi-the-upweb15102026.pdf"
+      },
+      "shown": 0,
+      "verdict": "agree"
+    },
+    {
+      "card": "ocb-mastercard-world",
+      "card_url": "https://openwallet.vn/the/ocb-mastercard-world",
+      "bank": "ocb",
+      "field": "fees.annual_supplementary",
+      "unit": "VND",
+      "question": "The annual fee of a supplementary card (thẻ phụ) of the card \"OCB Mastercard World\" (OCB), in VND",
+      "site": "https://www.ocb.com.vn/",
+      "answer": {
+        "value": 999000,
+        "quote": "Thẻ phụ: 999.000 VND/thẻ/năm (Miễn phí đối với thẻ phụ phát hành từ 01/01/2025 trở đi)",
+        "url": "https://webocb-api.ocb.com.vn/Resources/Files/20261016103427_bieu-phi-the-upweb15102026.pdf"
+      },
+      "shown": 999000,
+      "verdict": "agree"
+    },
+    {
+      "card": "ocb-mastercard-world",
+      "card_url": "https://openwallet.vn/the/ocb-mastercard-world",
+      "bank": "ocb",
+      "field": "interest_free_days",
+      "unit": "days",
+      "question": "The longest interest-free period (miễn lãi tối đa) of the credit card \"OCB Mastercard World\" (OCB), in days",
+      "site": "https://www.ocb.com.vn/",
+      "answer": {
+        "value": 55,
+        "quote": "Chi tiêu trước, thanh toán sau, miễn lãi thanh toán lên đến 55 ngày.",
+        "url": "https://www.ocb.com.vn/vi/ca-nhan/the/the-tin-dung/ocb-mastercard-word-2in1"
+      },
+      "shown": 55,
+      "verdict": "agree"
+    },
+    {
+      "card": "ocb-mastercard-world",
+      "card_url": "https://openwallet.vn/the/ocb-mastercard-world",
+      "bank": "ocb",
+      "field": "cashback.rules.6",
+      "unit": "%",
+      "question": "The cashback rate (hoàn tiền) of the card \"OCB Mastercard World\" (OCB) on everyday spending, any category, as a percent",
+      "site": "https://www.ocb.com.vn/",
+      "answer": {
+        "value": 0.3,
+        "quote": "Hoàn 0,3% cho các giao dịch chi tiêu hợp lệ còn lại.",
+        "url": "https://www.ocb.com.vn/vi/ca-nhan/the/the-tin-dung/ocb-mastercard-word-2in1"
+      },
+      "shown": 0.3,
+      "verdict": "agree"
+    },
+    {
+      "card": "lottefinance-visa-ali-fast",
+      "card_url": "https://openwallet.vn/the/lottefinance-visa-ali-fast",
+      "bank": "lottefinance",
+      "field": "fees.annual",
+      "unit": "VND",
+      "question": "The annual fee (phí thường niên) of the main card (thẻ chính) of the card \"LOTTE Finance Visa Ali Fast Card\" (LOTTE Finance), in VND",
+      "site": "https://lottefinance.vn/web",
+      "answer": {
+        "value": null,
+        "quote": "",
+        "url": "https://lottefinance.vn/web/cashbycode/list-card"
+      },
+      "call": {
+        "searches": 3,
+        "fetched": [
+          "https://lottefinance.vn/web",
+          "https://lottefinance.vn/web/cashbycode/list-card"
+        ],
+        "cost_usd": 0.03838,
+        "raw": "{\"answers\": [{\"field\": \"fees.annual\", \"value\": null, \"quote\": \"\", \"url\": \"https://lottefinance.vn/web/cashbycode/list-card\"}, {\"field\": \"fees.foreign\", \"value\": null, \"quote\": \"\", \"url\": \"https://lottefinance.vn/web/cashbycode/list-card\"}, {\"field\": \"fees.cash_advance\", \"value\": null, \"quote\": \"\", \"url\": \"https://lottefinance.vn/web/cashbycode/list-card\"}, {\"field\": \"fees.late_payment\", \"value\": null, \"quote\": \"\", \"url\": \"https://lottefinance.vn/web/cashbycode/list-card\"}, {\"field\": \"fees.issuance\", \"value\": null, \"quote\": \"\", \"url\": \"https://lottefinance.vn/web/cashbycode/list-card\"}, {\"field\": \"interest_free_days\", \"value\": null, \"quote\": \"\", \"url\": \"https://lottefinance.vn/web/cashbycode/list-card\"}]}"
+      },
+      "shown": 0,
+      "verdict": "not-found"
+    },
+    {
+      "card": "lottefinance-visa-ali-fast",
+      "card_url": "https://openwallet.vn/the/lottefinance-visa-ali-fast",
+      "bank": "lottefinance",
+      "field": "fees.foreign",
+      "unit": "%",
+      "question": "The fee on a transaction in a foreign currency (phí giao dịch ngoại tệ / phí xử lý giao dịch nước ngoài) of the card \"LOTTE Finance Visa Ali Fast Card\" (LOTTE Finance), as a percent",
+      "site": "https://lottefinance.vn/web",
+      "answer": {
+        "value": null,
+        "quote": "",
+        "url": "https://lottefinance.vn/web/cashbycode/list-card"
+      },
+      "shown": 3,
+      "verdict": "not-found"
+    },
+    {
+      "card": "lottefinance-visa-ali-fast",
+      "card_url": "https://openwallet.vn/the/lottefinance-visa-ali-fast",
+      "bank": "lottefinance",
+      "field": "fees.cash_advance",
+      "unit": "VND",
+      "question": "The cash advance / cash withdrawal fee (phí rút tiền mặt / ứng tiền mặt) of the card \"LOTTE Finance Visa Ali Fast Card\" (LOTTE Finance), in VND",
+      "site": "https://lottefinance.vn/web",
+      "answer": {
+        "value": null,
+        "quote": "",
+        "url": "https://lottefinance.vn/web/cashbycode/list-card"
+      },
+      "shown": 8800,
+      "verdict": "not-found"
+    },
+    {
+      "card": "lottefinance-visa-ali-fast",
+      "card_url": "https://openwallet.vn/the/lottefinance-visa-ali-fast",
+      "bank": "lottefinance",
+      "field": "fees.late_payment",
+      "unit": "%",
+      "question": "The late payment fee (phí chậm thanh toán) of the card \"LOTTE Finance Visa Ali Fast Card\" (LOTTE Finance), as a percent",
+      "site": "https://lottefinance.vn/web",
+      "answer": {
+        "value": null,
+        "quote": "",
+        "url": "https://lottefinance.vn/web/cashbycode/list-card"
+      },
+      "shown": 3,
+      "verdict": "not-found"
+    },
+    {
+      "card": "lottefinance-visa-ali-fast",
+      "card_url": "https://openwallet.vn/the/lottefinance-visa-ali-fast",
+      "bank": "lottefinance",
+      "field": "fees.issuance",
+      "unit": "VND",
+      "question": "The issuance fee (phí phát hành) of the main card of the card \"LOTTE Finance Visa Ali Fast Card\" (LOTTE Finance), in VND",
+      "site": "https://lottefinance.vn/web",
+      "answer": {
+        "value": null,
+        "quote": "",
+        "url": "https://lottefinance.vn/web/cashbycode/list-card"
+      },
+      "shown": 0,
+      "verdict": "not-found"
+    },
+    {
+      "card": "lottefinance-visa-ali-fast",
+      "card_url": "https://openwallet.vn/the/lottefinance-visa-ali-fast",
+      "bank": "lottefinance",
+      "field": "interest_free_days",
+      "unit": "days",
+      "question": "The longest interest-free period (miễn lãi tối đa) of the credit card \"LOTTE Finance Visa Ali Fast Card\" (LOTTE Finance), in days",
+      "site": "https://lottefinance.vn/web",
+      "answer": {
+        "value": null,
+        "quote": "",
+        "url": "https://lottefinance.vn/web/cashbycode/list-card"
+      },
+      "shown": 45,
+      "verdict": "not-found"
+    },
+    {
+      "card": "shinhan-hi-point-platinum",
+      "card_url": "https://openwallet.vn/the/shinhan-hi-point-platinum",
+      "bank": "shinhan",
+      "field": "fees.annual",
+      "unit": "VND",
+      "question": "The annual fee (phí thường niên) of the main card (thẻ chính) of the card \"Thẻ tín dụng quốc tế Shinhan Visa Hi-Point hạng Bạch Kim\" (Shinhan Bank), in VND",
+      "site": "https://shinhan.com.vn/vi",
+      "answer": {
+        "value": 1100000,
+        "quote": "Phí thường niên (Thẻ chính) 1,100,000VNĐ 1,100,000VNĐ 550,000VNĐ 350,000VNĐ",
+        "url": "https://shinhan.com.vn/public/uploads/PDF%20Card/Standard_Fee_Charges_(Credit_Card)_VN.pdf"
+      },
+      "call": {
+        "searches": 2,
+        "fetched": [
+          "https://shinhan.com.vn/public/uploads/PDF%20Card/Standard_Fee_Charges_(Credit_Card)_VN.pdf"
+        ],
+        "cost_usd": 0.03239,
+        "raw": "{\"answers\": [{\"field\": \"fees.annual\", \"value\": 1100000, \"quote\": \"Phí thường niên (Thẻ chính) 1,100,000VNĐ 1,100,000VNĐ 550,000VNĐ 350,000VNĐ\", \"url\": \"https://shinhan.com.vn/public/uploads/PDF%20Card/Standard_Fee_Charges_(Credit_Card)_VN.pdf\"}, {\"field\": \"fees.foreign\", \"value\": 2.9, \"quote\": \"Phí giao dịch ngoại tệ 2.0% 2.9%\", \"url\": \"https://shinhan.com.vn/public/uploads/PDF%20Card/Standard_Fee_Charges_(Credit_Card)_VN.pdf\"}, {\"field\": \"fees.cash_advance\", \"value\": 4, \"quote\": \"Phí ứng trước tiền mặt 4% ( Tối thiểu 50,000 VNĐ , Tối đa 999,000 VNĐ)\", \"url\": \"https://shinhan.com.vn/public/uploads/PDF%20Card/Standard_Fee_Charges_(Credit_Card)_VN.pdf\"}, {\"field\": \"fees.late_payment\", \"value\": 4, \"quote\": \"Phí chậm thanh toán 4% ( Tối thiểu 250,000 VNĐ , Tối đa 999,000 VNĐ)\", \"url\": \"https://shinhan.com.vn/public/uploads/PDF%20Card/Standard_Fee_Charges_(Credit_Card)_VN.pdf\"}, {\"field\": \"fees.annual_supplementary\", \"value\": 700000, \"quote\": \"Phí thường niên (Thẻ Phụ) 700,000VNĐ 700,000VNĐ 400,000VNĐ 250,000VNĐ\", \"url\": \"https://shinhan.com.vn/public/uploads/PDF%20Card/Standard_Fee_Charges_(Credit_Card)_VN.pdf\"}, {\"field\": \"interest_rate\", \"value\": 30.8, \"quote\": \"Lãisuấtthông thường / năm 30.8% 30.8% 33.8% 33.8%\", \"url\": \"https://shinhan.com.vn/public/uploads/PDF%20Card/Standard_Fee_Charges_(Credit_Card)_VN.pdf\"}]}"
+      },
+      "shown": 1100000,
+      "verdict": "agree"
+    },
+    {
+      "card": "shinhan-hi-point-platinum",
+      "card_url": "https://openwallet.vn/the/shinhan-hi-point-platinum",
+      "bank": "shinhan",
+      "field": "fees.foreign",
+      "unit": "%",
+      "question": "The fee on a transaction in a foreign currency (phí giao dịch ngoại tệ / phí xử lý giao dịch nước ngoài) of the card \"Thẻ tín dụng quốc tế Shinhan Visa Hi-Point hạng Bạch Kim\" (Shinhan Bank), as a percent",
+      "site": "https://shinhan.com.vn/vi",
+      "answer": {
+        "value": 2.9,
+        "quote": "Phí giao dịch ngoại tệ 2.0% 2.9%",
+        "url": "https://shinhan.com.vn/public/uploads/PDF%20Card/Standard_Fee_Charges_(Credit_Card)_VN.pdf"
+      },
+      "shown": 2.9,
+      "verdict": "agree"
+    },
+    {
+      "card": "shinhan-hi-point-platinum",
+      "card_url": "https://openwallet.vn/the/shinhan-hi-point-platinum",
+      "bank": "shinhan",
+      "field": "fees.cash_advance",
+      "unit": "%",
+      "question": "The cash advance / cash withdrawal fee (phí rút tiền mặt / ứng tiền mặt) of the card \"Thẻ tín dụng quốc tế Shinhan Visa Hi-Point hạng Bạch Kim\" (Shinhan Bank), as a percent",
+      "site": "https://shinhan.com.vn/vi",
+      "answer": {
+        "value": 4,
+        "quote": "Phí ứng trước tiền mặt 4% ( Tối thiểu 50,000 VNĐ , Tối đa 999,000 VNĐ)",
+        "url": "https://shinhan.com.vn/public/uploads/PDF%20Card/Standard_Fee_Charges_(Credit_Card)_VN.pdf"
+      },
+      "shown": 4,
+      "verdict": "agree"
+    },
+    {
+      "card": "shinhan-hi-point-platinum",
+      "card_url": "https://openwallet.vn/the/shinhan-hi-point-platinum",
+      "bank": "shinhan",
+      "field": "fees.late_payment",
+      "unit": "%",
+      "question": "The late payment fee (phí chậm thanh toán) of the card \"Thẻ tín dụng quốc tế Shinhan Visa Hi-Point hạng Bạch Kim\" (Shinhan Bank), as a percent",
+      "site": "https://shinhan.com.vn/vi",
+      "answer": {
+        "value": 4,
+        "quote": "Phí chậm thanh toán 4% ( Tối thiểu 250,000 VNĐ , Tối đa 999,000 VNĐ)",
+        "url": "https://shinhan.com.vn/public/uploads/PDF%20Card/Standard_Fee_Charges_(Credit_Card)_VN.pdf"
+      },
+      "shown": 4,
+      "verdict": "agree"
+    },
+    {
+      "card": "shinhan-hi-point-platinum",
+      "card_url": "https://openwallet.vn/the/shinhan-hi-point-platinum",
+      "bank": "shinhan",
+      "field": "fees.annual_supplementary",
+      "unit": "VND",
+      "question": "The annual fee of a supplementary card (thẻ phụ) of the card \"Thẻ tín dụng quốc tế Shinhan Visa Hi-Point hạng Bạch Kim\" (Shinhan Bank), in VND",
+      "site": "https://shinhan.com.vn/vi",
+      "answer": {
+        "value": 700000,
+        "quote": "Phí thường niên (Thẻ Phụ) 700,000VNĐ 700,000VNĐ 400,000VNĐ 250,000VNĐ",
+        "url": "https://shinhan.com.vn/public/uploads/PDF%20Card/Standard_Fee_Charges_(Credit_Card)_VN.pdf"
+      },
+      "shown": 700000,
+      "verdict": "agree"
+    },
+    {
+      "card": "shinhan-hi-point-platinum",
+      "card_url": "https://openwallet.vn/the/shinhan-hi-point-platinum",
+      "bank": "shinhan",
+      "field": "interest_rate",
+      "unit": "%",
+      "question": "The yearly interest rate (lãi suất) on purchases of the credit card \"Thẻ tín dụng quốc tế Shinhan Visa Hi-Point hạng Bạch Kim\" (Shinhan Bank), as a percent per year",
+      "site": "https://shinhan.com.vn/vi",
+      "answer": {
+        "value": 30.8,
+        "quote": "Lãisuấtthông thường / năm 30.8% 30.8% 33.8% 33.8%",
+        "url": "https://shinhan.com.vn/public/uploads/PDF%20Card/Standard_Fee_Charges_(Credit_Card)_VN.pdf"
+      },
+      "shown": 30.8,
+      "verdict": "agree"
+    }
+  ],
+  "tiebreak_cost_usd": 0.2207
+}
