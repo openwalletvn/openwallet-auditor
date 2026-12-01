@@ -1,3 +1,5 @@
+<img src="assets/owalski.svg" alt="" width="64" height="64">
+
 # Owalski, OpenWallet's outside auditor
 
 Owalski checks what [openwallet.vn](https://openwallet.vn) shows about Vietnamese bank cards against the banks' own pages. It's a strict reader: it never rounds a number and counts nothing without a quote ("Không có trích dẫn thì không tính").
