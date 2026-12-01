@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-01T07:21:22.099Z",
+  "updated": "2026-12-01T07:25:00.550Z",
   "data": {
-    "accuracy": 0.8947368421052632,
+    "accuracy": 1,
     "checked": 19,
-    "wrong": 2,
+    "wrong": 0,
     "margin_95": {
-      "low": 0.686054495051583,
-      "high": 0.9706420586049034
+      "low": 0.8318156346315496,
+      "high": 1
     },
     "by_kind": {
       "fees.annual": {
         "checked": 6,
-        "correct": 5
+        "correct": 6
       },
       "fees.foreign": {
         "checked": 2,
@@ -19,7 +19,7 @@
       },
       "fees.issuance": {
         "checked": 3,
-        "correct": 2
+        "correct": 3
       },
       "fees.cash_advance": {
         "checked": 2,
@@ -49,7 +49,7 @@
     "by_month": {
       "2026-12": {
         "checked": 19,
-        "correct": 17
+        "correct": 19
       }
     }
   },
@@ -57,14 +57,14 @@
     "planted": 4,
     "planted_caught": 4,
     "catch_rate": 1,
-    "false_alarms": 0,
+    "false_alarms": 2,
     "real_checks": 26,
     "not_found": 7,
     "not_found_rate": 0.2692307692307692,
     "undecided": 0,
     "cards_covered": 7,
     "banks_covered": 7,
-    "cost_usd": 0.6346,
+    "cost_usd": 0.9403,
     "runs": 2
   }
 }
