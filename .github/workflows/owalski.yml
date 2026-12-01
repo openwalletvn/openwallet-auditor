@@ -8,9 +8,9 @@ on:
     - cron: '0 0 * * 3' # Wednesday 07:00 Vietnam time
   workflow_dispatch:
     inputs:
-      n:
-        description: 'Fields to check'
-        default: '25'
+      cards:
+        description: 'Cards to audit (every key number of each)'
+        default: '15'
 
 concurrency:
   group: owalski
@@ -40,7 +40,7 @@ jobs:
         run: |
           gh label create de-xuat-sua --color D93F0B --description "Owalski's finding - openwallet.vn differs from the bank's page" 2>/dev/null || true
       - name: Weekly sample, blind answers, compare
-        run: npm run audit:week -- --n "${{ inputs.n || '25' }}"
+        run: npm run audit:week -- --cards "${{ inputs.cards || '15' }}"
       - name: Tiebreak the disagreements
         run: npm run audit:tiebreak
       - name: File findings

@@ -13,7 +13,9 @@ const MODEL = 'claude-sonnet-5-5';
 const PRICE = {in: 2, out: 10};
 
 export function latestRun(): string {
-    const runs = fs.readdirSync('runs').filter(f => f.endsWith('-week.json')).sort();
+    // <date>-week.json, then <date>-week-2.json, -3 ... for re-runs the same day: order by date, then run number.
+    const key = (f: string) => { const m = f.match(/^(\d{4}-\d{2}-\d{2})-week(?:-(\d+))?\.json$/); return m ? `${m[1]}-${(m[2] ?? '1').padStart(3, '0')}` : ''; };
+    const runs = fs.readdirSync('runs').filter(f => key(f)).sort((a, b) => key(a).localeCompare(key(b)));
     if (!runs.length) throw new Error('no weekly run yet');
     return `runs/${runs.at(-1)}`;
 }

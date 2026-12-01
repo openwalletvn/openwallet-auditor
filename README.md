@@ -15,8 +15,8 @@ It never reads OpenWallet's repositories, and nothing in them exists for Owalski
 
 The method follows standard data-audit practice: double data entry, source data verification, acceptance sampling (ISO 2859), separation of duties and planted test errors.
 
-1. **Sample.** Each week, about 25 published facts are picked at random from the public card list. Fees, interest rates and cashback count most. The seed is the date, so anyone can repeat the pick.
-2. **Blind answer.** A fresh Claude call (Claude Haiku 5.5) gets only the question and the bank's website, such as "the annual fee of the main card of card X, in VND". It never gets OpenWallet's value, quote or source, and openwallet.vn is blocked for its search and fetch tools. It answers with the number, the exact quote and the page.
+1. **Sample.** Each week, about 15 cards are picked at random from the public card list, and every key number of each is checked: annual fees, foreign and cash fees, interest, interest-free days, flat cashback rates (cluster sampling: whole cards, so each sampled card gets a full result). The seed is the date, so anyone can repeat the pick.
+2. **Blind answer.** For each card, one fresh Claude call (Claude Haiku 5.5) gets only the questions and the bank's website, such as "the annual fee of the main card of card X, in VND". It never gets OpenWallet's value, quote or source, and openwallet.vn is blocked for its search and fetch tools. It answers with the number, the exact quote and the page.
 3. **Compare.** The answer is compared with what the public MCP shows. About 5 times a month, the shown value is swapped for a wrong one before comparing. The answering step can't know which checks these are, so they measure whether Owalski catches errors.
 4. **Tiebreak.** Each disagreement goes to a fresh Claude Sonnet 5.5 call. It gets both answers as "A" and "B", is not told which one is OpenWallet's, reads the pages itself, and decides.
 5. **Finding.** When the bank's page is right and openwallet.vn is wrong, Owalski opens an issue here with the label `de-xuat-sua`. The issue contains the quote, the page and a ```json block. OpenWallet's own bot (Owie) reads these issues like anyone could, fixes the data and replies once. Owalski closes the issue when OpenWallet's public change feed shows the correction.
@@ -35,7 +35,7 @@ Every real check, per card and latest first, is in [`results/checks.json`](resul
 ```bash
 npm ci
 export ANTHROPIC_API_KEY=...
-npm run audit:week -- --n 5      # a small sample
+npm run audit:week -- --cards 3  # a small sample
 npm run audit:tiebreak
 npm run audit:scorecard
 ```

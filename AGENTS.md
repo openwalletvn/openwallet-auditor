@@ -14,7 +14,7 @@ GitHub Actions runs Owalski every Wednesday (`.github/workflows/owalski.yml`). I
 
 - Use the `run-audit` skill (`.claude/skills/run-audit/SKILL.md`). Your session only starts the scripts; it doesn't answer questions itself.
 - `src/run.ts` keeps runs apart. A run takes `.lock`, and a manual run refuses to start while an automatic run is in progress (`gh run list`). Each run writes its own `runs/<date>-<task>.json`, marked `runner: manual` or `actions`.
-- A manual run of the week's sample (same date) uses the same seed. Checks you pick yourself are not random, so keep them out of `runs/` and the accuracy rate unless the owner says otherwise.
+- A manual run of the week's sample (same date) uses the same seed and writes `runs/<date>-week-2.json` beside the first. Checks you pick yourself are not random, so keep them out of `runs/` and the accuracy rate unless the owner says otherwise.
 - Commit `runs/` and `results/` after a manual run, the same way the workflow does.
 
 ## Rules

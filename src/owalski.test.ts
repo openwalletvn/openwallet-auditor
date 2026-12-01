@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {KINDS} from './fields.js';
-import {pick, rng, seedOf} from './sample.js';
+import {pick, pickCards, rng, seedOf} from './sample.js';
 import {cardChecks, wilson, scorecard} from './scorecard.js';
 import {plantedValue, same} from './week.js';
 import {issueBody} from './report.js';
@@ -65,4 +65,12 @@ test('card checks leave planted ones out and say the result plainly', () => {
     const out = cardChecks([{file: 'runs/2026-12-02-week.json', run}]);
     assert.deepEqual(out.map(c => [c.card, c.result]), [['a', 'match'], ['c', 'mismatch']]);
     assert.equal(out[1].finding, 'i');
+});
+
+test('whole-card sample: reproducible, every key number of each card', () => {
+    const cards = Array.from({length: 30}, (_, i) => card(`c${i}`));
+    const a = pickCards(cards, 5, seedOf('2026-12-02')), b = pickCards([...cards].reverse(), 5, seedOf('2026-12-02'));
+    assert.deepEqual(a, b);
+    assert.equal(a.length, 5);
+    assert.deepEqual([...a[0].fields].sort(), ['cashback.rules.0', 'fees.annual', 'fees.foreign', 'interest_rate']);
 });

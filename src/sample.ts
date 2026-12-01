@@ -1,5 +1,5 @@
-// O1: pick this week's fields at random, weighted to fees, rates and cashback. The seed is recorded, so anyone can
-// re-run the pick: same seed + same public cards = same sample.
+// O1: pick this week's cards at random and check every key number of each (cluster sampling: whole cards, so each
+// sampled card gets a full result on its page). The seed is recorded: same seed + same public cards = same sample.
 import {KINDS, kindOf} from './fields.js';
 
 export interface Pick { card: string; field: string }
@@ -35,4 +35,13 @@ export function pick(cards: any[], n: number, seed: number): Pick[] {
         out.push({card: p.card, field: p.field});
     }
     return out;
+}
+
+/** Cluster sample: `n` cards at random among those with at least one key number, each with all its key numbers. */
+export function pickCards(cards: any[], n: number, seed: number): {card: string; fields: string[]}[] {
+    const eligible = cards.map(c => ({card: c.id, fields: Object.values(KINDS).flatMap(k => k.path(c))})).filter(x => x.fields.length)
+        .sort((a, b) => a.card.localeCompare(b.card));
+    const r = rng(seed);
+    for (let i = eligible.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [eligible[i], eligible[j]] = [eligible[j], eligible[i]]; }
+    return eligible.slice(0, n);
 }

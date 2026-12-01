@@ -1,16 +1,17 @@
-// Owalski's weekly audit: O1 sample → O3 blind answers → O4 compare with what openwallet.vn shows (with planted errors).
+// Owalski's weekly audit: O1 random cards → O3 blind answers (all key numbers of a card in one call) → O4 compare with
+// what openwallet.vn shows (with planted errors).
 //
-//   npm run audit:week [-- --n 25] [--date YYYY-MM-DD]
+//   npm run audit:week [-- --cards 15] [--date YYYY-MM-DD]
 //
 // Writes runs/<date>-week.json: the seed, the model, every question, every page the answering step fetched, its answer
 // and quote, what openwallet.vn showed, the verdict, and which checks were planted. Planted errors test Owalski itself:
 // the shown value is swapped for a wrong one before comparing, and the answering step never knows which.
 import fs from 'node:fs';
 import Anthropic from '@anthropic-ai/sdk';
-import {answer, MODEL} from './answer.js';
+import {answerCard, MODEL} from './answer.js';
 import {kindOf} from './fields.js';
 import {bankSite, cardIds, getCard} from './public.js';
-import {pick, rng, seedOf} from './sample.js';
+import {pickCards, rng, seedOf} from './sample.js';
 import {acquireLock, releaseLock, runner} from './run.js';
 
 export type Verdict = 'agree' | 'differ' | 'not-found';
@@ -30,47 +31,59 @@ export function plantedValue(v: number, unit: string, r: () => number): number {
 
 async function main() {
     const args = process.argv.slice(2);
-    const n = args.includes('--n') ? Number(args[args.indexOf('--n') + 1]) : 25;
+    const n = args.includes('--cards') ? Number(args[args.indexOf('--cards') + 1]) : 15;
     const date = args.includes('--date') ? args[args.indexOf('--date') + 1] : new Date().toISOString().slice(0, 10);
     acquireLock('week');
     try {
         const seed = seedOf(date);
         const ids = await cardIds();
-        // Cards are read through the public MCP; a candidate pool of 4n cards keeps the run quick.
+        // Cards are read through the public MCP; a candidate pool of 3n cards keeps the run quick.
         const r = rng(seed);
-        const pool = [...ids].sort(() => r() - 0.5).slice(0, n * 4);
+        const pool = [...ids].sort(() => r() - 0.5).slice(0, n * 3);
         const cards: any[] = [];
         for (const id of pool) { try { cards.push(await getCard(id)); } catch { /* not readable: skipped */ } }
-        const picks = pick(cards, n, seed);
+        const picks = pickCards(cards, n, seed);
+        // ~5 planted checks a month: one a week, and a second one week in four, on one key number each.
         const plantR = rng(seed ^ 0x5eed);
-        // ~5 planted checks a month: one a week, and a second one week in four.
-        const plantCount = Math.min(picks.length, 1 + (plantR() < 0.25 ? 1 : 0));
-        const planted = new Set([...picks].sort(() => plantR() - 0.5).slice(0, plantCount).map(p => p.card));
+        const all = picks.flatMap(p => p.fields.map(f => `${p.card}|${f}`));
+        const plantCount = Math.min(all.length, 1 + (plantR() < 0.25 ? 1 : 0));
+        const planted = new Set([...all].sort(() => plantR() - 0.5).slice(0, plantCount));
 
         const client = new Anthropic();
-        const checks = [];
+        const checks: any[] = [];
         let cost = 0;
         for (const p of picks) {
             const card = cards.find(c => c.id === p.card)!;
-            const kind = kindOf(p.field)!;
-            const shownReal = kind.shown(card, p.field)!;
-            const question = kind.ask(card, p.field, shownReal.unit);
+            const qs = p.fields.map(field => {
+                const kind = kindOf(field)!;
+                const shown = kind.shown(card, field)!;
+                return {field, shown, question: kind.ask(card, field, shown.unit)};
+            });
             const site = await bankSite(card.bank.id);
-            const a = await answer(client, question, site);
+            const a = await answerCard(client, qs.map(q => ({field: q.field, question: q.question})), site);
             cost += a.cost_usd;
-            const isPlanted = planted.has(p.card);
-            const shown = isPlanted ? plantedValue(shownReal.value, shownReal.unit, plantR) : shownReal.value;
-            const verdict: Verdict = a.value == null ? 'not-found' : same(a.value, shown, shownReal.unit) ? 'agree' : 'differ';
-            checks.push({card: p.card, card_url: card.url, bank: card.bank.id, field: p.field, unit: shownReal.unit, question, site,
-                answer: {value: a.value, quote: a.quote, url: a.url, searches: a.searches, fetched: a.fetched, raw: a.raw, cost_usd: a.cost_usd},
-                shown, ...(isPlanted && {planted: true, shown_real: shownReal.value}), verdict});
-            console.log(`${verdict.padEnd(9)} ${isPlanted ? '[planted] ' : ''}${p.card} ${p.field}: shown ${shown} ${shownReal.unit}, bank ${a.value}`);
+            qs.forEach((q, i) => {
+                const ans = a.answers.find(x => x.field === q.field)!;
+                const isPlanted = planted.has(`${p.card}|${q.field}`);
+                const shown = isPlanted ? plantedValue(q.shown.value, q.shown.unit, plantR) : q.shown.value;
+                const verdict: Verdict = ans.value == null ? 'not-found' : same(ans.value, shown, q.shown.unit) ? 'agree' : 'differ';
+                checks.push({card: p.card, card_url: card.url, bank: card.bank.id, field: q.field, unit: q.shown.unit, question: q.question, site,
+                    answer: {value: ans.value, quote: ans.quote, url: ans.url},
+                    // The card's one call (pages read, searches, cost, raw answer) is kept once, on its first check.
+                    ...(i === 0 && {call: {searches: a.searches, fetched: a.fetched, cost_usd: a.cost_usd, raw: a.raw}}),
+                    shown, ...(isPlanted && {planted: true, shown_real: q.shown.value}), verdict});
+                console.log(`${verdict.padEnd(9)} ${isPlanted ? '[planted] ' : ''}${p.card} ${q.field}: shown ${shown} ${q.shown.unit}, bank ${ans.value}`);
+            });
+            console.log(`  ${p.card}: ${qs.length} numbers, $${a.cost_usd}`);
         }
-        const log = {date, at: new Date().toISOString(), task: 'week', bot: 'owalski', runner: runner(), model: MODEL, seed, n,
-            cost_usd: +cost.toFixed(4), checks};
+        const log = {date, at: new Date().toISOString(), task: 'week', bot: 'owalski', runner: runner(), model: MODEL, seed,
+            sampling: 'cards', cards: picks.length, cost_usd: +cost.toFixed(4), checks};
         fs.mkdirSync('runs', {recursive: true});
-        fs.writeFileSync(`runs/${date}-week.json`, JSON.stringify(log, null, 2) + '\n');
-        console.log(`runs/${date}-week.json: ${checks.length} checks, $${cost.toFixed(4)}`);
+        // A second run on the same day (a manual re-run) gets its own file; earlier traces are never overwritten.
+        let file = `runs/${date}-week.json`;
+        for (let k = 2; fs.existsSync(file); k++) file = `runs/${date}-week-${k}.json`;
+        fs.writeFileSync(file, JSON.stringify(log, null, 2) + '\n');
+        console.log(`${file}: ${picks.length} cards, ${checks.length} checks, $${cost.toFixed(4)}`);
     } finally {
         releaseLock();
     }
