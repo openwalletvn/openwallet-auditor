@@ -1,0 +1,135 @@
+{
+  "date": "2026-12-01",
+  "at": "2026-12-01T06:46:37.006Z",
+  "task": "week",
+  "bot": "owalski",
+  "runner": "actions",
+  "model": "claude-haiku-5-5",
+  "seed": 20261201,
+  "n": 5,
+  "cost_usd": 0.1688,
+  "checks": [
+    {
+      "card": "lottefinance-visa-ali-fast",
+      "card_url": "https://openwallet.vn/the/lottefinance-visa-ali-fast",
+      "bank": "lottefinance",
+      "field": "fees.annual",
+      "unit": "VND",
+      "question": "The annual fee (phí thường niên) of the main card (thẻ chính) of the card \"LOTTE Finance Visa Ali Fast Card\" (LOTTE Finance), in VND",
+      "site": "https://lottefinance.vn/web",
+      "answer": {
+        "value": null,
+        "quote": "",
+        "url": "https://lottefinance.vn/web",
+        "searches": 3,
+        "fetched": [
+          "https://lottefinance.vn/web"
+        ],
+        "raw": "{\"value\": null, \"quote\": \"\", \"url\": \"https://lottefinance.vn/web\"}",
+        "cost_usd": 0.03953
+      },
+      "shown": 0,
+      "verdict": "not-found"
+    },
+    {
+      "card": "kienlongbank-visa-contactless-classic",
+      "card_url": "https://openwallet.vn/the/kienlongbank-visa-contactless-classic",
+      "bank": "kienlongbank",
+      "field": "fees.annual",
+      "unit": "VND",
+      "question": "The annual fee (phí thường niên) of the main card (thẻ chính) of the card \"Thẻ tín dụng quốc tế KienlongBank Visa Contactless Classic\" (KienlongBank), in VND",
+      "site": "https://kienlongbank.com/",
+      "answer": {
+        "value": 250000,
+        "quote": "Thẻ chính (kể từ năm thứ 2) Miễn phí nếu tổng giá trị giao dịch tài chính năm liền trước đạt tối thiểu 15.000.000",
+        "url": "https://kienlongbank.com/Data/Sites/1/media/Bieu-phi/2025/ngan-hang-dien-tu/han-muc-bieu-phi-dich-vu-the-tin-dung-kienlongbank-03-2025.pdf",
+        "searches": 2,
+        "fetched": [
+          "https://kienlongbank.com/Data/Sites/1/media/Bieu-phi/2025/ngan-hang-dien-tu/han-muc-bieu-phi-dich-vu-the-tin-dung-kienlongbank-03-2025.pdf"
+        ],
+        "raw": "{\"value\": 250000, \"quote\": \"Thẻ chính (kể từ năm thứ 2) Miễn phí nếu tổng giá trị giao dịch tài chính năm liền trước đạt tối thiểu 15.000.000\", \"url\": \"https://kienlongbank.com/Data/Sites/1/media/Bieu-phi/2025/ngan-hang-dien-tu/han-muc-bieu-phi-dich-vu-the-tin-dung-kienlongbank-03-2025.pdf\"}",
+        "cost_usd": 0.02879
+      },
+      "shown": 300000,
+      "planted": true,
+      "shown_real": 250000,
+      "verdict": "differ",
+      "tiebreak": {
+        "winner": "bank",
+        "planted": true
+      }
+    },
+    {
+      "card": "hsbc-livefree",
+      "card_url": "https://openwallet.vn/the/hsbc-livefree",
+      "bank": "hsbc",
+      "field": "fees.annual",
+      "unit": "VND",
+      "question": "The annual fee (phí thường niên) of the main card (thẻ chính) of the card \"HSBC LiveFree\" (HSBC), in VND",
+      "site": "https://www.hsbc.com.vn/",
+      "answer": {
+        "value": 385000,
+        "quote": "Annual fee (Primary Card) | VND385,000 No annual fee when you meet the spending conditions(*)",
+        "url": "https://www.hsbc.com.vn/en-vn/credit-cards/products/classic-visa/",
+        "searches": 2,
+        "fetched": [
+          "https://www.hsbc.com.vn/en-vn/credit-cards/products/classic-visa/"
+        ],
+        "raw": "{\"value\": 385000, \"quote\": \"Annual fee (Primary Card) | VND385,000 No annual fee when you meet the spending conditions(*)\", \"url\": \"https://www.hsbc.com.vn/en-vn/credit-cards/products/classic-visa/\"}",
+        "cost_usd": 0.0314
+      },
+      "shown": 385000,
+      "verdict": "agree"
+    },
+    {
+      "card": "namabank-napas-debit",
+      "card_url": "https://openwallet.vn/the/namabank-napas-debit",
+      "bank": "namabank",
+      "field": "fees.issuance",
+      "unit": "VND",
+      "question": "The issuance fee (phí phát hành) of the main card of the card \"Napas Debit\" (Nam A Bank), in VND",
+      "site": "https://namabank.com.vn/",
+      "answer": {
+        "value": 0,
+        "quote": "1.1  | Phí ph át h ành th ẻ  |  |  | Mi ễ n phí  |",
+        "url": "https://www.namabank.com.vn/Data/Sites/1/media/bieu-phi/bieu-phi-the-ghi-no-the-tra-truoc-4.9.25.pdf",
+        "searches": 2,
+        "fetched": [],
+        "raw": "```json\n{\"value\": 0, \"quote\": \"1.1  | Phí ph át h ành th ẻ  |  |  | Mi ễ n phí  |\", \"url\": \"https://www.namabank.com.vn/Data/Sites/1/media/bieu-phi/bieu-phi-the-ghi-no-the-tra-truoc-4.9.25.pdf\"}\n```",
+        "cost_usd": 0.02405
+      },
+      "shown": 50000,
+      "planted": true,
+      "shown_real": 0,
+      "verdict": "differ",
+      "tiebreak": {
+        "winner": "bank",
+        "planted": true
+      }
+    },
+    {
+      "card": "mcredit-napas",
+      "card_url": "https://openwallet.vn/the/mcredit-napas",
+      "bank": "mcredit",
+      "field": "fees.annual",
+      "unit": "VND",
+      "question": "The annual fee (phí thường niên) of the main card (thẻ chính) of the card \"Thẻ tín dụng nội địa Mcredit-Napas\" (Mcredit), in VND",
+      "site": "https://mcredit.com.vn/",
+      "answer": {
+        "value": 0,
+        "quote": "0 PHÍ duy trì",
+        "url": "https://mcredit.com.vn/vi/the-napas?mobile=1",
+        "searches": 3,
+        "fetched": [
+          "https://mcredit.com.vn/vi/the-tin-dung",
+          "https://mcredit.com.vn/vi/the-napas?mobile=1"
+        ],
+        "raw": "```json\n{\"value\": 0, \"quote\": \"0 PHÍ duy trì\", \"url\": \"https://mcredit.com.vn/vi/the-napas?mobile=1\"}\n```",
+        "cost_usd": 0.04502
+      },
+      "shown": 0,
+      "verdict": "agree"
+    }
+  ],
+  "tiebreak_cost_usd": 0
+}

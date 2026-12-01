@@ -1,0 +1,38 @@
+{
+  "updated": "2026-12-01T06:46:38.757Z",
+  "data": {
+    "accuracy": 1,
+    "checked": 2,
+    "wrong": 0,
+    "margin_95": {
+      "low": 0.34237195288961925,
+      "high": 1
+    },
+    "by_kind": {
+      "fees.annual": {
+        "checked": 2,
+        "correct": 2
+      }
+    },
+    "by_month": {
+      "2026-12": {
+        "checked": 2,
+        "correct": 2
+      }
+    }
+  },
+  "auditor": {
+    "planted": 2,
+    "planted_caught": 2,
+    "catch_rate": 1,
+    "false_alarms": 0,
+    "real_checks": 3,
+    "not_found": 1,
+    "not_found_rate": 0.3333333333333333,
+    "undecided": 0,
+    "cards_covered": 3,
+    "banks_covered": 3,
+    "cost_usd": 0.1688,
+    "runs": 1
+  }
+}
