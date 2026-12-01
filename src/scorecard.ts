@@ -38,10 +38,29 @@ export function scorecard(runs: any[]) {
     const caught = planted.filter(c => c.verdict === 'differ' && c.answer.value != null && Math.abs(c.answer.value - c.shown_real) < 0.001);
     const falseAlarms = real.filter(c => c.verdict === 'differ' && c.tiebreak?.winner === 'openwallet');
     const ci = wilson(ok, judged.length);
+    // Stratified sampling: accuracy per group, and the overall figure weighted by each group's share of all cards
+    // (estimated from how many of each group the random walks read). Runs before stratification count as "all".
+    const strata: Record<string, {checked: number; correct: number; accuracy: number | null; margin_95: {low: number; high: number}; share: number | null}> = {};
+    const scannedTotals: Record<string, number> = {};
+    for (const r of runs) for (const [k, v] of Object.entries<any>(r.strata ?? {})) scannedTotals[k] = (scannedTotals[k] ?? 0) + (v.scanned ?? 0);
+    const allScanned = Object.values(scannedTotals).reduce((a, b) => a + b, 0);
+    for (const c of judged) {
+        const k = (strata[c.stratum ?? 'all'] ??= {checked: 0, correct: 0, accuracy: null, margin_95: {low: 0, high: 1}, share: null});
+        k.checked++; if (!(c.verdict === 'differ' && c.tiebreak.winner === 'bank')) k.correct++;
+    }
+    for (const [k, v] of Object.entries(strata)) {
+        v.accuracy = v.checked ? v.correct / v.checked : null;
+        v.margin_95 = wilson(v.correct, v.checked);
+        v.share = allScanned && scannedTotals[k] !== undefined ? scannedTotals[k] / allScanned : null;
+    }
+    const weightedParts = Object.values(strata).filter(v => v.share !== null && v.accuracy !== null);
+    const weighted = weightedParts.length && weightedParts.reduce((a, v) => a + v.share!, 0) > 0.99
+        ? weightedParts.reduce((a, v) => a + v.share! * v.accuracy!, 0) : null;
     return {
         updated: new Date().toISOString(),
         data: {
             accuracy: judged.length ? ok / judged.length : null, checked: judged.length, wrong: wrong.length, margin_95: ci,
+            weighted_accuracy: weighted, strata,
             by_kind: byKind, by_month: byMonth,
         },
         auditor: {
@@ -67,7 +86,7 @@ export function cardChecks(runs: {file: string; run: any}[]) {
         if (c.planted) continue;
         const result = c.verdict === 'agree' ? 'match' : c.verdict === 'not-found' ? 'not-found'
             : c.tiebreak?.winner === 'bank' ? 'mismatch' : c.tiebreak?.winner === 'openwallet' ? 'match' : 'pending';
-        out.push({card: c.card, field: c.field, date: run.date, result, unit: c.unit, shown: c.shown,
+        out.push({card: c.card, field: c.field, date: run.date, result, ...(c.stratum && {stratum: c.stratum}), unit: c.unit, shown: c.shown,
             bank_value: c.tiebreak?.value ?? c.answer?.value ?? null, source_url: c.tiebreak?.url ?? c.answer?.url ?? null,
             ...(c.reported?.url && {finding: c.reported.url}),
             trace: `https://github.com/openwalletvn/openwallet-auditor/blob/main/${file}`});
@@ -93,6 +112,10 @@ function main() {
         '## OpenWallet\'s data',
         '',
         `Accuracy of what openwallet.vn shows: **${pct(s.data.accuracy)}** (n=${s.data.checked}, 95% margin ${pct(s.data.margin_95.low)}–${pct(s.data.margin_95.high)}), ${s.data.wrong} wrong.`,
+        '',
+        ...(s.data.weighted_accuracy != null ? [`Weighted by group size: **${pct(s.data.weighted_accuracy)}**.`, ''] : []),
+        '| Group | Checked | Correct | Accuracy (95% margin) |', '|---|---|---|---|',
+        ...Object.entries(s.data.strata).map(([k, v]) => `| ${k === 'cashback' ? 'cards with cashback' : k === 'other' ? 'other cards' : 'before groups'} | ${v.checked} | ${v.correct} | ${pct(v.accuracy)} (${pct(v.margin_95.low)}–${pct(v.margin_95.high)}) |`),
         '',
         '| Fact | Checked | Correct |', '|---|---|---|',
         ...Object.entries(s.data.by_kind).map(([k, v]) => `| ${k} | ${v.checked} | ${v.correct} |`),

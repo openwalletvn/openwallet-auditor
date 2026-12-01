@@ -45,3 +45,10 @@ export function pickCards(cards: any[], n: number, seed: number): {card: string;
     for (let i = eligible.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [eligible[i], eligible[j]] = [eligible[j], eligible[i]]; }
     return eligible.slice(0, n);
 }
+
+/** Owalski's two groups (stratified sampling): cards with cashback rules get more checks, the rest still get some. */
+export type Stratum = 'cashback' | 'other';
+export const stratumOf = (card: any): Stratum => ((card.cashback?.rules ?? []).length ? 'cashback' : 'other');
+
+/** The key numbers of one card Owalski can check, or [] (a card with none is skipped). */
+export const keyFields = (card: any): string[] => Object.values(KINDS).flatMap(k => k.path(card));

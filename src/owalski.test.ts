@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {KINDS} from './fields.js';
-import {pick, pickCards, rng, seedOf} from './sample.js';
+import {pick, pickCards, rng, seedOf, stratumOf} from './sample.js';
 import {cardChecks, wilson, scorecard} from './scorecard.js';
 import {plantedValue, same} from './week.js';
 import {issueBody} from './report.js';
@@ -73,4 +73,17 @@ test('whole-card sample: reproducible, every key number of each card', () => {
     assert.deepEqual(a, b);
     assert.equal(a.length, 5);
     assert.deepEqual([...a[0].fields].sort(), ['cashback.rules.0', 'fees.annual', 'fees.foreign', 'interest_rate']);
+});
+
+test('groups: cards with cashback rules, and the rest; weighted overall by group size', () => {
+    assert.equal(stratumOf(card('x')), 'cashback');
+    assert.equal(stratumOf({...card('y'), cashback: null}), 'other');
+    const run = {date: '2026-12-08', strata: {cashback: {quota: 1, scanned: 1}, other: {quota: 1, scanned: 3}}, checks: [
+        {card: 'a', bank: 'b', stratum: 'cashback', field: 'fees.annual', verdict: 'differ', tiebreak: {winner: 'bank'}, answer: {value: 2}},
+        {card: 'b', bank: 'b', stratum: 'other', field: 'fees.annual', verdict: 'agree', answer: {value: 1}},
+    ]};
+    const s = scorecard([run]);
+    assert.equal(s.data.strata.cashback.accuracy, 0);
+    assert.equal(s.data.strata.other.accuracy, 1);
+    assert.equal(s.data.weighted_accuracy, 0.75); // other cards are 3 of 4
 });
