@@ -1,0 +1,35 @@
+[
+  {
+    "card": "hsbc-livefree",
+    "field": "fees.annual",
+    "date": "2026-12-01",
+    "result": "match",
+    "unit": "VND",
+    "shown": 385000,
+    "bank_value": 385000,
+    "source_url": "https://www.hsbc.com.vn/en-vn/credit-cards/products/classic-visa/",
+    "trace": "https://github.com/openwalletvn/openwallet-auditor/blob/main/runs/2026-12-01-week.json"
+  },
+  {
+    "card": "lottefinance-visa-ali-fast",
+    "field": "fees.annual",
+    "date": "2026-12-01",
+    "result": "not-found",
+    "unit": "VND",
+    "shown": 0,
+    "bank_value": null,
+    "source_url": "https://lottefinance.vn/web",
+    "trace": "https://github.com/openwalletvn/openwallet-auditor/blob/main/runs/2026-12-01-week.json"
+  },
+  {
+    "card": "mcredit-napas",
+    "field": "fees.annual",
+    "date": "2026-12-01",
+    "result": "match",
+    "unit": "VND",
+    "shown": 0,
+    "bank_value": 0,
+    "source_url": "https://mcredit.com.vn/vi/the-napas?mobile=1",
+    "trace": "https://github.com/openwalletvn/openwallet-auditor/blob/main/runs/2026-12-01-week.json"
+  }
+]

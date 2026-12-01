@@ -57,13 +57,34 @@ export function scorecard(runs: any[]) {
     };
 }
 
+/**
+ * Every real check per card, latest first, for anyone to show next to the card (openwallet.vn's card pages do):
+ * results/checks.json. Planted checks are left out: their "shown" value was made up on purpose.
+ */
+export function cardChecks(runs: {file: string; run: any}[]) {
+    const out: any[] = [];
+    for (const {file, run} of runs) for (const c of run.checks ?? []) {
+        if (c.planted) continue;
+        const result = c.verdict === 'agree' ? 'match' : c.verdict === 'not-found' ? 'not-found'
+            : c.tiebreak?.winner === 'bank' ? 'mismatch' : c.tiebreak?.winner === 'openwallet' ? 'match' : 'pending';
+        out.push({card: c.card, field: c.field, date: run.date, result, unit: c.unit, shown: c.shown,
+            bank_value: c.tiebreak?.value ?? c.answer?.value ?? null, source_url: c.tiebreak?.url ?? c.answer?.url ?? null,
+            ...(c.reported?.url && {finding: c.reported.url}),
+            trace: `https://github.com/openwalletvn/openwallet-auditor/blob/main/${file}`});
+    }
+    return out.sort((a, b) => b.date.localeCompare(a.date) || a.card.localeCompare(b.card));
+}
+
 function pct(x: number | null) { return x == null ? 'n/a' : `${(x * 100).toFixed(1)}%`; }
 
 function main() {
-    const runs = fs.existsSync('runs') ? fs.readdirSync('runs').filter(f => f.endsWith('.json')).sort().map(f => JSON.parse(fs.readFileSync(`runs/${f}`, 'utf8'))) : [];
+    const files = fs.existsSync('runs') ? fs.readdirSync('runs').filter(f => f.endsWith('.json')).sort() : [];
+    const loaded = files.map(f => ({file: `runs/${f}`, run: JSON.parse(fs.readFileSync(`runs/${f}`, 'utf8'))}));
+    const runs = loaded.map(l => l.run);
     const s = scorecard(runs);
     fs.mkdirSync('results', {recursive: true});
     fs.writeFileSync('results/scorecard.json', JSON.stringify(s, null, 2) + '\n');
+    fs.writeFileSync('results/checks.json', JSON.stringify(cardChecks(loaded), null, 2) + '\n');
     const md = [
         '# Owalski scorecard',
         '',

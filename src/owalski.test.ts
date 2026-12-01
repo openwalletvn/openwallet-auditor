@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {KINDS} from './fields.js';
 import {pick, rng, seedOf} from './sample.js';
-import {wilson, scorecard} from './scorecard.js';
+import {cardChecks, wilson, scorecard} from './scorecard.js';
 import {plantedValue, same} from './week.js';
 import {issueBody} from './report.js';
 
@@ -54,4 +54,15 @@ test('a finding carries the json block Owie reads', () => {
     const body = issueBody({card: 'x', card_url: 'u', field: 'fees.annual', unit: 'VND', shown: 800000, answer: {value: 900000, quote: 'q', url: 'https://bank'}, tiebreak: {winner: 'bank', value: 900000, quote: 'Thẻ chính: 900.000', url: 'https://bank/p'}}, 'runs/r.json');
     const json = JSON.parse(body.split('```json')[1].split('```')[0]);
     assert.deepEqual([json.owalski, json.card, json.field, json.quote], [1, 'x', 'fees.annual', 'Thẻ chính: 900.000']);
+});
+
+test('card checks leave planted ones out and say the result plainly', () => {
+    const run = {date: '2026-12-02', checks: [
+        {card: 'a', field: 'fees.annual', verdict: 'agree', shown: 1, unit: 'VND', answer: {value: 1, url: 'u'}},
+        {card: 'b', field: 'fees.annual', verdict: 'differ', planted: true, shown: 9, shown_real: 5, answer: {value: 5}},
+        {card: 'c', field: 'fees.foreign', verdict: 'differ', tiebreak: {winner: 'bank', value: 2.2, url: 'v'}, reported: {url: 'i'}, shown: 0, unit: '%', answer: {value: 2.2}},
+    ]};
+    const out = cardChecks([{file: 'runs/2026-12-02-week.json', run}]);
+    assert.deepEqual(out.map(c => [c.card, c.result]), [['a', 'match'], ['c', 'mismatch']]);
+    assert.equal(out[1].finding, 'i');
 });

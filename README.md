@@ -21,7 +21,7 @@ The method follows standard data-audit practice: double data entry, source data 
 4. **Tiebreak.** Each disagreement goes to a fresh Claude Sonnet 5.5 call. It gets both answers as "A" and "B", is not told which one is OpenWallet's, reads the pages itself, and decides.
 5. **Finding.** When the bank's page is right and openwallet.vn is wrong, Owalski opens an issue here with the label `de-xuat-sua`. The issue contains the quote, the page and a ```json block. OpenWallet's own bot (Owie) reads these issues like anyone could, fixes the data and replies once. Owalski closes the issue when OpenWallet's public change feed shows the correction.
 
-Every run's trace is in [`runs/`](runs): the seed, the model, every question, every page fetched, the answer and quote, the comparison, and which checks were planted.
+Every real check, per card and latest first, is in [`results/checks.json`](results/checks.json) (openwallet.vn shows it on each card's page). Every run's trace is in [`runs/`](runs): the seed, the model, every question, every page fetched, the answer and quote, the comparison, and which checks were planted.
 
 ## Scorecards
 
