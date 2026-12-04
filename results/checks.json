@@ -153,6 +153,66 @@
     "shown": 499000,
     "bank_value": 499000,
     "source_url": "https://www.msb.com.vn/khach-hang-ca-nhan/the/msb-visa-m-wave/",
+    "trace": "https://github.com/openwalletvn/openwallet-auditor/blob/main/runs/2026-12-04-week-2.json"
+  },
+  {
+    "card": "msb-visa-m-wave",
+    "field": "fees.cash_advance",
+    "date": "2026-12-04",
+    "result": "not-found",
+    "stratum": "cashback",
+    "unit": "%",
+    "shown": 4,
+    "bank_value": null,
+    "source_url": "https://www.msb.com.vn/khach-hang-ca-nhan/the/msb-visa-m-wave/",
+    "trace": "https://github.com/openwalletvn/openwallet-auditor/blob/main/runs/2026-12-04-week-2.json"
+  },
+  {
+    "card": "msb-visa-m-wave",
+    "field": "fees.annual_supplementary",
+    "date": "2026-12-04",
+    "result": "not-found",
+    "stratum": "cashback",
+    "unit": "VND",
+    "shown": 199000,
+    "bank_value": null,
+    "source_url": "https://www.msb.com.vn/khach-hang-ca-nhan/the/msb-visa-m-wave/",
+    "trace": "https://github.com/openwalletvn/openwallet-auditor/blob/main/runs/2026-12-04-week-2.json"
+  },
+  {
+    "card": "msb-visa-m-wave",
+    "field": "interest_rate",
+    "date": "2026-12-04",
+    "result": "not-found",
+    "stratum": "cashback",
+    "unit": "%",
+    "shown": 3.75,
+    "bank_value": null,
+    "source_url": "https://www.msb.com.vn/khach-hang-ca-nhan/the/msb-visa-m-wave/",
+    "trace": "https://github.com/openwalletvn/openwallet-auditor/blob/main/runs/2026-12-04-week-2.json"
+  },
+  {
+    "card": "msb-visa-m-wave",
+    "field": "interest_free_days",
+    "date": "2026-12-04",
+    "result": "match",
+    "stratum": "cashback",
+    "unit": "days",
+    "shown": 56,
+    "bank_value": 56,
+    "source_url": "https://www.msb.com.vn/khach-hang-ca-nhan/the/msb-visa-m-wave/",
+    "trace": "https://github.com/openwalletvn/openwallet-auditor/blob/main/runs/2026-12-04-week-2.json"
+  },
+  {
+    "card": "msb-visa-m-wave",
+    "field": "fees.annual",
+    "date": "2026-12-04",
+    "result": "match",
+    "stratum": "cashback",
+    "unit": "VND",
+    "shown": 499000,
+    "bank_value": 499000,
+    "source_url": "https://www.msb.com.vn/khach-hang-ca-nhan/the/msb-visa-m-wave/",
     "trace": "https://github.com/openwalletvn/openwallet-auditor/blob/main/runs/2026-12-04-week.json"
   },
   {

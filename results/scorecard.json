@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-04T15:29:38.764Z",
+  "updated": "2026-12-04T15:47:15.867Z",
   "data": {
-    "accuracy": 0.9752066115702479,
-    "checked": 121,
+    "accuracy": 0.975609756097561,
+    "checked": 123,
     "wrong": 3,
     "margin_95": {
-      "low": 0.9296344641257027,
-      "high": 0.9915328390809205
+      "low": 0.9307392268204814,
+      "high": 0.9916710865152064
     },
-    "weighted_accuracy": 0.9677079677079676,
+    "weighted_accuracy": 0.9681556833259619,
     "strata": {
       "all": {
         "checked": 19,
@@ -28,23 +28,23 @@
           "low": 0.8228742388150135,
           "high": 0.9936676435024582
         },
-        "share": 0.6060606060606061
+        "share": 0.5882352941176471
       },
       "cashback": {
-        "checked": 74,
-        "correct": 72,
-        "accuracy": 0.972972972972973,
+        "checked": 76,
+        "correct": 74,
+        "accuracy": 0.9736842105263158,
         "margin_95": {
-          "low": 0.9067052877834563,
-          "high": 0.9925568034376904
+          "low": 0.9090320424906206,
+          "high": 0.9927534928693922
         },
-        "share": 0.3939393939393939
+        "share": 0.4117647058823529
       }
     },
     "by_kind": {
       "fees.annual": {
-        "checked": 23,
-        "correct": 22
+        "checked": 24,
+        "correct": 23
       },
       "fees.foreign": {
         "checked": 18,
@@ -63,8 +63,8 @@
         "correct": 8
       },
       "interest_free_days": {
-        "checked": 13,
-        "correct": 13
+        "checked": 14,
+        "correct": 14
       },
       "cashback": {
         "checked": 6,
@@ -81,23 +81,23 @@
     },
     "by_month": {
       "2026-12": {
-        "checked": 121,
-        "correct": 118
+        "checked": 123,
+        "correct": 120
       }
     }
   },
   "auditor": {
-    "planted": 7,
+    "planted": 9,
     "planted_caught": 5,
-    "catch_rate": 0.7142857142857143,
+    "catch_rate": 0.5555555555555556,
     "false_alarms": 4,
-    "real_checks": 150,
-    "not_found": 29,
-    "not_found_rate": 0.19333333333333333,
+    "real_checks": 155,
+    "not_found": 32,
+    "not_found_rate": 0.2064516129032258,
     "undecided": 0,
     "cards_covered": 27,
     "banks_covered": 21,
-    "cost_usd": 2.9687,
-    "runs": 4
+    "cost_usd": 3.0361,
+    "runs": 5
   }
 }

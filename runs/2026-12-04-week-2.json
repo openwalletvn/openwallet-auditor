@@ -1,0 +1,160 @@
+{
+  "date": "2026-12-04",
+  "at": "2026-12-04T15:47:14.343Z",
+  "task": "week",
+  "bot": "owalski",
+  "runner": "actions",
+  "model": "claude-haiku-5-5",
+  "seed": 20261204,
+  "sampling": "stratified-cards",
+  "cards": 1,
+  "strata": {
+    "cashback": {
+      "quota": 1,
+      "scanned": 1
+    },
+    "other": {
+      "quota": 0,
+      "scanned": 0
+    }
+  },
+  "cost_usd": 0.0674,
+  "checks": [
+    {
+      "card": "msb-visa-m-wave",
+      "card_url": "https://openwallet.vn/the/msb-visa-m-wave",
+      "bank": "msb",
+      "stratum": "cashback",
+      "field": "fees.annual",
+      "unit": "VND",
+      "question": "The annual fee (phí thường niên) of the main card (thẻ chính) of the card \"MSB Visa M.Wave\" (MSB), in VND",
+      "site": "https://www.msb.com.vn/",
+      "answer": {
+        "value": 499000,
+        "quote": "499.000 VNĐ/năm",
+        "url": "https://www.msb.com.vn/khach-hang-ca-nhan/the/msb-visa-m-wave/"
+      },
+      "call": {
+        "searches": 3,
+        "fetched": [
+          "https://www.msb.com.vn/en/retail-banking/cards/msb-visa-m-wave-2/",
+          "https://www.msb.com.vn/khach-hang-ca-nhan/the/msb-visa-m-wave/",
+          "https://www.msb.com.vn/msb-website/MSB_Biểu-phí-thẻ-2026-1-scaled.png",
+          "https://www.msb.com.vn/msb-website/MSB_Biểu-phí-thẻ-2026-1-scaled.png",
+          "https://www.msb.com.vn/msb-website/MSB_Bi%E1%BB%83u-ph%C3%AD-th%E1%BA%BB-2026-1-scaled.png"
+        ],
+        "cost_usd": 0.06737,
+        "raw": "{\"answers\": [{\"field\": \"fees.annual\", \"value\": 499000, \"quote\": \"499.000 VNĐ/năm\", \"url\": \"https://www.msb.com.vn/khach-hang-ca-nhan/the/msb-visa-m-wave/\"}, {\"field\": \"fees.foreign\", \"value\": null, \"quote\": \"\", \"url\": \"https://www.msb.com.vn/khach-hang-ca-nhan/the/msb-visa-m-wave/\"}, {\"field\": \"fees.cash_advance\", \"value\": null, \"quote\": \"\", \"url\": \"https://www.msb.com.vn/khach-hang-ca-nhan/the/msb-visa-m-wave/\"}, {\"field\": \"fees.late_payment\", \"value\": null, \"quote\": \"\", \"url\": \"https://www.msb.com.vn/khach-hang-ca-nhan/the/msb-visa-m-wave/\"}, {\"field\": \"fees.annual_supplementary\", \"value\": null, \"quote\": \"\", \"url\": \"https://www.msb.com.vn/khach-hang-ca-nhan/the/msb-visa-m-wave/\"}, {\"field\": \"interest_rate\", \"value\": null, \"quote\": \"\", \"url\": \"https://www.msb.com.vn/khach-hang-ca-nhan/the/msb-visa-m-wave/\"}, {\"field\": \"interest_free_days\", \"value\": 56, \"quote\": \"Miễn lãi dài ngày lên đến 56 ngày\", \"url\": \"https://www.msb.com.vn/khach-hang-ca-nhan/the/msb-visa-m-wave/\"}]}"
+      },
+      "shown": 499000,
+      "verdict": "agree"
+    },
+    {
+      "card": "msb-visa-m-wave",
+      "card_url": "https://openwallet.vn/the/msb-visa-m-wave",
+      "bank": "msb",
+      "stratum": "cashback",
+      "field": "fees.foreign",
+      "unit": "%",
+      "question": "The fee on a transaction in a foreign currency (phí giao dịch ngoại tệ / phí xử lý giao dịch nước ngoài) of the card \"MSB Visa M.Wave\" (MSB), as a percent",
+      "site": "https://www.msb.com.vn/",
+      "answer": {
+        "value": null,
+        "quote": "",
+        "url": "https://www.msb.com.vn/khach-hang-ca-nhan/the/msb-visa-m-wave/"
+      },
+      "shown": 3.5,
+      "planted": true,
+      "shown_real": 3,
+      "verdict": "not-found"
+    },
+    {
+      "card": "msb-visa-m-wave",
+      "card_url": "https://openwallet.vn/the/msb-visa-m-wave",
+      "bank": "msb",
+      "stratum": "cashback",
+      "field": "fees.cash_advance",
+      "unit": "%",
+      "question": "The cash advance / cash withdrawal fee (phí rút tiền mặt / ứng tiền mặt) of the card \"MSB Visa M.Wave\" (MSB), as a percent",
+      "site": "https://www.msb.com.vn/",
+      "answer": {
+        "value": null,
+        "quote": "",
+        "url": "https://www.msb.com.vn/khach-hang-ca-nhan/the/msb-visa-m-wave/"
+      },
+      "shown": 4,
+      "verdict": "not-found"
+    },
+    {
+      "card": "msb-visa-m-wave",
+      "card_url": "https://openwallet.vn/the/msb-visa-m-wave",
+      "bank": "msb",
+      "stratum": "cashback",
+      "field": "fees.late_payment",
+      "unit": "%",
+      "question": "The late payment fee (phí chậm thanh toán) of the card \"MSB Visa M.Wave\" (MSB), as a percent",
+      "site": "https://www.msb.com.vn/",
+      "answer": {
+        "value": null,
+        "quote": "",
+        "url": "https://www.msb.com.vn/khach-hang-ca-nhan/the/msb-visa-m-wave/"
+      },
+      "shown": 5.5,
+      "planted": true,
+      "shown_real": 5,
+      "verdict": "not-found"
+    },
+    {
+      "card": "msb-visa-m-wave",
+      "card_url": "https://openwallet.vn/the/msb-visa-m-wave",
+      "bank": "msb",
+      "stratum": "cashback",
+      "field": "fees.annual_supplementary",
+      "unit": "VND",
+      "question": "The annual fee of a supplementary card (thẻ phụ) of the card \"MSB Visa M.Wave\" (MSB), in VND",
+      "site": "https://www.msb.com.vn/",
+      "answer": {
+        "value": null,
+        "quote": "",
+        "url": "https://www.msb.com.vn/khach-hang-ca-nhan/the/msb-visa-m-wave/"
+      },
+      "shown": 199000,
+      "verdict": "not-found"
+    },
+    {
+      "card": "msb-visa-m-wave",
+      "card_url": "https://openwallet.vn/the/msb-visa-m-wave",
+      "bank": "msb",
+      "stratum": "cashback",
+      "field": "interest_rate",
+      "unit": "%",
+      "question": "The yearly interest rate (lãi suất) on purchases of the credit card \"MSB Visa M.Wave\" (MSB), as a percent per year",
+      "site": "https://www.msb.com.vn/",
+      "answer": {
+        "value": null,
+        "quote": "",
+        "url": "https://www.msb.com.vn/khach-hang-ca-nhan/the/msb-visa-m-wave/"
+      },
+      "shown": 3.75,
+      "verdict": "not-found"
+    },
+    {
+      "card": "msb-visa-m-wave",
+      "card_url": "https://openwallet.vn/the/msb-visa-m-wave",
+      "bank": "msb",
+      "stratum": "cashback",
+      "field": "interest_free_days",
+      "unit": "days",
+      "question": "The longest interest-free period (miễn lãi tối đa) of the credit card \"MSB Visa M.Wave\" (MSB), in days",
+      "site": "https://www.msb.com.vn/",
+      "answer": {
+        "value": 56,
+        "quote": "Miễn lãi dài ngày lên đến 56 ngày",
+        "url": "https://www.msb.com.vn/khach-hang-ca-nhan/the/msb-visa-m-wave/"
+      },
+      "shown": 56,
+      "verdict": "agree"
+    }
+  ],
+  "tiebreak_cost_usd": 0
+}
