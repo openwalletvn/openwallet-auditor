@@ -1,0 +1,581 @@
+{
+  "date": "2026-12-04",
+  "at": "2026-12-04T15:29:17.474Z",
+  "task": "week",
+  "bot": "owalski",
+  "runner": "actions",
+  "model": "claude-haiku-5-5",
+  "seed": 20261204,
+  "sampling": "stratified-cards",
+  "cards": 5,
+  "strata": {
+    "cashback": {
+      "quota": 3,
+      "scanned": 3
+    },
+    "other": {
+      "quota": 2,
+      "scanned": 7
+    }
+  },
+  "cost_usd": 0.2102,
+  "checks": [
+    {
+      "card": "msb-visa-m-wave",
+      "card_url": "https://openwallet.vn/the/msb-visa-m-wave",
+      "bank": "msb",
+      "stratum": "cashback",
+      "field": "fees.annual",
+      "unit": "VND",
+      "question": "The annual fee (phí thường niên) of the main card (thẻ chính) of the card \"MSB Visa M.Wave\" (MSB), in VND",
+      "site": "https://www.msb.com.vn/",
+      "answer": {
+        "value": 499000,
+        "quote": "499.000 VNĐ/năm",
+        "url": "https://www.msb.com.vn/khach-hang-ca-nhan/the/msb-visa-m-wave/"
+      },
+      "call": {
+        "searches": 3,
+        "fetched": [
+          "https://www.msb.com.vn/en/retail-banking/cards/msb-visa-m-wave-2/",
+          "https://www.msb.com.vn/khach-hang-ca-nhan/the/msb-visa-m-wave/",
+          "https://www.msb.com.vn/msb-website/MSB_Biểu-phí-thẻ-2026-1-scaled.png",
+          "https://www.msb.com.vn/msb-website/MSB_Bie%CC%82%CC%89u-phi%CC%81-the%CC%89-2026-1-scaled.png"
+        ],
+        "cost_usd": 0.05466,
+        "raw": "```json\n{\"answers\": [{\"field\": \"fees.annual\", \"value\": 499000, \"quote\": \"499.000 VNĐ/năm\", \"url\": \"https://www.msb.com.vn/khach-hang-ca-nhan/the/msb-visa-m-wave/\"}, {\"field\": \"fees.foreign\", \"value\": null, \"quote\": \"\", \"url\": \"https://www.msb.com.vn/khach-hang-ca-nhan/the/msb-visa-m-wave/\"}, {\"field\": \"fees.cash_advance\", \"value\": null, \"quote\": \"\", \"url\": \"https://www.msb.com.vn/khach-hang-ca-nhan/the/msb-visa-m-wave/\"}, {\"field\": \"fees.late_payment\", \"value\": null, \"quote\": \"\", \"url\": \"https://www.msb.com.vn/khach-hang-ca-nhan/the/msb-visa-m-wave/\"}, {\"field\": \"fees.annual_supplementary\", \"value\": null, \"quote\": \"\", \"url\": \"https://www.msb.com.vn/khach-hang-ca-nhan/the/msb-visa-m-wave/\"}, {\"field\": \"interest_rate\", \"value\": null, \"quote\": \"\", \"url\": \"https://www.msb.com.vn/khach-hang-ca-nhan/the/msb-visa-m-wave/\"}, {\"field\": \"interest_free_days\", \"value\": 56, \"quote\": \"Miễn lãi dài ngày lên đến 56 ngày\", \"url\": \"https://www.msb.com.vn/khach-hang-ca-nhan/the/msb-visa-m-wave/\"}]}\n```"
+      },
+      "shown": 499000,
+      "verdict": "agree"
+    },
+    {
+      "card": "msb-visa-m-wave",
+      "card_url": "https://openwallet.vn/the/msb-visa-m-wave",
+      "bank": "msb",
+      "stratum": "cashback",
+      "field": "fees.foreign",
+      "unit": "%",
+      "question": "The fee on a transaction in a foreign currency (phí giao dịch ngoại tệ / phí xử lý giao dịch nước ngoài) of the card \"MSB Visa M.Wave\" (MSB), as a percent",
+      "site": "https://www.msb.com.vn/",
+      "answer": {
+        "value": null,
+        "quote": "",
+        "url": "https://www.msb.com.vn/khach-hang-ca-nhan/the/msb-visa-m-wave/"
+      },
+      "shown": 3,
+      "verdict": "not-found"
+    },
+    {
+      "card": "msb-visa-m-wave",
+      "card_url": "https://openwallet.vn/the/msb-visa-m-wave",
+      "bank": "msb",
+      "stratum": "cashback",
+      "field": "fees.cash_advance",
+      "unit": "%",
+      "question": "The cash advance / cash withdrawal fee (phí rút tiền mặt / ứng tiền mặt) of the card \"MSB Visa M.Wave\" (MSB), as a percent",
+      "site": "https://www.msb.com.vn/",
+      "answer": {
+        "value": null,
+        "quote": "",
+        "url": "https://www.msb.com.vn/khach-hang-ca-nhan/the/msb-visa-m-wave/"
+      },
+      "shown": 4,
+      "verdict": "not-found"
+    },
+    {
+      "card": "msb-visa-m-wave",
+      "card_url": "https://openwallet.vn/the/msb-visa-m-wave",
+      "bank": "msb",
+      "stratum": "cashback",
+      "field": "fees.late_payment",
+      "unit": "%",
+      "question": "The late payment fee (phí chậm thanh toán) of the card \"MSB Visa M.Wave\" (MSB), as a percent",
+      "site": "https://www.msb.com.vn/",
+      "answer": {
+        "value": null,
+        "quote": "",
+        "url": "https://www.msb.com.vn/khach-hang-ca-nhan/the/msb-visa-m-wave/"
+      },
+      "shown": 4.5,
+      "planted": true,
+      "shown_real": 5,
+      "verdict": "not-found"
+    },
+    {
+      "card": "msb-visa-m-wave",
+      "card_url": "https://openwallet.vn/the/msb-visa-m-wave",
+      "bank": "msb",
+      "stratum": "cashback",
+      "field": "fees.annual_supplementary",
+      "unit": "VND",
+      "question": "The annual fee of a supplementary card (thẻ phụ) of the card \"MSB Visa M.Wave\" (MSB), in VND",
+      "site": "https://www.msb.com.vn/",
+      "answer": {
+        "value": null,
+        "quote": "",
+        "url": "https://www.msb.com.vn/khach-hang-ca-nhan/the/msb-visa-m-wave/"
+      },
+      "shown": 199000,
+      "verdict": "not-found"
+    },
+    {
+      "card": "msb-visa-m-wave",
+      "card_url": "https://openwallet.vn/the/msb-visa-m-wave",
+      "bank": "msb",
+      "stratum": "cashback",
+      "field": "interest_rate",
+      "unit": "%",
+      "question": "The yearly interest rate (lãi suất) on purchases of the credit card \"MSB Visa M.Wave\" (MSB), as a percent per year",
+      "site": "https://www.msb.com.vn/",
+      "answer": {
+        "value": null,
+        "quote": "",
+        "url": "https://www.msb.com.vn/khach-hang-ca-nhan/the/msb-visa-m-wave/"
+      },
+      "shown": 3.75,
+      "verdict": "not-found"
+    },
+    {
+      "card": "msb-visa-m-wave",
+      "card_url": "https://openwallet.vn/the/msb-visa-m-wave",
+      "bank": "msb",
+      "stratum": "cashback",
+      "field": "interest_free_days",
+      "unit": "days",
+      "question": "The longest interest-free period (miễn lãi tối đa) of the credit card \"MSB Visa M.Wave\" (MSB), in days",
+      "site": "https://www.msb.com.vn/",
+      "answer": {
+        "value": 56,
+        "quote": "Miễn lãi dài ngày lên đến 56 ngày",
+        "url": "https://www.msb.com.vn/khach-hang-ca-nhan/the/msb-visa-m-wave/"
+      },
+      "shown": 56,
+      "verdict": "agree"
+    },
+    {
+      "card": "mb-mastercard-hi-ads",
+      "card_url": "https://openwallet.vn/the/mb-mastercard-hi-ads",
+      "bank": "mb",
+      "stratum": "other",
+      "field": "fees.annual",
+      "unit": "VND",
+      "question": "The annual fee (phí thường niên) of the main card (thẻ chính) of the card \"MB Mastercard Hi Ads\" (MBBank), in VND",
+      "site": "https://www.mbbank.com.vn/",
+      "answer": {
+        "value": null,
+        "quote": null,
+        "url": null
+      },
+      "call": {
+        "searches": 3,
+        "fetched": [
+          "https://www.mbbank.com.vn/resources/files/BIEU-PHI/2025/bieu-phi-the-da-nang-12122025.pdf"
+        ],
+        "cost_usd": 0.04344,
+        "raw": ""
+      },
+      "shown": 200000,
+      "verdict": "not-found"
+    },
+    {
+      "card": "mb-mastercard-hi-ads",
+      "card_url": "https://openwallet.vn/the/mb-mastercard-hi-ads",
+      "bank": "mb",
+      "stratum": "other",
+      "field": "fees.foreign",
+      "unit": "%",
+      "question": "The fee on a transaction in a foreign currency (phí giao dịch ngoại tệ / phí xử lý giao dịch nước ngoài) of the card \"MB Mastercard Hi Ads\" (MBBank), as a percent",
+      "site": "https://www.mbbank.com.vn/",
+      "answer": {
+        "value": null,
+        "quote": null,
+        "url": null
+      },
+      "shown": 1.5,
+      "verdict": "not-found"
+    },
+    {
+      "card": "mb-mastercard-hi-ads",
+      "card_url": "https://openwallet.vn/the/mb-mastercard-hi-ads",
+      "bank": "mb",
+      "stratum": "other",
+      "field": "fees.cash_advance",
+      "unit": "%",
+      "question": "The cash advance / cash withdrawal fee (phí rút tiền mặt / ứng tiền mặt) of the card \"MB Mastercard Hi Ads\" (MBBank), as a percent",
+      "site": "https://www.mbbank.com.vn/",
+      "answer": {
+        "value": null,
+        "quote": null,
+        "url": null
+      },
+      "shown": 3,
+      "verdict": "not-found"
+    },
+    {
+      "card": "mb-mastercard-hi-ads",
+      "card_url": "https://openwallet.vn/the/mb-mastercard-hi-ads",
+      "bank": "mb",
+      "stratum": "other",
+      "field": "fees.late_payment",
+      "unit": "%",
+      "question": "The late payment fee (phí chậm thanh toán) of the card \"MB Mastercard Hi Ads\" (MBBank), as a percent",
+      "site": "https://www.mbbank.com.vn/",
+      "answer": {
+        "value": null,
+        "quote": null,
+        "url": null
+      },
+      "shown": 6.5,
+      "planted": true,
+      "shown_real": 6,
+      "verdict": "not-found"
+    },
+    {
+      "card": "mb-mastercard-hi-ads",
+      "card_url": "https://openwallet.vn/the/mb-mastercard-hi-ads",
+      "bank": "mb",
+      "stratum": "other",
+      "field": "fees.issuance",
+      "unit": "VND",
+      "question": "The issuance fee (phí phát hành) of the main card of the card \"MB Mastercard Hi Ads\" (MBBank), in VND",
+      "site": "https://www.mbbank.com.vn/",
+      "answer": {
+        "value": null,
+        "quote": null,
+        "url": null
+      },
+      "shown": 70000,
+      "verdict": "not-found"
+    },
+    {
+      "card": "mb-mastercard-hi-ads",
+      "card_url": "https://openwallet.vn/the/mb-mastercard-hi-ads",
+      "bank": "mb",
+      "stratum": "other",
+      "field": "interest_rate",
+      "unit": "%",
+      "question": "The yearly interest rate (lãi suất) on purchases of the credit card \"MB Mastercard Hi Ads\" (MBBank), as a percent per year",
+      "site": "https://www.mbbank.com.vn/",
+      "answer": {
+        "value": null,
+        "quote": null,
+        "url": null
+      },
+      "shown": 34.5,
+      "verdict": "not-found"
+    },
+    {
+      "card": "homecredit-credit",
+      "card_url": "https://openwallet.vn/the/homecredit-credit",
+      "bank": "homecredit",
+      "stratum": "cashback",
+      "field": "fees.annual",
+      "unit": "VND",
+      "question": "The annual fee (phí thường niên) of the main card (thẻ chính) of the card \"Thẻ tín dụng Home Credit\" (Home Credit), in VND",
+      "site": "https://www.homecredit.vn/",
+      "answer": {
+        "value": 0,
+        "quote": "Phí phát hành thẻ, phí thường niên, phí gia hạn thẻ Miễn phí",
+        "url": "https://www.homecredit.vn/upload/2609_Credit_Card_tariff_VN_ff1e281fb6.pdf"
+      },
+      "call": {
+        "searches": 1,
+        "fetched": [
+          "https://www.homecredit.vn/",
+          "https://www.homecredit.vn/upload/2609_Credit_Card_tariff_VN_ff1e281fb6.pdf",
+          "https://www.homecredit.vn/the-tin-dung-online"
+        ],
+        "cost_usd": 0.02211,
+        "raw": "```json\n{\"answers\": [\n{\"field\": \"fees.annual\", \"value\": 0, \"quote\": \"Phí phát hành thẻ, phí thường niên, phí gia hạn thẻ Miễn phí\", \"url\": \"https://www.homecredit.vn/upload/2609_Credit_Card_tariff_VN_ff1e281fb6.pdf\"},\n{\"field\": \"fees.foreign\", \"value\": 4, \"quote\": \"Phí chuyển đổi giao dịch ngoại tệ 4% giá trị giao dịch\", \"url\": \"https://www.homecredit.vn/upload/2609_Credit_Card_tariff_VN_ff1e281fb6.pdf\"},\n{\"field\": \"fees.cash_advance\", \"value\": 3, \"quote\": \"Phí rút tiền Không áp dụng 3% giá trị giao dịch (Tối thiểu 30.000)\", \"url\": \"https://www.homecredit.vn/upload/2609_Credit_Card_tariff_VN_ff1e281fb6.pdf\"},\n{\"field\": \"fees.late_payment\", \"value\": 0.12, \"quote\": \"Phí chậm thanh toán 0,12% số tiền tối thiểu chưa thanh toán/ ngày (h)\", \"url\": \"https://www.homecredit.vn/upload/2609_Credit_Card_tariff_VN_ff1e281fb6.pdf\"},\n{\"field\": \"fees.issuance\", \"value\": 0, \"quote\": \"Phí phát hành thẻ, phí thường niên, phí gia hạn thẻ Miễn phí\", \"url\": \"https://www.homecredit.vn/upload/2609_Credit_Card_tariff_VN_ff1e281fb6.pdf\"},\n{\"field\": \"interest_rate\", \"value\": 49.5, \"quote\": \"Lãi suất (g) 49,5%/ năm\", \"url\": \"https://www.homecredit.vn/upload/2609_Credit_Card_tariff_VN_ff1e281fb6.pdf\"},\n{\"field\": \"interest_free_days\", \"value\": 45, \"quote\": \"Thẻ tín dụng Home Credit có thời gian miễn lãi lên đến 45 ngày.\", \"url\": \"https://www.homecredit.vn/the-tin-dung-online\"}\n]}\n```"
+      },
+      "shown": 0,
+      "verdict": "agree"
+    },
+    {
+      "card": "homecredit-credit",
+      "card_url": "https://openwallet.vn/the/homecredit-credit",
+      "bank": "homecredit",
+      "stratum": "cashback",
+      "field": "fees.foreign",
+      "unit": "%",
+      "question": "The fee on a transaction in a foreign currency (phí giao dịch ngoại tệ / phí xử lý giao dịch nước ngoài) of the card \"Thẻ tín dụng Home Credit\" (Home Credit), as a percent",
+      "site": "https://www.homecredit.vn/",
+      "answer": {
+        "value": 4,
+        "quote": "Phí chuyển đổi giao dịch ngoại tệ 4% giá trị giao dịch",
+        "url": "https://www.homecredit.vn/upload/2609_Credit_Card_tariff_VN_ff1e281fb6.pdf"
+      },
+      "shown": 4,
+      "verdict": "agree"
+    },
+    {
+      "card": "homecredit-credit",
+      "card_url": "https://openwallet.vn/the/homecredit-credit",
+      "bank": "homecredit",
+      "stratum": "cashback",
+      "field": "fees.cash_advance",
+      "unit": "%",
+      "question": "The cash advance / cash withdrawal fee (phí rút tiền mặt / ứng tiền mặt) of the card \"Thẻ tín dụng Home Credit\" (Home Credit), as a percent",
+      "site": "https://www.homecredit.vn/",
+      "answer": {
+        "value": 3,
+        "quote": "Phí rút tiền Không áp dụng 3% giá trị giao dịch (Tối thiểu 30.000)",
+        "url": "https://www.homecredit.vn/upload/2609_Credit_Card_tariff_VN_ff1e281fb6.pdf"
+      },
+      "shown": 3,
+      "verdict": "agree"
+    },
+    {
+      "card": "homecredit-credit",
+      "card_url": "https://openwallet.vn/the/homecredit-credit",
+      "bank": "homecredit",
+      "stratum": "cashback",
+      "field": "fees.late_payment",
+      "unit": "%",
+      "question": "The late payment fee (phí chậm thanh toán) of the card \"Thẻ tín dụng Home Credit\" (Home Credit), as a percent",
+      "site": "https://www.homecredit.vn/",
+      "answer": {
+        "value": 0.12,
+        "quote": "Phí chậm thanh toán 0,12% số tiền tối thiểu chưa thanh toán/ ngày (h)",
+        "url": "https://www.homecredit.vn/upload/2609_Credit_Card_tariff_VN_ff1e281fb6.pdf"
+      },
+      "shown": 0.12,
+      "verdict": "agree"
+    },
+    {
+      "card": "homecredit-credit",
+      "card_url": "https://openwallet.vn/the/homecredit-credit",
+      "bank": "homecredit",
+      "stratum": "cashback",
+      "field": "fees.issuance",
+      "unit": "VND",
+      "question": "The issuance fee (phí phát hành) of the main card of the card \"Thẻ tín dụng Home Credit\" (Home Credit), in VND",
+      "site": "https://www.homecredit.vn/",
+      "answer": {
+        "value": 0,
+        "quote": "Phí phát hành thẻ, phí thường niên, phí gia hạn thẻ Miễn phí",
+        "url": "https://www.homecredit.vn/upload/2609_Credit_Card_tariff_VN_ff1e281fb6.pdf"
+      },
+      "shown": 0,
+      "verdict": "agree"
+    },
+    {
+      "card": "homecredit-credit",
+      "card_url": "https://openwallet.vn/the/homecredit-credit",
+      "bank": "homecredit",
+      "stratum": "cashback",
+      "field": "interest_rate",
+      "unit": "%",
+      "question": "The yearly interest rate (lãi suất) on purchases of the credit card \"Thẻ tín dụng Home Credit\" (Home Credit), as a percent per year",
+      "site": "https://www.homecredit.vn/",
+      "answer": {
+        "value": 49.5,
+        "quote": "Lãi suất (g) 49,5%/ năm",
+        "url": "https://www.homecredit.vn/upload/2609_Credit_Card_tariff_VN_ff1e281fb6.pdf"
+      },
+      "shown": 49.5,
+      "verdict": "agree"
+    },
+    {
+      "card": "homecredit-credit",
+      "card_url": "https://openwallet.vn/the/homecredit-credit",
+      "bank": "homecredit",
+      "stratum": "cashback",
+      "field": "interest_free_days",
+      "unit": "days",
+      "question": "The longest interest-free period (miễn lãi tối đa) of the credit card \"Thẻ tín dụng Home Credit\" (Home Credit), in days",
+      "site": "https://www.homecredit.vn/",
+      "answer": {
+        "value": 45,
+        "quote": "Thẻ tín dụng Home Credit có thời gian miễn lãi lên đến 45 ngày.",
+        "url": "https://www.homecredit.vn/the-tin-dung-online"
+      },
+      "shown": 45,
+      "verdict": "agree"
+    },
+    {
+      "card": "namabank-mastercard-debit",
+      "card_url": "https://openwallet.vn/the/namabank-mastercard-debit",
+      "bank": "namabank",
+      "stratum": "other",
+      "field": "fees.annual",
+      "unit": "VND",
+      "question": "The annual fee (phí thường niên) of the main card (thẻ chính) of the card \"Mastercard Debit\" (Nam A Bank), in VND",
+      "site": "https://namabank.com.vn/",
+      "answer": {
+        "value": 0,
+        "quote": "2 Phí thường niên Miễn phí",
+        "url": "https://www.namabank.com.vn/Data/Sites/1/media/bieu-phi/bieu-phi-the-ghi-no-the-tra-truoc-4.9.25.pdf"
+      },
+      "call": {
+        "searches": 2,
+        "fetched": [
+          "https://www.namabank.com.vn/mastercard-debit-1",
+          "https://www.namabank.com.vn/Data/Sites/1/media/the/2025/biểu-mẫu/Bieu phi the ghi no, the tra truoc (hieu luc 04.09.2025).pdf",
+          "https://www.namabank.com.vn/Data/Sites/1/media/bieu-phi/bieu-phi-the-ghi-no-the-tra-truoc-4.9.25.pdf"
+        ],
+        "cost_usd": 0.03787,
+        "raw": "```json\n{\"answers\": [{\"field\": \"fees.annual\", \"value\": 0, \"quote\": \"2 Phí thường niên Miễn phí\", \"url\": \"https://www.namabank.com.vn/Data/Sites/1/media/bieu-phi/bieu-phi-the-ghi-no-the-tra-truoc-4.9.25.pdf\"}, {\"field\": \"fees.foreign\", \"value\": 3, \"quote\": \"8 Phí giao dịch ngoại tệ Không áp dụng 3%/số tiền giao dịch\", \"url\": \"https://www.namabank.com.vn/Data/Sites/1/media/bieu-phi/bieu-phi-the-ghi-no-the-tra-truoc-4.9.25.pdf\"}, {\"field\": \"fees.issuance\", \"value\": 0, \"quote\": \"1.1 Phí phát hành thẻ Miễn phí\", \"url\": \"https://www.namabank.com.vn/Data/Sites/1/media/bieu-phi/bieu-phi-the-ghi-no-the-tra-truoc-4.9.25.pdf\"}]}\n```"
+      },
+      "shown": 0,
+      "verdict": "agree"
+    },
+    {
+      "card": "namabank-mastercard-debit",
+      "card_url": "https://openwallet.vn/the/namabank-mastercard-debit",
+      "bank": "namabank",
+      "stratum": "other",
+      "field": "fees.foreign",
+      "unit": "%",
+      "question": "The fee on a transaction in a foreign currency (phí giao dịch ngoại tệ / phí xử lý giao dịch nước ngoài) of the card \"Mastercard Debit\" (Nam A Bank), as a percent",
+      "site": "https://namabank.com.vn/",
+      "answer": {
+        "value": 3,
+        "quote": "8 Phí giao dịch ngoại tệ Không áp dụng 3%/số tiền giao dịch",
+        "url": "https://www.namabank.com.vn/Data/Sites/1/media/bieu-phi/bieu-phi-the-ghi-no-the-tra-truoc-4.9.25.pdf"
+      },
+      "shown": 3,
+      "verdict": "agree"
+    },
+    {
+      "card": "namabank-mastercard-debit",
+      "card_url": "https://openwallet.vn/the/namabank-mastercard-debit",
+      "bank": "namabank",
+      "stratum": "other",
+      "field": "fees.issuance",
+      "unit": "VND",
+      "question": "The issuance fee (phí phát hành) of the main card of the card \"Mastercard Debit\" (Nam A Bank), in VND",
+      "site": "https://namabank.com.vn/",
+      "answer": {
+        "value": 0,
+        "quote": "1.1 Phí phát hành thẻ Miễn phí",
+        "url": "https://www.namabank.com.vn/Data/Sites/1/media/bieu-phi/bieu-phi-the-ghi-no-the-tra-truoc-4.9.25.pdf"
+      },
+      "shown": 0,
+      "verdict": "agree"
+    },
+    {
+      "card": "tpbank-evo-visa",
+      "card_url": "https://openwallet.vn/the/tpbank-evo-visa",
+      "bank": "tpbank",
+      "stratum": "cashback",
+      "field": "fees.annual",
+      "unit": "VND",
+      "question": "The annual fee (phí thường niên) of the main card (thẻ chính) of the card \"TPBank EVO Visa\" (TPBank), in VND",
+      "site": "https://tpb.vn/",
+      "answer": {
+        "value": 0,
+        "quote": "Phí thường niên • 0 VND",
+        "url": "https://tpb.vn/wps/wcm/connect/1ad9b921-768a-4d5d-a7d1-c819d9fb3bd0/13022026_BIEU-PHI-THE-TIN-DUNG-QUOC-TE-TPBANK.pdf?MOD=AJPERES"
+      },
+      "call": {
+        "searches": 3,
+        "fetched": [
+          "https://tpb.vn/wps/wcm/connect/1ad9b921-768a-4d5d-a7d1-c819d9fb3bd0/13022026_BIEU-PHI-THE-TIN-DUNG-QUOC-TE-TPBANK.pdf?MOD=AJPERES"
+        ],
+        "cost_usd": 0.05209,
+        "raw": "```json\n{\"answers\": [\n{\"field\": \"fees.annual\", \"value\": 0, \"quote\": \"Phí thường niên • 0 VND\", \"url\": \"https://tpb.vn/wps/wcm/connect/1ad9b921-768a-4d5d-a7d1-c819d9fb3bd0/13022026_BIEU-PHI-THE-TIN-DUNG-QUOC-TE-TPBANK.pdf?MOD=AJPERES\"},\n{\"field\": \"fees.foreign\", \"value\": 3.0, \"quote\": \"Thẻ tín dụng quốc tế TPBank EVO 3.0%/giá trị giao dịch\", \"url\": \"https://tpb.vn/wps/wcm/connect/1ad9b921-768a-4d5d-a7d1-c819d9fb3bd0/13022026_BIEU-PHI-THE-TIN-DUNG-QUOC-TE-TPBANK.pdf?MOD=AJPERES\"},\n{\"field\": \"fees.cash_advance\", \"value\": 4.4, \"quote\": \"Thẻ tín dụng quốc tế TPBank Visa 4.4% giá trị giao dịch 110.000 VND\", \"url\": \"https://tpb.vn/wps/wcm/connect/1ad9b921-768a-4d5d-a7d1-c819d9fb3bd0/13022026_BIEU-PHI-THE-TIN-DUNG-QUOC-TE-TPBANK.pdf?MOD=AJPERES\"},\n{\"field\": \"fees.late_payment\", \"value\": 4.4, \"quote\": \"Thẻ tín dụng quốc tế TPBank Visa 4.4% số tiền chậm thanh toán 110.000 VND\", \"url\": \"https://tpb.vn/wps/wcm/connect/1ad9b921-768a-4d5d-a7d1-c819d9fb3bd0/13022026_BIEU-PHI-THE-TIN-DUNG-QUOC-TE-TPBANK.pdf?MOD=AJPERES\"},\n{\"field\": \"fees.issuance\", \"value\": 0, \"quote\": \"Thẻ EVO Card/WIN EVO Card: Miễn phí\", \"url\": \"https://tpb.vn/wps/wcm/connect/1ad9b921-768a-4d5d-a7d1-c819d9fb3bd0/13022026_BIEU-PHI-THE-TIN-DUNG-QUOC-TE-TPBANK.pdf?MOD=AJPERES\"},\n{\"field\": \"interest_free_days\", \"value\": 45, \"quote\": \"miễn lãi tối đa tới 45 ngày\", \"url\": \"https://evocard.tpb.vn/uudai/universal-campaign/tra-gop\"}\n]}\n```"
+      },
+      "shown": 495000,
+      "verdict": "differ",
+      "tiebreak": {
+        "winner": "bank",
+        "value": 0,
+        "quote": "Phí thường niên • 0 VND",
+        "url": "https://tpb.vn/wps/wcm/connect/01d9edaf-2b89-43cf-90c6-f04de788e40f/BIEU-PHI-THE-TIN-DUNG-QUOC-TE-TPBANK_20261022.pdf?MOD=AJPERES",
+        "ours_was": "B",
+        "model": "claude-sonnet-5-5"
+      },
+      "reported": {
+        "url": "https://github.com/openwalletvn/openwallet-auditor/issues/6",
+        "at": "2026-12-04T15:29:38.472Z"
+      }
+    },
+    {
+      "card": "tpbank-evo-visa",
+      "card_url": "https://openwallet.vn/the/tpbank-evo-visa",
+      "bank": "tpbank",
+      "stratum": "cashback",
+      "field": "fees.foreign",
+      "unit": "%",
+      "question": "The fee on a transaction in a foreign currency (phí giao dịch ngoại tệ / phí xử lý giao dịch nước ngoài) of the card \"TPBank EVO Visa\" (TPBank), as a percent",
+      "site": "https://tpb.vn/",
+      "answer": {
+        "value": 3,
+        "quote": "Thẻ tín dụng quốc tế TPBank EVO 3.0%/giá trị giao dịch",
+        "url": "https://tpb.vn/wps/wcm/connect/1ad9b921-768a-4d5d-a7d1-c819d9fb3bd0/13022026_BIEU-PHI-THE-TIN-DUNG-QUOC-TE-TPBANK.pdf?MOD=AJPERES"
+      },
+      "shown": 3,
+      "verdict": "agree"
+    },
+    {
+      "card": "tpbank-evo-visa",
+      "card_url": "https://openwallet.vn/the/tpbank-evo-visa",
+      "bank": "tpbank",
+      "stratum": "cashback",
+      "field": "fees.cash_advance",
+      "unit": "%",
+      "question": "The cash advance / cash withdrawal fee (phí rút tiền mặt / ứng tiền mặt) of the card \"TPBank EVO Visa\" (TPBank), as a percent",
+      "site": "https://tpb.vn/",
+      "answer": {
+        "value": 4.4,
+        "quote": "Thẻ tín dụng quốc tế TPBank Visa 4.4% giá trị giao dịch 110.000 VND",
+        "url": "https://tpb.vn/wps/wcm/connect/1ad9b921-768a-4d5d-a7d1-c819d9fb3bd0/13022026_BIEU-PHI-THE-TIN-DUNG-QUOC-TE-TPBANK.pdf?MOD=AJPERES"
+      },
+      "shown": 4.4,
+      "verdict": "agree"
+    },
+    {
+      "card": "tpbank-evo-visa",
+      "card_url": "https://openwallet.vn/the/tpbank-evo-visa",
+      "bank": "tpbank",
+      "stratum": "cashback",
+      "field": "fees.late_payment",
+      "unit": "%",
+      "question": "The late payment fee (phí chậm thanh toán) of the card \"TPBank EVO Visa\" (TPBank), as a percent",
+      "site": "https://tpb.vn/",
+      "answer": {
+        "value": 4.4,
+        "quote": "Thẻ tín dụng quốc tế TPBank Visa 4.4% số tiền chậm thanh toán 110.000 VND",
+        "url": "https://tpb.vn/wps/wcm/connect/1ad9b921-768a-4d5d-a7d1-c819d9fb3bd0/13022026_BIEU-PHI-THE-TIN-DUNG-QUOC-TE-TPBANK.pdf?MOD=AJPERES"
+      },
+      "shown": 4.4,
+      "verdict": "agree"
+    },
+    {
+      "card": "tpbank-evo-visa",
+      "card_url": "https://openwallet.vn/the/tpbank-evo-visa",
+      "bank": "tpbank",
+      "stratum": "cashback",
+      "field": "fees.issuance",
+      "unit": "VND",
+      "question": "The issuance fee (phí phát hành) of the main card of the card \"TPBank EVO Visa\" (TPBank), in VND",
+      "site": "https://tpb.vn/",
+      "answer": {
+        "value": 0,
+        "quote": "Thẻ EVO Card/WIN EVO Card: Miễn phí",
+        "url": "https://tpb.vn/wps/wcm/connect/1ad9b921-768a-4d5d-a7d1-c819d9fb3bd0/13022026_BIEU-PHI-THE-TIN-DUNG-QUOC-TE-TPBANK.pdf?MOD=AJPERES"
+      },
+      "shown": 0,
+      "verdict": "agree"
+    },
+    {
+      "card": "tpbank-evo-visa",
+      "card_url": "https://openwallet.vn/the/tpbank-evo-visa",
+      "bank": "tpbank",
+      "stratum": "cashback",
+      "field": "interest_free_days",
+      "unit": "days",
+      "question": "The longest interest-free period (miễn lãi tối đa) of the credit card \"TPBank EVO Visa\" (TPBank), in days",
+      "site": "https://tpb.vn/",
+      "answer": {
+        "value": 45,
+        "quote": "miễn lãi tối đa tới 45 ngày",
+        "url": "https://evocard.tpb.vn/uudai/universal-campaign/tra-gop"
+      },
+      "shown": 45,
+      "verdict": "agree"
+    }
+  ],
+  "tiebreak_cost_usd": 0.358
+}
