@@ -22,9 +22,19 @@ jobs:
     timeout-minutes: 20
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      OWALSKI_DISCORD_WEBHOOK: ${{ secrets.OWALSKI_DISCORD_WEBHOOK }}
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      HAS_APP: ${{ secrets.OWALSKI_APP_ID != '' }}
     steps:
       - uses: actions/checkout@v4
+      # owalski[bot]: its own GitHub App, so findings are filed and closed under its name. Without the secrets
+      # (OWALSKI_APP_ID, OWALSKI_APP_PRIVATE_KEY) they go out as github-actions[bot], as before.
+      - id: app
+        if: env.HAS_APP == 'true'
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ secrets.OWALSKI_APP_ID }}
+          private-key: ${{ secrets.OWALSKI_APP_PRIVATE_KEY }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -32,6 +42,8 @@ jobs:
       - run: npm ci
       - run: npm run audit:tiebreak -- "${{ inputs.run }}" --redo "${{ inputs.checks }}"
       - run: npm run audit:report -- "${{ inputs.run }}"
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token || secrets.GITHUB_TOKEN }}
       - run: npm run audit:scorecard
       - name: Commit
         run: |
