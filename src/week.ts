@@ -1,7 +1,7 @@
-// Owalski's weekly audit: O1 random cards, stratified (10 with cashback, 5 others) → O3 blind answers (all key numbers of a card in one call) → O4 compare with
+// Owalski's weekly audit: O1 random cards, stratified (5 with cashback, 3 others) → O3 blind answers (all key numbers of a card in one call) → O4 compare with
 // what openwallet.vn shows (with planted errors).
 //
-//   npm run audit:week [-- --cards 15] [--cashback 10] [--date YYYY-MM-DD]
+//   npm run audit:week [-- --cards 8] [--cashback 5] [--date YYYY-MM-DD]
 //
 // Writes runs/<date>-week.json: the seed, the model, every question, every page the answering step fetched, its answer
 // and quote, what openwallet.vn showed, the verdict, and which checks were planted. Planted errors test Owalski itself:
@@ -31,8 +31,8 @@ export function plantedValue(v: number, unit: string, r: () => number): number {
 
 async function main() {
     const args = process.argv.slice(2);
-    const n = args.includes('--cards') ? Number(args[args.indexOf('--cards') + 1]) : 15;
-    // Of those, how many from cards with cashback (owner, 2026-12-01: 10 of 15)
+    const n = args.includes('--cards') ? Number(args[args.indexOf('--cards') + 1]) : 8;
+    // Of those, how many from cards with cashback (owner: 10 of 15 on 2026-12-01; 8 cards a week from 2026-12-04, budget)
     const nCashback = args.includes('--cashback') ? Number(args[args.indexOf('--cashback') + 1]) : Math.round(n * 2 / 3);
     const date = args.includes('--date') ? args[args.indexOf('--date') + 1] : new Date().toISOString().slice(0, 10);
     acquireLock('week');

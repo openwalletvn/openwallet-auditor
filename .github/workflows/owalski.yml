@@ -10,7 +10,7 @@ on:
     inputs:
       cards:
         description: 'Cards to audit (every key number of each)'
-        default: '15'
+        default: '8'
 
 concurrency:
   group: owalski
@@ -49,7 +49,7 @@ jobs:
         run: |
           gh label create de-xuat-sua --color D93F0B --description "Owalski's finding - openwallet.vn differs from the bank's page" 2>/dev/null || true
       - name: Weekly sample, blind answers, compare
-        run: npm run audit:week -- --cards "${{ inputs.cards || '15' }}"
+        run: npm run audit:week -- --cards "${{ inputs.cards || '8' }}"
       - name: Tiebreak the disagreements
         run: npm run audit:tiebreak
       - name: File findings
