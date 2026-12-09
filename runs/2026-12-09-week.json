@@ -1,0 +1,979 @@
+{
+  "date": "2026-12-09",
+  "at": "2026-12-09T09:23:40.660Z",
+  "task": "week",
+  "bot": "owalski",
+  "runner": "actions",
+  "model": "claude-haiku-5-5",
+  "seed": 20261209,
+  "sampling": "stratified-cards",
+  "cards": 8,
+  "strata": {
+    "cashback": {
+      "quota": 5,
+      "scanned": 5
+    },
+    "other": {
+      "quota": 3,
+      "scanned": 20
+    }
+  },
+  "cost_usd": 0.3517,
+  "checks": [
+    {
+      "card": "mb-visa-hi-biz",
+      "card_url": "https://openwallet.vn/the/mb-visa-hi-biz",
+      "bank": "mb",
+      "stratum": "other",
+      "field": "fees.annual",
+      "unit": "VND",
+      "question": "The annual fee (phí thường niên) of the main card (thẻ chính) of the card \"Thẻ doanh nghiệp đa năng MB Visa Hi BIZ\" (MBBank), in VND",
+      "site": "https://www.mbbank.com.vn/",
+      "answer": {
+        "value": null,
+        "quote": "Miễn phí thường niên năm đầu, các năm sau thu theo biểu phí đã được ban hành",
+        "url": "https://www.mbbank.com.vn/to-chuc/doanh-nghiep/the/the-da-nang/the-doanh-nghiep-da-nang-hi-biz"
+      },
+      "call": {
+        "searches": 3,
+        "fetched": [
+          "https://www.mbbank.com.vn/to-chuc/doanh-nghiep/the/the-da-nang/the-doanh-nghiep-da-nang-hi-biz",
+          "https://www.mbbank.com.vn/to-chuc/doanh-nghiep/the/the-da-nang/the-doanh-nghiep-da-nang-hi-biz"
+        ],
+        "cost_usd": 0.04878,
+        "raw": "```json\n{\"answers\": [\n{\"field\": \"fees.annual\", \"value\": null, \"quote\": \"Miễn phí thường niên năm đầu, các năm sau thu theo biểu phí đã được ban hành\", \"url\": \"https://www.mbbank.com.vn/to-chuc/doanh-nghiep/the/the-da-nang/the-doanh-nghiep-da-nang-hi-biz\"},\n{\"field\": \"fees.foreign\", \"value\": 1.2, \"quote\": \"Phí chuyển đổi ngoại tệ chỉ 1,2%\", \"url\": \"https://www.mbbank.com.vn/to-chuc/doanh-nghiep/the/the-da-nang/the-doanh-nghiep-da-nang-hi-biz\"},\n{\"field\": \"fees.cash_advance\", \"value\": null, \"quote\": \"\", \"url\": \"https://www.mbbank.com.vn/to-chuc/doanh-nghiep/the/the-da-nang/the-doanh-nghiep-da-nang-hi-biz\"},\n{\"field\": \"fees.late_payment\", \"value\": null, \"quote\": \"\", \"url\": \"https://www.mbbank.com.vn/to-chuc/doanh-nghiep/the/the-da-nang/the-doanh-nghiep-da-nang-hi-biz\"},\n{\"field\": \"fees.issuance\", \"value\": 0, \"quote\": \"Miễn phí phát hành thẻ mới\", \"url\": \"https://www.mbbank.com.vn/to-chuc/doanh-nghiep/the/the-da-nang/the-doanh-nghiep-da-nang-hi-biz\"},\n{\"field\": \"interest_rate\", \"value\": null, \"quote\": \"\", \"url\": \"https://www.mbbank.com.vn/to-chuc/doanh-nghiep/the/the-da-nang/the-doanh-nghiep-da-nang-hi-biz\"},\n{\"field\": \"interest_free_days\", \"value\": null, \"quote\": \"\", \"url\": \"https://www.mbbank.com.vn/to-chuc/doanh-nghiep/the/the-da-nang/the-doanh-nghiep-da-nang-hi-biz\"}\n]}\n```"
+      },
+      "shown": 300000,
+      "verdict": "not-found"
+    },
+    {
+      "card": "mb-visa-hi-biz",
+      "card_url": "https://openwallet.vn/the/mb-visa-hi-biz",
+      "bank": "mb",
+      "stratum": "other",
+      "field": "fees.foreign",
+      "unit": "%",
+      "question": "The fee on a transaction in a foreign currency (phí giao dịch ngoại tệ / phí xử lý giao dịch nước ngoài) of the card \"Thẻ doanh nghiệp đa năng MB Visa Hi BIZ\" (MBBank), as a percent",
+      "site": "https://www.mbbank.com.vn/",
+      "answer": {
+        "value": 1.2,
+        "quote": "Phí chuyển đổi ngoại tệ chỉ 1,2%",
+        "url": "https://www.mbbank.com.vn/to-chuc/doanh-nghiep/the/the-da-nang/the-doanh-nghiep-da-nang-hi-biz"
+      },
+      "shown": 1.2,
+      "verdict": "agree"
+    },
+    {
+      "card": "mb-visa-hi-biz",
+      "card_url": "https://openwallet.vn/the/mb-visa-hi-biz",
+      "bank": "mb",
+      "stratum": "other",
+      "field": "fees.cash_advance",
+      "unit": "%",
+      "question": "The cash advance / cash withdrawal fee (phí rút tiền mặt / ứng tiền mặt) of the card \"Thẻ doanh nghiệp đa năng MB Visa Hi BIZ\" (MBBank), as a percent",
+      "site": "https://www.mbbank.com.vn/",
+      "answer": {
+        "value": null,
+        "quote": "",
+        "url": "https://www.mbbank.com.vn/to-chuc/doanh-nghiep/the/the-da-nang/the-doanh-nghiep-da-nang-hi-biz"
+      },
+      "shown": 8,
+      "verdict": "not-found"
+    },
+    {
+      "card": "mb-visa-hi-biz",
+      "card_url": "https://openwallet.vn/the/mb-visa-hi-biz",
+      "bank": "mb",
+      "stratum": "other",
+      "field": "fees.late_payment",
+      "unit": "%",
+      "question": "The late payment fee (phí chậm thanh toán) of the card \"Thẻ doanh nghiệp đa năng MB Visa Hi BIZ\" (MBBank), as a percent",
+      "site": "https://www.mbbank.com.vn/",
+      "answer": {
+        "value": null,
+        "quote": "",
+        "url": "https://www.mbbank.com.vn/to-chuc/doanh-nghiep/the/the-da-nang/the-doanh-nghiep-da-nang-hi-biz"
+      },
+      "shown": 5,
+      "verdict": "not-found"
+    },
+    {
+      "card": "mb-visa-hi-biz",
+      "card_url": "https://openwallet.vn/the/mb-visa-hi-biz",
+      "bank": "mb",
+      "stratum": "other",
+      "field": "fees.issuance",
+      "unit": "VND",
+      "question": "The issuance fee (phí phát hành) of the main card of the card \"Thẻ doanh nghiệp đa năng MB Visa Hi BIZ\" (MBBank), in VND",
+      "site": "https://www.mbbank.com.vn/",
+      "answer": {
+        "value": 0,
+        "quote": "Miễn phí phát hành thẻ mới",
+        "url": "https://www.mbbank.com.vn/to-chuc/doanh-nghiep/the/the-da-nang/the-doanh-nghiep-da-nang-hi-biz"
+      },
+      "shown": 0,
+      "verdict": "agree"
+    },
+    {
+      "card": "mb-visa-hi-biz",
+      "card_url": "https://openwallet.vn/the/mb-visa-hi-biz",
+      "bank": "mb",
+      "stratum": "other",
+      "field": "interest_rate",
+      "unit": "%",
+      "question": "The yearly interest rate (lãi suất) on purchases of the credit card \"Thẻ doanh nghiệp đa năng MB Visa Hi BIZ\" (MBBank), as a percent per year",
+      "site": "https://www.mbbank.com.vn/",
+      "answer": {
+        "value": null,
+        "quote": "",
+        "url": "https://www.mbbank.com.vn/to-chuc/doanh-nghiep/the/the-da-nang/the-doanh-nghiep-da-nang-hi-biz"
+      },
+      "shown": 18,
+      "verdict": "not-found"
+    },
+    {
+      "card": "mb-visa-hi-biz",
+      "card_url": "https://openwallet.vn/the/mb-visa-hi-biz",
+      "bank": "mb",
+      "stratum": "other",
+      "field": "interest_free_days",
+      "unit": "days",
+      "question": "The longest interest-free period (miễn lãi tối đa) of the credit card \"Thẻ doanh nghiệp đa năng MB Visa Hi BIZ\" (MBBank), in days",
+      "site": "https://www.mbbank.com.vn/",
+      "answer": {
+        "value": null,
+        "quote": "",
+        "url": "https://www.mbbank.com.vn/to-chuc/doanh-nghiep/the/the-da-nang/the-doanh-nghiep-da-nang-hi-biz"
+      },
+      "shown": 45,
+      "verdict": "not-found"
+    },
+    {
+      "card": "vib-rewards-unlimited",
+      "card_url": "https://openwallet.vn/the/vib-rewards-unlimited",
+      "bank": "vib",
+      "stratum": "other",
+      "field": "fees.annual",
+      "unit": "VND",
+      "question": "The annual fee (phí thường niên) of the main card (thẻ chính) of the card \"VIB Rewards Unlimited\" (VIB), in VND",
+      "site": "http://vib.com.vn/",
+      "answer": {
+        "value": 499000,
+        "quote": "Phí thường niên thẻ chính · 499.000 VNĐ",
+        "url": "https://www.vib.com.vn/vn/the-tin-dung/vib-reward-unlimited/bieu-phi-va-dieu-kien"
+      },
+      "call": {
+        "searches": 2,
+        "fetched": [],
+        "cost_usd": 0.02544,
+        "raw": "{\"answers\": [{\"field\": \"fees.annual\", \"value\": 499000, \"quote\": \"Phí thường niên thẻ chính · 499.000 VNĐ\", \"url\": \"https://www.vib.com.vn/vn/the-tin-dung/vib-reward-unlimited/bieu-phi-va-dieu-kien\"}, {\"field\": \"fees.foreign\", \"value\": 3.5, \"quote\": \"Phí quản lý giao dịch ngoại tệ · 3.5% (tối thiểu: 10.000 VNĐ)\", \"url\": \"https://www.vib.com.vn/vn/the-tin-dung/vib-reward-unlimited/bieu-phi-va-dieu-kien\"}, {\"field\": \"fees.cash_advance\", \"value\": 4, \"quote\": \"Phí ứng/rút tiền mặt · 4% (tối thiểu: 100.000 VNĐ)\", \"url\": \"https://www.vib.com.vn/vn/the-tin-dung/vib-reward-unlimited/bieu-phi-va-dieu-kien\"}, {\"field\": \"fees.late_payment\", \"value\": 4, \"quote\": \"Phí chậm thanh toán · 4%/số tiền chậm thanh toán (tối thiểu: 200.000 VNĐ, tối đa 2.000.000 VNĐ)\", \"url\": \"https://www.vib.com.vn/vn/the-tin-dung/vib-reward-unlimited/bieu-phi-va-dieu-kien\"}, {\"field\": \"fees.issuance\", \"value\": 0, \"quote\": \"Phí phát hành · Miễn phí\", \"url\": \"https://www.vib.com.vn/vn/the-tin-dung/vib-reward-unlimited/bieu-phi-va-dieu-kien\"}, {\"field\": \"fees.annual_supplementary\", \"value\": 299000, \"quote\": \"Phí thường niên thẻ phụ · 299.000 VNĐ\", \"url\": \"https://www.vib.com.vn/vn/the-tin-dung/vib-reward-unlimited/bieu-phi-va-dieu-kien\"}, {\"field\": \"interest_free_days\", \"value\": 45, \"quote\": \"Miễn lãi lên đến 45 ngày\", \"url\": \"https://www.vib.com.vn/vn/the-tin-dung/vib-reward-unlimited/bieu-phi-va-dieu-kien\"}]}"
+      },
+      "shown": 599000,
+      "planted": true,
+      "shown_real": 499000,
+      "verdict": "differ",
+      "tiebreak": {
+        "winner": "bank",
+        "planted": true
+      }
+    },
+    {
+      "card": "vib-rewards-unlimited",
+      "card_url": "https://openwallet.vn/the/vib-rewards-unlimited",
+      "bank": "vib",
+      "stratum": "other",
+      "field": "fees.foreign",
+      "unit": "%",
+      "question": "The fee on a transaction in a foreign currency (phí giao dịch ngoại tệ / phí xử lý giao dịch nước ngoài) of the card \"VIB Rewards Unlimited\" (VIB), as a percent",
+      "site": "http://vib.com.vn/",
+      "answer": {
+        "value": 3.5,
+        "quote": "Phí quản lý giao dịch ngoại tệ · 3.5% (tối thiểu: 10.000 VNĐ)",
+        "url": "https://www.vib.com.vn/vn/the-tin-dung/vib-reward-unlimited/bieu-phi-va-dieu-kien"
+      },
+      "shown": 3.5,
+      "verdict": "agree"
+    },
+    {
+      "card": "vib-rewards-unlimited",
+      "card_url": "https://openwallet.vn/the/vib-rewards-unlimited",
+      "bank": "vib",
+      "stratum": "other",
+      "field": "fees.cash_advance",
+      "unit": "%",
+      "question": "The cash advance / cash withdrawal fee (phí rút tiền mặt / ứng tiền mặt) of the card \"VIB Rewards Unlimited\" (VIB), as a percent",
+      "site": "http://vib.com.vn/",
+      "answer": {
+        "value": 4,
+        "quote": "Phí ứng/rút tiền mặt · 4% (tối thiểu: 100.000 VNĐ)",
+        "url": "https://www.vib.com.vn/vn/the-tin-dung/vib-reward-unlimited/bieu-phi-va-dieu-kien"
+      },
+      "shown": 4,
+      "verdict": "agree"
+    },
+    {
+      "card": "vib-rewards-unlimited",
+      "card_url": "https://openwallet.vn/the/vib-rewards-unlimited",
+      "bank": "vib",
+      "stratum": "other",
+      "field": "fees.late_payment",
+      "unit": "%",
+      "question": "The late payment fee (phí chậm thanh toán) of the card \"VIB Rewards Unlimited\" (VIB), as a percent",
+      "site": "http://vib.com.vn/",
+      "answer": {
+        "value": 4,
+        "quote": "Phí chậm thanh toán · 4%/số tiền chậm thanh toán (tối thiểu: 200.000 VNĐ, tối đa 2.000.000 VNĐ)",
+        "url": "https://www.vib.com.vn/vn/the-tin-dung/vib-reward-unlimited/bieu-phi-va-dieu-kien"
+      },
+      "shown": 4,
+      "verdict": "agree"
+    },
+    {
+      "card": "vib-rewards-unlimited",
+      "card_url": "https://openwallet.vn/the/vib-rewards-unlimited",
+      "bank": "vib",
+      "stratum": "other",
+      "field": "fees.issuance",
+      "unit": "VND",
+      "question": "The issuance fee (phí phát hành) of the main card of the card \"VIB Rewards Unlimited\" (VIB), in VND",
+      "site": "http://vib.com.vn/",
+      "answer": {
+        "value": 0,
+        "quote": "Phí phát hành · Miễn phí",
+        "url": "https://www.vib.com.vn/vn/the-tin-dung/vib-reward-unlimited/bieu-phi-va-dieu-kien"
+      },
+      "shown": 0,
+      "verdict": "agree"
+    },
+    {
+      "card": "vib-rewards-unlimited",
+      "card_url": "https://openwallet.vn/the/vib-rewards-unlimited",
+      "bank": "vib",
+      "stratum": "other",
+      "field": "fees.annual_supplementary",
+      "unit": "VND",
+      "question": "The annual fee of a supplementary card (thẻ phụ) of the card \"VIB Rewards Unlimited\" (VIB), in VND",
+      "site": "http://vib.com.vn/",
+      "answer": {
+        "value": 299000,
+        "quote": "Phí thường niên thẻ phụ · 299.000 VNĐ",
+        "url": "https://www.vib.com.vn/vn/the-tin-dung/vib-reward-unlimited/bieu-phi-va-dieu-kien"
+      },
+      "shown": 299000,
+      "verdict": "agree"
+    },
+    {
+      "card": "vib-rewards-unlimited",
+      "card_url": "https://openwallet.vn/the/vib-rewards-unlimited",
+      "bank": "vib",
+      "stratum": "other",
+      "field": "interest_free_days",
+      "unit": "days",
+      "question": "The longest interest-free period (miễn lãi tối đa) of the credit card \"VIB Rewards Unlimited\" (VIB), in days",
+      "site": "http://vib.com.vn/",
+      "answer": {
+        "value": 45,
+        "quote": "Miễn lãi lên đến 45 ngày",
+        "url": "https://www.vib.com.vn/vn/the-tin-dung/vib-reward-unlimited/bieu-phi-va-dieu-kien"
+      },
+      "shown": 45,
+      "verdict": "agree"
+    },
+    {
+      "card": "bidv-mastercard-moneyverse",
+      "card_url": "https://openwallet.vn/the/bidv-mastercard-moneyverse",
+      "bank": "bidv",
+      "stratum": "other",
+      "field": "fees.annual",
+      "unit": "VND",
+      "question": "The annual fee (phí thường niên) of the main card (thẻ chính) of the card \"BIDV Mastercard Moneyverse\" (BIDV), in VND",
+      "site": "https://bidv.com.vn/vn/trang-chu",
+      "answer": {
+        "value": 80000,
+        "quote": "Thẻ chính ghi nợ quốc tế MasterCard Moneyverse 80.000 Miễn PTN 02 năm đầu",
+        "url": "https://bidv.com.vn/wps/wcm/connect/517a3656-a452-490c-94c1-5bb5beca287a/BIEU+PHI+THE+KHACH+HANG+CA+NHAN+BIDV+20.08.26.pdf?MOD=AJPERES&CACHEID=ROOTWORKSPACE-517a3656-a452-490c-94c1-5bb5beca287a-p.RH4bB"
+      },
+      "call": {
+        "searches": 2,
+        "fetched": [
+          "https://bidv.com.vn/wps/wcm/connect/517a3656-a452-490c-94c1-5bb5beca287a/BIEU+PHI+THE+KHACH+HANG+CA+NHAN+BIDV+20.08.26.pdf?MOD=AJPERES&CACHEID=ROOTWORKSPACE-517a3656-a452-490c-94c1-5bb5beca287a-p.RH4bB"
+        ],
+        "cost_usd": 0.0366,
+        "raw": "{\"answers\": [{\"field\": \"fees.annual\", \"value\": 80000, \"quote\": \"Thẻ chính ghi nợ quốc tế MasterCard Moneyverse 80.000 Miễn PTN 02 năm đầu\", \"url\": \"https://bidv.com.vn/wps/wcm/connect/517a3656-a452-490c-94c1-5bb5beca287a/BIEU+PHI+THE+KHACH+HANG+CA+NHAN+BIDV+20.08.26.pdf?MOD=AJPERES&CACHEID=ROOTWORKSPACE-517a3656-a452-490c-94c1-5bb5beca287a-p.RH4bB\"}, {\"field\": \"fees.foreign\", \"value\": 1, \"quote\": \"Phí chuyển đổi ngoại tệ (3) 1% số tiền giao dịch\", \"url\": \"https://bidv.com.vn/wps/wcm/connect/517a3656-a452-490c-94c1-5bb5beca287a/BIEU+PHI+THE+KHACH+HANG+CA+NHAN+BIDV+20.08.26.pdf?MOD=AJPERES&CACHEID=ROOTWORKSPACE-517a3656-a452-490c-94c1-5bb5beca287a-p.RH4bB\"}, {\"field\": \"fees.issuance\", \"value\": 0, \"quote\": \"Thẻ ghi nợ quốc tế vật lý Mastercard MoneyVerse Miễn phí Miễn phí Miễn phí\", \"url\": \"https://bidv.com.vn/wps/wcm/connect/517a3656-a452-490c-94c1-5bb5beca287a/BIEU+PHI+THE+KHACH+HANG+CA+NHAN+BIDV+20.08.26.pdf?MOD=AJPERES&CACHEID=ROOTWORKSPACE-517a3656-a452-490c-94c1-5bb5beca287a-p.RH4bB\"}, {\"field\": \"fees.annual_supplementary\", \"value\": 50000, \"quote\": \"Thẻ phụ ghi nợ quốc tế MasterCard Moneyverse 50.000 Miễn PTN 02 năm đầu\", \"url\": \"https://bidv.com.vn/wps/wcm/connect/517a3656-a452-490c-94c1-5bb5beca287a/BIEU+PHI+THE+KHACH+HANG+CA+NHAN+BIDV+20.08.26.pdf?MOD=AJPERES&CACHEID=ROOTWORKSPACE-517a3656-a452-490c-94c1-5bb5beca287a-p.RH4bB\"}]}"
+      },
+      "shown": 80000,
+      "verdict": "agree"
+    },
+    {
+      "card": "bidv-mastercard-moneyverse",
+      "card_url": "https://openwallet.vn/the/bidv-mastercard-moneyverse",
+      "bank": "bidv",
+      "stratum": "other",
+      "field": "fees.foreign",
+      "unit": "%",
+      "question": "The fee on a transaction in a foreign currency (phí giao dịch ngoại tệ / phí xử lý giao dịch nước ngoài) of the card \"BIDV Mastercard Moneyverse\" (BIDV), as a percent",
+      "site": "https://bidv.com.vn/vn/trang-chu",
+      "answer": {
+        "value": 1,
+        "quote": "Phí chuyển đổi ngoại tệ (3) 1% số tiền giao dịch",
+        "url": "https://bidv.com.vn/wps/wcm/connect/517a3656-a452-490c-94c1-5bb5beca287a/BIEU+PHI+THE+KHACH+HANG+CA+NHAN+BIDV+20.08.26.pdf?MOD=AJPERES&CACHEID=ROOTWORKSPACE-517a3656-a452-490c-94c1-5bb5beca287a-p.RH4bB"
+      },
+      "shown": 2.36,
+      "verdict": "differ",
+      "tiebreak": {
+        "winner": "undecided",
+        "value": 1.36,
+        "quote": "- Giao dịch khác 1,36% số tiền giao dịch, tối thiểu 9.000",
+        "url": "https://bidv.com.vn/wps/wcm/connect/517a3656-a452-490c-94c1-5bb5beca287a/BIEU+PHI+THE+KHACH+HANG+CA+NHAN+BIDV+20.08.26.pdf?MOD=AJPERES&CACHEID=ROOTWORKSPACE-517a3656-a452-490c-94c1-5bb5beca287a-p.RH4bB",
+        "ours_was": "B",
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    {
+      "card": "bidv-mastercard-moneyverse",
+      "card_url": "https://openwallet.vn/the/bidv-mastercard-moneyverse",
+      "bank": "bidv",
+      "stratum": "other",
+      "field": "fees.issuance",
+      "unit": "VND",
+      "question": "The issuance fee (phí phát hành) of the main card of the card \"BIDV Mastercard Moneyverse\" (BIDV), in VND",
+      "site": "https://bidv.com.vn/vn/trang-chu",
+      "answer": {
+        "value": 0,
+        "quote": "Thẻ ghi nợ quốc tế vật lý Mastercard MoneyVerse Miễn phí Miễn phí Miễn phí",
+        "url": "https://bidv.com.vn/wps/wcm/connect/517a3656-a452-490c-94c1-5bb5beca287a/BIEU+PHI+THE+KHACH+HANG+CA+NHAN+BIDV+20.08.26.pdf?MOD=AJPERES&CACHEID=ROOTWORKSPACE-517a3656-a452-490c-94c1-5bb5beca287a-p.RH4bB"
+      },
+      "shown": 0,
+      "verdict": "agree"
+    },
+    {
+      "card": "bidv-mastercard-moneyverse",
+      "card_url": "https://openwallet.vn/the/bidv-mastercard-moneyverse",
+      "bank": "bidv",
+      "stratum": "other",
+      "field": "fees.annual_supplementary",
+      "unit": "VND",
+      "question": "The annual fee of a supplementary card (thẻ phụ) of the card \"BIDV Mastercard Moneyverse\" (BIDV), in VND",
+      "site": "https://bidv.com.vn/vn/trang-chu",
+      "answer": {
+        "value": 50000,
+        "quote": "Thẻ phụ ghi nợ quốc tế MasterCard Moneyverse 50.000 Miễn PTN 02 năm đầu",
+        "url": "https://bidv.com.vn/wps/wcm/connect/517a3656-a452-490c-94c1-5bb5beca287a/BIEU+PHI+THE+KHACH+HANG+CA+NHAN+BIDV+20.08.26.pdf?MOD=AJPERES&CACHEID=ROOTWORKSPACE-517a3656-a452-490c-94c1-5bb5beca287a-p.RH4bB"
+      },
+      "shown": 50000,
+      "verdict": "agree"
+    },
+    {
+      "card": "cake-tu-do-2in1",
+      "card_url": "https://openwallet.vn/the/cake-tu-do-2in1",
+      "bank": "cake",
+      "stratum": "cashback",
+      "field": "fees.annual",
+      "unit": "VND",
+      "question": "The annual fee (phí thường niên) of the main card (thẻ chính) of the card \"Thẻ Tự Do 2in1\" (Cake by VPBank), in VND",
+      "site": "https://cake.vn/",
+      "answer": {
+        "value": null,
+        "quote": "Biểu phí và Lãi suất liên quan sẽ được áp dụng theo quy định.",
+        "url": "https://cake.vn/dieu-kien-dieu-khoan/dieu-kien-va-dieu-khoan-su-dung-the-tu-do-2in1"
+      },
+      "call": {
+        "searches": 3,
+        "fetched": [
+          "https://cake.vn/",
+          "https://cake.vn/cong-cu-tien-ich/tai-lieu-bieu-mau-bieu-phi",
+          "https://cake.vn/the-tin-dung-2in1/the-cake-partner/the-tu-do-2in1",
+          "https://cake.vn/the/the-cake-partner/the-tu-do-2in1/bieu-phi",
+          "https://cake.vn/dieu-kien-dieu-khoan/dieu-kien-va-dieu-khoan-su-dung-the-tu-do-2in1"
+        ],
+        "cost_usd": 0.07022,
+        "raw": "{\"answers\": [{\"field\": \"fees.annual\", \"value\": null, \"quote\": \"Biểu phí và Lãi suất liên quan sẽ được áp dụng theo quy định.\", \"url\": \"https://cake.vn/dieu-kien-dieu-khoan/dieu-kien-va-dieu-khoan-su-dung-the-tu-do-2in1\"}, {\"field\": \"fees.foreign\", \"value\": null, \"quote\": \"Biểu phí và Lãi suất liên quan sẽ được áp dụng theo quy định.\", \"url\": \"https://cake.vn/dieu-kien-dieu-khoan/dieu-kien-va-dieu-khoan-su-dung-the-tu-do-2in1\"}, {\"field\": \"fees.cash_advance\", \"value\": null, \"quote\": \"Biểu phí và Lãi suất liên quan sẽ được áp dụng theo quy định.\", \"url\": \"https://cake.vn/dieu-kien-dieu-khoan/dieu-kien-va-dieu-khoan-su-dung-the-tu-do-2in1\"}, {\"field\": \"fees.late_payment\", \"value\": null, \"quote\": \"Biểu phí và Lãi suất liên quan sẽ được áp dụng theo quy định.\", \"url\": \"https://cake.vn/dieu-kien-dieu-khoan/dieu-kien-va-dieu-khoan-su-dung-the-tu-do-2in1\"}, {\"field\": \"fees.issuance\", \"value\": null, \"quote\": \"Biểu phí và Lãi suất liên quan sẽ được áp dụng theo quy định.\", \"url\": \"https://cake.vn/dieu-kien-dieu-khoan/dieu-kien-va-dieu-khoan-su-dung-the-tu-do-2in1\"}, {\"field\": \"interest_rate\", \"value\": null, \"quote\": \"Biểu phí và Lãi suất liên quan sẽ được áp dụng theo quy định.\", \"url\": \"https://cake.vn/dieu-kien-dieu-khoan/dieu-kien-va-dieu-khoan-su-dung-the-tu-do-2in1\"}]}"
+      },
+      "shown": 599000,
+      "verdict": "not-found"
+    },
+    {
+      "card": "cake-tu-do-2in1",
+      "card_url": "https://openwallet.vn/the/cake-tu-do-2in1",
+      "bank": "cake",
+      "stratum": "cashback",
+      "field": "fees.foreign",
+      "unit": "%",
+      "question": "The fee on a transaction in a foreign currency (phí giao dịch ngoại tệ / phí xử lý giao dịch nước ngoài) of the card \"Thẻ Tự Do 2in1\" (Cake by VPBank), as a percent",
+      "site": "https://cake.vn/",
+      "answer": {
+        "value": null,
+        "quote": "Biểu phí và Lãi suất liên quan sẽ được áp dụng theo quy định.",
+        "url": "https://cake.vn/dieu-kien-dieu-khoan/dieu-kien-va-dieu-khoan-su-dung-the-tu-do-2in1"
+      },
+      "shown": 4,
+      "verdict": "not-found"
+    },
+    {
+      "card": "cake-tu-do-2in1",
+      "card_url": "https://openwallet.vn/the/cake-tu-do-2in1",
+      "bank": "cake",
+      "stratum": "cashback",
+      "field": "fees.cash_advance",
+      "unit": "%",
+      "question": "The cash advance / cash withdrawal fee (phí rút tiền mặt / ứng tiền mặt) of the card \"Thẻ Tự Do 2in1\" (Cake by VPBank), as a percent",
+      "site": "https://cake.vn/",
+      "answer": {
+        "value": null,
+        "quote": "Biểu phí và Lãi suất liên quan sẽ được áp dụng theo quy định.",
+        "url": "https://cake.vn/dieu-kien-dieu-khoan/dieu-kien-va-dieu-khoan-su-dung-the-tu-do-2in1"
+      },
+      "shown": 4,
+      "verdict": "not-found"
+    },
+    {
+      "card": "cake-tu-do-2in1",
+      "card_url": "https://openwallet.vn/the/cake-tu-do-2in1",
+      "bank": "cake",
+      "stratum": "cashback",
+      "field": "fees.late_payment",
+      "unit": "%",
+      "question": "The late payment fee (phí chậm thanh toán) of the card \"Thẻ Tự Do 2in1\" (Cake by VPBank), as a percent",
+      "site": "https://cake.vn/",
+      "answer": {
+        "value": null,
+        "quote": "Biểu phí và Lãi suất liên quan sẽ được áp dụng theo quy định.",
+        "url": "https://cake.vn/dieu-kien-dieu-khoan/dieu-kien-va-dieu-khoan-su-dung-the-tu-do-2in1"
+      },
+      "shown": 5,
+      "verdict": "not-found"
+    },
+    {
+      "card": "cake-tu-do-2in1",
+      "card_url": "https://openwallet.vn/the/cake-tu-do-2in1",
+      "bank": "cake",
+      "stratum": "cashback",
+      "field": "fees.issuance",
+      "unit": "VND",
+      "question": "The issuance fee (phí phát hành) of the main card of the card \"Thẻ Tự Do 2in1\" (Cake by VPBank), in VND",
+      "site": "https://cake.vn/",
+      "answer": {
+        "value": null,
+        "quote": "Biểu phí và Lãi suất liên quan sẽ được áp dụng theo quy định.",
+        "url": "https://cake.vn/dieu-kien-dieu-khoan/dieu-kien-va-dieu-khoan-su-dung-the-tu-do-2in1"
+      },
+      "shown": 150000,
+      "verdict": "not-found"
+    },
+    {
+      "card": "cake-tu-do-2in1",
+      "card_url": "https://openwallet.vn/the/cake-tu-do-2in1",
+      "bank": "cake",
+      "stratum": "cashback",
+      "field": "interest_rate",
+      "unit": "%",
+      "question": "The yearly interest rate (lãi suất) on purchases of the credit card \"Thẻ Tự Do 2in1\" (Cake by VPBank), as a percent per year",
+      "site": "https://cake.vn/",
+      "answer": {
+        "value": null,
+        "quote": "Biểu phí và Lãi suất liên quan sẽ được áp dụng theo quy định.",
+        "url": "https://cake.vn/dieu-kien-dieu-khoan/dieu-kien-va-dieu-khoan-su-dung-the-tu-do-2in1"
+      },
+      "shown": 48,
+      "verdict": "not-found"
+    },
+    {
+      "card": "vib-online-plus-2in1",
+      "card_url": "https://openwallet.vn/the/vib-online-plus-2in1",
+      "bank": "vib",
+      "stratum": "cashback",
+      "field": "fees.annual",
+      "unit": "VND",
+      "question": "The annual fee (phí thường niên) of the main card (thẻ chính) of the card \"VIB Online Plus 2in1\" (VIB), in VND",
+      "site": "http://vib.com.vn/",
+      "answer": {
+        "value": 599000,
+        "quote": "Phí thường niên thẻ chính · 599.000 VNĐ",
+        "url": "https://www.vib.com.vn/vn/the-tin-dung/vib-online-plus-2in1/bieu-phi-va-dieu-kien"
+      },
+      "call": {
+        "searches": 2,
+        "fetched": [],
+        "cost_usd": 0.02541,
+        "raw": "```json\n{\"answers\": [{\"field\": \"fees.annual\", \"value\": 599000, \"quote\": \"Phí thường niên thẻ chính · 599.000 VNĐ\", \"url\": \"https://www.vib.com.vn/vn/the-tin-dung/vib-online-plus-2in1/bieu-phi-va-dieu-kien\"}, {\"field\": \"fees.foreign\", \"value\": 3.5, \"quote\": \"Phí quản lý giao dịch ngoại tệ · 3.5% (tối thiểu: 10.000 VNĐ)\", \"url\": \"https://www.vib.com.vn/vn/the-tin-dung/vib-online-plus-2in1/bieu-phi-va-dieu-kien\"}, {\"field\": \"fees.cash_advance\", \"value\": 4, \"quote\": \"Phí ứng/rút tiền mặt · 4% (tối thiểu: 100.000 VNĐ)\", \"url\": \"https://www.vib.com.vn/vn/the-tin-dung/vib-online-plus-2in1/bieu-phi-va-dieu-kien\"}, {\"field\": \"fees.late_payment\", \"value\": 4, \"quote\": \"Phí chậm thanh toán · 4%/số tiền chậm thanh toán (tối thiểu: 200.000 VNĐ, tối đa: 2.000.000 VNĐ)\", \"url\": \"https://www.vib.com.vn/vn/the-tin-dung/vib-online-plus-2in1/bieu-phi-va-dieu-kien\"}, {\"field\": \"fees.issuance\", \"value\": 0, \"quote\": \"Phí phát hành · Miễn phí\", \"url\": \"https://www.vib.com.vn/vn/the-tin-dung/vib-online-plus-2in1/bieu-phi-va-dieu-kien\"}, {\"field\": \"fees.annual_supplementary\", \"value\": 299000, \"quote\": \"Phí thường niên thẻ phụ · 299.000 VNĐ\", \"url\": \"https://www.vib.com.vn/vn/the-tin-dung/vib-online-plus-2in1/bieu-phi-va-dieu-kien\"}, {\"field\": \"interest_free_days\", \"value\": 55, \"quote\": \"Miễn lãi lên đến 55 ngày\", \"url\": \"https://www.vib.com.vn/vn/the-tin-dung/vib-online-plus-2in1/bieu-phi-va-dieu-kien\"}]}\n```"
+      },
+      "shown": 599000,
+      "verdict": "agree"
+    },
+    {
+      "card": "vib-online-plus-2in1",
+      "card_url": "https://openwallet.vn/the/vib-online-plus-2in1",
+      "bank": "vib",
+      "stratum": "cashback",
+      "field": "fees.foreign",
+      "unit": "%",
+      "question": "The fee on a transaction in a foreign currency (phí giao dịch ngoại tệ / phí xử lý giao dịch nước ngoài) of the card \"VIB Online Plus 2in1\" (VIB), as a percent",
+      "site": "http://vib.com.vn/",
+      "answer": {
+        "value": 3.5,
+        "quote": "Phí quản lý giao dịch ngoại tệ · 3.5% (tối thiểu: 10.000 VNĐ)",
+        "url": "https://www.vib.com.vn/vn/the-tin-dung/vib-online-plus-2in1/bieu-phi-va-dieu-kien"
+      },
+      "shown": 3.5,
+      "verdict": "agree"
+    },
+    {
+      "card": "vib-online-plus-2in1",
+      "card_url": "https://openwallet.vn/the/vib-online-plus-2in1",
+      "bank": "vib",
+      "stratum": "cashback",
+      "field": "fees.cash_advance",
+      "unit": "%",
+      "question": "The cash advance / cash withdrawal fee (phí rút tiền mặt / ứng tiền mặt) of the card \"VIB Online Plus 2in1\" (VIB), as a percent",
+      "site": "http://vib.com.vn/",
+      "answer": {
+        "value": 4,
+        "quote": "Phí ứng/rút tiền mặt · 4% (tối thiểu: 100.000 VNĐ)",
+        "url": "https://www.vib.com.vn/vn/the-tin-dung/vib-online-plus-2in1/bieu-phi-va-dieu-kien"
+      },
+      "shown": 4,
+      "verdict": "agree"
+    },
+    {
+      "card": "vib-online-plus-2in1",
+      "card_url": "https://openwallet.vn/the/vib-online-plus-2in1",
+      "bank": "vib",
+      "stratum": "cashback",
+      "field": "fees.late_payment",
+      "unit": "%",
+      "question": "The late payment fee (phí chậm thanh toán) of the card \"VIB Online Plus 2in1\" (VIB), as a percent",
+      "site": "http://vib.com.vn/",
+      "answer": {
+        "value": 4,
+        "quote": "Phí chậm thanh toán · 4%/số tiền chậm thanh toán (tối thiểu: 200.000 VNĐ, tối đa: 2.000.000 VNĐ)",
+        "url": "https://www.vib.com.vn/vn/the-tin-dung/vib-online-plus-2in1/bieu-phi-va-dieu-kien"
+      },
+      "shown": 4,
+      "verdict": "agree"
+    },
+    {
+      "card": "vib-online-plus-2in1",
+      "card_url": "https://openwallet.vn/the/vib-online-plus-2in1",
+      "bank": "vib",
+      "stratum": "cashback",
+      "field": "fees.issuance",
+      "unit": "VND",
+      "question": "The issuance fee (phí phát hành) of the main card of the card \"VIB Online Plus 2in1\" (VIB), in VND",
+      "site": "http://vib.com.vn/",
+      "answer": {
+        "value": 0,
+        "quote": "Phí phát hành · Miễn phí",
+        "url": "https://www.vib.com.vn/vn/the-tin-dung/vib-online-plus-2in1/bieu-phi-va-dieu-kien"
+      },
+      "shown": 0,
+      "verdict": "agree"
+    },
+    {
+      "card": "vib-online-plus-2in1",
+      "card_url": "https://openwallet.vn/the/vib-online-plus-2in1",
+      "bank": "vib",
+      "stratum": "cashback",
+      "field": "fees.annual_supplementary",
+      "unit": "VND",
+      "question": "The annual fee of a supplementary card (thẻ phụ) of the card \"VIB Online Plus 2in1\" (VIB), in VND",
+      "site": "http://vib.com.vn/",
+      "answer": {
+        "value": 299000,
+        "quote": "Phí thường niên thẻ phụ · 299.000 VNĐ",
+        "url": "https://www.vib.com.vn/vn/the-tin-dung/vib-online-plus-2in1/bieu-phi-va-dieu-kien"
+      },
+      "shown": 299000,
+      "verdict": "agree"
+    },
+    {
+      "card": "vib-online-plus-2in1",
+      "card_url": "https://openwallet.vn/the/vib-online-plus-2in1",
+      "bank": "vib",
+      "stratum": "cashback",
+      "field": "interest_free_days",
+      "unit": "days",
+      "question": "The longest interest-free period (miễn lãi tối đa) of the credit card \"VIB Online Plus 2in1\" (VIB), in days",
+      "site": "http://vib.com.vn/",
+      "answer": {
+        "value": 55,
+        "quote": "Miễn lãi lên đến 55 ngày",
+        "url": "https://www.vib.com.vn/vn/the-tin-dung/vib-online-plus-2in1/bieu-phi-va-dieu-kien"
+      },
+      "shown": 55,
+      "verdict": "agree"
+    },
+    {
+      "card": "lpbank-jcb-ultimate",
+      "card_url": "https://openwallet.vn/the/lpbank-jcb-ultimate",
+      "bank": "lpbank",
+      "stratum": "cashback",
+      "field": "fees.annual",
+      "unit": "VND",
+      "question": "The annual fee (phí thường niên) of the main card (thẻ chính) of the card \"LPBank JCB Ultimate\" (LPBank), in VND",
+      "site": "https://lpbank.com.vn/",
+      "answer": {
+        "value": 1499000,
+        "quote": "3.1 · Thẻ chính · 1.499.000",
+        "url": "https://lpbank.com.vn/api/content-file/public/file/view/eab91c95-66a2-419f-909f-8c800a289a41"
+      },
+      "call": {
+        "searches": 3,
+        "fetched": [],
+        "cost_usd": 0.04182,
+        "raw": "```json\n{\"answers\": [\n{\"field\": \"fees.annual\", \"value\": 1499000, \"quote\": \"3.1 · Thẻ chính · 1.499.000\", \"url\": \"https://lpbank.com.vn/api/content-file/public/file/view/eab91c95-66a2-419f-909f-8c800a289a41\"},\n{\"field\": \"fees.foreign\", \"value\": 3, \"quote\": \"Phí quản lý chuyển đổi chi tiêu ngoại tệ 3% giá trị giao dịch\", \"url\": \"https://lpbank.com.vn/api/content-file/public/file/view/eab91c95-66a2-419f-909f-8c800a289a41\"},\n{\"field\": \"fees.cash_advance\", \"value\": 4, \"quote\": \"Phí rút tiền mặt 4% giá trị số tiền giao dịch, tối thiểu 100.000\", \"url\": \"https://lpbank.com.vn/api/content-file/public/file/view/eab91c95-66a2-419f-909f-8c800a289a41\"},\n{\"field\": \"fees.late_payment\", \"value\": 3, \"quote\": \"Phí phạt chậm thanh toán 3% số tiền tối thiểu chậm thanh toán, tối thiểu 50.000\", \"url\": \"https://lpbank.com.vn/api/content-file/public/file/view/eab91c95-66a2-419f-909f-8c800a289a41\"},\n{\"field\": \"fees.issuance\", \"value\": 0, \"quote\": \"1.1 Thẻ chính Miễn phí\", \"url\": \"https://lpbank.com.vn/api/content-file/public/file/view/eab91c95-66a2-419f-909f-8c800a289a41\"},\n{\"field\": \"fees.annual_supplementary\", \"value\": 0, \"quote\": \"3\\\\.2 · Thẻ phụ · Miễn phí\", \"url\": \"https://lpbank.com.vn/api/content-file/public/file/view/eab91c95-66a2-419f-909f-8c800a289a41\"},\n{\"field\": \"interest_rate\", \"value\": 20, \"quote\": \"5 · Lãi suất 20%\", \"url\": \"https://lpbank.com.vn/api/content-file/public/file/view/eab91c95-66a2-419f-909f-8c800a289a41\"},\n{\"field\": \"interest_free_days\", \"value\": null, \"quote\": \"\", \"url\": \"https://lpbank.com.vn/khach-hang/the-tin-dung-quoc-te-jcb-ultimate/\"}\n]}\n```"
+      },
+      "shown": 1499000,
+      "verdict": "agree"
+    },
+    {
+      "card": "lpbank-jcb-ultimate",
+      "card_url": "https://openwallet.vn/the/lpbank-jcb-ultimate",
+      "bank": "lpbank",
+      "stratum": "cashback",
+      "field": "fees.foreign",
+      "unit": "%",
+      "question": "The fee on a transaction in a foreign currency (phí giao dịch ngoại tệ / phí xử lý giao dịch nước ngoài) of the card \"LPBank JCB Ultimate\" (LPBank), as a percent",
+      "site": "https://lpbank.com.vn/",
+      "answer": {
+        "value": 3,
+        "quote": "Phí quản lý chuyển đổi chi tiêu ngoại tệ 3% giá trị giao dịch",
+        "url": "https://lpbank.com.vn/api/content-file/public/file/view/eab91c95-66a2-419f-909f-8c800a289a41"
+      },
+      "shown": 3,
+      "verdict": "agree"
+    },
+    {
+      "card": "lpbank-jcb-ultimate",
+      "card_url": "https://openwallet.vn/the/lpbank-jcb-ultimate",
+      "bank": "lpbank",
+      "stratum": "cashback",
+      "field": "fees.cash_advance",
+      "unit": "%",
+      "question": "The cash advance / cash withdrawal fee (phí rút tiền mặt / ứng tiền mặt) of the card \"LPBank JCB Ultimate\" (LPBank), as a percent",
+      "site": "https://lpbank.com.vn/",
+      "answer": {
+        "value": 4,
+        "quote": "Phí rút tiền mặt 4% giá trị số tiền giao dịch, tối thiểu 100.000",
+        "url": "https://lpbank.com.vn/api/content-file/public/file/view/eab91c95-66a2-419f-909f-8c800a289a41"
+      },
+      "shown": 4,
+      "verdict": "agree"
+    },
+    {
+      "card": "lpbank-jcb-ultimate",
+      "card_url": "https://openwallet.vn/the/lpbank-jcb-ultimate",
+      "bank": "lpbank",
+      "stratum": "cashback",
+      "field": "fees.late_payment",
+      "unit": "%",
+      "question": "The late payment fee (phí chậm thanh toán) of the card \"LPBank JCB Ultimate\" (LPBank), as a percent",
+      "site": "https://lpbank.com.vn/",
+      "answer": {
+        "value": 3,
+        "quote": "Phí phạt chậm thanh toán 3% số tiền tối thiểu chậm thanh toán, tối thiểu 50.000",
+        "url": "https://lpbank.com.vn/api/content-file/public/file/view/eab91c95-66a2-419f-909f-8c800a289a41"
+      },
+      "shown": 3,
+      "verdict": "agree"
+    },
+    {
+      "card": "lpbank-jcb-ultimate",
+      "card_url": "https://openwallet.vn/the/lpbank-jcb-ultimate",
+      "bank": "lpbank",
+      "stratum": "cashback",
+      "field": "fees.issuance",
+      "unit": "VND",
+      "question": "The issuance fee (phí phát hành) of the main card of the card \"LPBank JCB Ultimate\" (LPBank), in VND",
+      "site": "https://lpbank.com.vn/",
+      "answer": {
+        "value": 0,
+        "quote": "1.1 Thẻ chính Miễn phí",
+        "url": "https://lpbank.com.vn/api/content-file/public/file/view/eab91c95-66a2-419f-909f-8c800a289a41"
+      },
+      "shown": 0,
+      "verdict": "agree"
+    },
+    {
+      "card": "lpbank-jcb-ultimate",
+      "card_url": "https://openwallet.vn/the/lpbank-jcb-ultimate",
+      "bank": "lpbank",
+      "stratum": "cashback",
+      "field": "fees.annual_supplementary",
+      "unit": "VND",
+      "question": "The annual fee of a supplementary card (thẻ phụ) of the card \"LPBank JCB Ultimate\" (LPBank), in VND",
+      "site": "https://lpbank.com.vn/",
+      "answer": {
+        "value": 0,
+        "quote": "3\\.2 · Thẻ phụ · Miễn phí",
+        "url": "https://lpbank.com.vn/api/content-file/public/file/view/eab91c95-66a2-419f-909f-8c800a289a41"
+      },
+      "shown": 0,
+      "verdict": "agree"
+    },
+    {
+      "card": "lpbank-jcb-ultimate",
+      "card_url": "https://openwallet.vn/the/lpbank-jcb-ultimate",
+      "bank": "lpbank",
+      "stratum": "cashback",
+      "field": "interest_rate",
+      "unit": "%",
+      "question": "The yearly interest rate (lãi suất) on purchases of the credit card \"LPBank JCB Ultimate\" (LPBank), as a percent per year",
+      "site": "https://lpbank.com.vn/",
+      "answer": {
+        "value": 20,
+        "quote": "5 · Lãi suất 20%",
+        "url": "https://lpbank.com.vn/api/content-file/public/file/view/eab91c95-66a2-419f-909f-8c800a289a41"
+      },
+      "shown": 20,
+      "verdict": "agree"
+    },
+    {
+      "card": "lpbank-jcb-ultimate",
+      "card_url": "https://openwallet.vn/the/lpbank-jcb-ultimate",
+      "bank": "lpbank",
+      "stratum": "cashback",
+      "field": "interest_free_days",
+      "unit": "days",
+      "question": "The longest interest-free period (miễn lãi tối đa) of the credit card \"LPBank JCB Ultimate\" (LPBank), in days",
+      "site": "https://lpbank.com.vn/",
+      "answer": {
+        "value": null,
+        "quote": "",
+        "url": "https://lpbank.com.vn/khach-hang/the-tin-dung-quoc-te-jcb-ultimate/"
+      },
+      "shown": 45,
+      "verdict": "not-found"
+    },
+    {
+      "card": "eximbank-priority-visa-signature",
+      "card_url": "https://openwallet.vn/the/eximbank-priority-visa-signature",
+      "bank": "eximbank",
+      "stratum": "cashback",
+      "field": "fees.annual",
+      "unit": "VND",
+      "question": "The annual fee (phí thường niên) of the main card (thẻ chính) of the card \"Eximbank Priority Visa Signature\" (Eximbank), in VND",
+      "site": "https://eximbank.com.vn/",
+      "answer": {
+        "value": 2000000,
+        "quote": "Từ năm 2: 2,000,000 VNĐ",
+        "url": "https://media.eximbank.com.vn/exim/files/Bieu%20phi%20dich%20vu%20the%20100225.pdf"
+      },
+      "call": {
+        "searches": 3,
+        "fetched": [
+          "https://eximbank.com.vn/tin-tuc/thong-bao-cap-nhat-phi-thuong-nien-the-quoc-te-eximbank",
+          "https://media.eximbank.com.vn/exim/files/Bieu%20phi%20dich%20vu%20KHCN%20hieu%20luc%20tu%2022-04-2026.pdf",
+          "https://media.eximbank.com.vn/exim/files/Bieu%20phi%20dich%20vu%20the%20100225.pdf"
+        ],
+        "cost_usd": 0.07276,
+        "raw": "I have one Eximbank-domain result so far. I'll fetch it and look for the bank's card page and fee schedule.The most recent fee schedule (effective 22/04/2026) is a bank PDF, but search only returned fragments. I'll fetch it directly.The 22/04/2026 notice covers account and service fees, not card-level credit fees. I'll check the card-specific schedule (Feb 2025 version) for the credit-card lines.{\"answers\": [{\"field\": \"fees.annual\", \"value\": 2000000, \"quote\": \"Từ năm 2: 2,000,000 VNĐ\", \"url\": \"https://media.eximbank.com.vn/exim/files/Bieu%20phi%20dich%20vu%20the%20100225.pdf\"}, {\"field\": \"fees.foreign\", \"value\": 4, \"quote\": \"Phí chuyển đổi tiền tệ (****) 4%/số tiền giao dịch\", \"url\": \"https://media.eximbank.com.vn/exim/files/Bieu%20phi%20dich%20vu%20the%20100225.pdf\"}, {\"field\": \"fees.cash_advance\", \"value\": 4, \"quote\": \"Phí rút tiền mặt ngoài hệ thống Eximbank 4%/Số tiền giao dịch, tối thiểu 100,000 VNĐ\", \"url\": \"https://media.eximbank.com.vn/exim/files/Bieu%20phi%20dich%20vu%20the%20100225.pdf\"}, {\"field\": \"fees.late_payment\", \"value\": 5, \"quote\": \"Phí trễ hạn 5%/số tiền thanh toán tối thiểu (tối thiểu 100,000 VNĐ)\", \"url\": \"https://media.eximbank.com.vn/exim/files/Bieu%20phi%20dich%20vu%20the%20100225.pdf\"}, {\"field\": \"fees.issuance\", \"value\": 0, \"quote\": \"Phí phát hành thường Miễn phí Miễn phí Miễn phí\", \"url\": \"https://media.eximbank.com.vn/exim/files/Bieu%20phi%20dich%20vu%20the%20100225.pdf\"}, {\"field\": \"interest_rate\", \"value\": 33, \"quote\": \"Lãi suất thẻ 33%/năm\", \"url\": \"https://media.eximbank.com.vn/exim/files/Bieu%20phi%20dich%20vu%20the%20100225.pdf\"}]}"
+      },
+      "shown": 2000000,
+      "verdict": "agree"
+    },
+    {
+      "card": "eximbank-priority-visa-signature",
+      "card_url": "https://openwallet.vn/the/eximbank-priority-visa-signature",
+      "bank": "eximbank",
+      "stratum": "cashback",
+      "field": "fees.foreign",
+      "unit": "%",
+      "question": "The fee on a transaction in a foreign currency (phí giao dịch ngoại tệ / phí xử lý giao dịch nước ngoài) of the card \"Eximbank Priority Visa Signature\" (Eximbank), as a percent",
+      "site": "https://eximbank.com.vn/",
+      "answer": {
+        "value": 4,
+        "quote": "Phí chuyển đổi tiền tệ (****) 4%/số tiền giao dịch",
+        "url": "https://media.eximbank.com.vn/exim/files/Bieu%20phi%20dich%20vu%20the%20100225.pdf"
+      },
+      "shown": 2.95,
+      "verdict": "differ",
+      "tiebreak": {
+        "winner": "openwallet",
+        "value": 2.95,
+        "quote": "14 Phí chuyển đổi tiền tệ (****) 2.95%/số tiền giao dịch – Tối thiểu 10.000/giao dịch",
+        "url": "https://media.eximbank.com.vn/exim/files/BIEU%20PHI%20THE%20TIN%20DUNG%2001092026.pdf",
+        "ours_was": "A",
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    {
+      "card": "eximbank-priority-visa-signature",
+      "card_url": "https://openwallet.vn/the/eximbank-priority-visa-signature",
+      "bank": "eximbank",
+      "stratum": "cashback",
+      "field": "fees.cash_advance",
+      "unit": "%",
+      "question": "The cash advance / cash withdrawal fee (phí rút tiền mặt / ứng tiền mặt) of the card \"Eximbank Priority Visa Signature\" (Eximbank), as a percent",
+      "site": "https://eximbank.com.vn/",
+      "answer": {
+        "value": 4,
+        "quote": "Phí rút tiền mặt ngoài hệ thống Eximbank 4%/Số tiền giao dịch, tối thiểu 100,000 VNĐ",
+        "url": "https://media.eximbank.com.vn/exim/files/Bieu%20phi%20dich%20vu%20the%20100225.pdf"
+      },
+      "shown": 4,
+      "verdict": "agree"
+    },
+    {
+      "card": "eximbank-priority-visa-signature",
+      "card_url": "https://openwallet.vn/the/eximbank-priority-visa-signature",
+      "bank": "eximbank",
+      "stratum": "cashback",
+      "field": "fees.late_payment",
+      "unit": "%",
+      "question": "The late payment fee (phí chậm thanh toán) of the card \"Eximbank Priority Visa Signature\" (Eximbank), as a percent",
+      "site": "https://eximbank.com.vn/",
+      "answer": {
+        "value": 5,
+        "quote": "Phí trễ hạn 5%/số tiền thanh toán tối thiểu (tối thiểu 100,000 VNĐ)",
+        "url": "https://media.eximbank.com.vn/exim/files/Bieu%20phi%20dich%20vu%20the%20100225.pdf"
+      },
+      "shown": 5,
+      "verdict": "agree"
+    },
+    {
+      "card": "eximbank-priority-visa-signature",
+      "card_url": "https://openwallet.vn/the/eximbank-priority-visa-signature",
+      "bank": "eximbank",
+      "stratum": "cashback",
+      "field": "fees.issuance",
+      "unit": "VND",
+      "question": "The issuance fee (phí phát hành) of the main card of the card \"Eximbank Priority Visa Signature\" (Eximbank), in VND",
+      "site": "https://eximbank.com.vn/",
+      "answer": {
+        "value": 0,
+        "quote": "Phí phát hành thường Miễn phí Miễn phí Miễn phí",
+        "url": "https://media.eximbank.com.vn/exim/files/Bieu%20phi%20dich%20vu%20the%20100225.pdf"
+      },
+      "shown": 0,
+      "verdict": "agree"
+    },
+    {
+      "card": "eximbank-priority-visa-signature",
+      "card_url": "https://openwallet.vn/the/eximbank-priority-visa-signature",
+      "bank": "eximbank",
+      "stratum": "cashback",
+      "field": "interest_rate",
+      "unit": "%",
+      "question": "The yearly interest rate (lãi suất) on purchases of the credit card \"Eximbank Priority Visa Signature\" (Eximbank), as a percent per year",
+      "site": "https://eximbank.com.vn/",
+      "answer": {
+        "value": 33,
+        "quote": "Lãi suất thẻ 33%/năm",
+        "url": "https://media.eximbank.com.vn/exim/files/Bieu%20phi%20dich%20vu%20the%20100225.pdf"
+      },
+      "shown": 33,
+      "verdict": "agree"
+    },
+    {
+      "card": "bvbank-napas-shopon",
+      "card_url": "https://openwallet.vn/the/bvbank-napas-shopon",
+      "bank": "bvbank",
+      "stratum": "cashback",
+      "field": "fees.annual",
+      "unit": "VND",
+      "question": "The annual fee (phí thường niên) of the main card (thẻ chính) of the card \"BVBank NAPAS shopON\" (BVBank), in VND",
+      "site": "https://bvbank.net.vn/",
+      "answer": {
+        "value": 499000,
+        "quote": "2 Phíthườngniên (1) 1.199.000 1.199.000 599.000 499.000 Miễn phí 299.000 499.000 499.000 Miễn phí",
+        "url": "https://bvbank.net.vn/wp-content/uploads/2026/10/BIEU-PHI-VA-LAI-SUAT-THE-BVBANK_02102026.pdf"
+      },
+      "call": {
+        "searches": 2,
+        "fetched": [
+          "https://bvbank.net.vn/wp-content/uploads/2026/10/BIEU-PHI-VA-LAI-SUAT-THE-BVBANK_02102026.pdf"
+        ],
+        "cost_usd": 0.0307,
+        "raw": "```json\n{\"answers\": [\n{\"field\": \"fees.annual\", \"value\": 499000, \"quote\": \"2 Phíthườngniên (1) 1.199.000 1.199.000 599.000 499.000 Miễn phí 299.000 499.000 499.000 Miễn phí\", \"url\": \"https://bvbank.net.vn/wp-content/uploads/2026/10/BIEU-PHI-VA-LAI-SUAT-THE-BVBANK_02102026.pdf\"},\n{\"field\": \"fees.cash_advance\", \"value\": 3, \"quote\": \"Phí rút tiền mặt tại ATM 3% số tiền giao dịch (tối thiểu 44.000/lần)\", \"url\": \"https://bvbank.net.vn/wp-content/uploads/2026/10/BIEU-PHI-VA-LAI-SUAT-THE-BVBANK_02102026.pdf\"},\n{\"field\": \"fees.late_payment\", \"value\": 6, \"quote\": \"Phí chậm thanh toán 6% số tiền chậm thanh toán (tối thiểu 100.000/lần)\", \"url\": \"https://bvbank.net.vn/wp-content/uploads/2026/10/BIEU-PHI-VA-LAI-SUAT-THE-BVBANK_02102026.pdf\"},\n{\"field\": \"fees.issuance\", \"value\": 0, \"quote\": \"1 Phí phát hành Miễn phí\", \"url\": \"https://bvbank.net.vn/wp-content/uploads/2026/10/BIEU-PHI-VA-LAI-SUAT-THE-BVBANK_02102026.pdf\"},\n{\"field\": \"interest_rate\", \"value\": 38, \"quote\": \"KHCN (bao gồm KH thông thường và KH phát hành thẻ theo chính sách Phongtỏa/cầmcố tài khoản tiết kiệm) 30% 35% 38% 48% 30% 33%\", \"url\": \"https://bvbank.net.vn/wp-content/uploads/2026/10/BIEU-PHI-VA-LAI-SUAT-THE-BVBANK_02102026.pdf\"},\n{\"field\": \"interest_free_days\", \"value\": 55, \"quote\": \"Miễn lãi lên đến 55 ngày\", \"url\": \"https://bvbank.net.vn/card/the-tin-dung-napas-shopon/\"}\n]}\n```"
+      },
+      "shown": 499000,
+      "verdict": "agree"
+    },
+    {
+      "card": "bvbank-napas-shopon",
+      "card_url": "https://openwallet.vn/the/bvbank-napas-shopon",
+      "bank": "bvbank",
+      "stratum": "cashback",
+      "field": "fees.cash_advance",
+      "unit": "%",
+      "question": "The cash advance / cash withdrawal fee (phí rút tiền mặt / ứng tiền mặt) of the card \"BVBank NAPAS shopON\" (BVBank), as a percent",
+      "site": "https://bvbank.net.vn/",
+      "answer": {
+        "value": 3,
+        "quote": "Phí rút tiền mặt tại ATM 3% số tiền giao dịch (tối thiểu 44.000/lần)",
+        "url": "https://bvbank.net.vn/wp-content/uploads/2026/10/BIEU-PHI-VA-LAI-SUAT-THE-BVBANK_02102026.pdf"
+      },
+      "shown": 3,
+      "verdict": "agree"
+    },
+    {
+      "card": "bvbank-napas-shopon",
+      "card_url": "https://openwallet.vn/the/bvbank-napas-shopon",
+      "bank": "bvbank",
+      "stratum": "cashback",
+      "field": "fees.late_payment",
+      "unit": "%",
+      "question": "The late payment fee (phí chậm thanh toán) of the card \"BVBank NAPAS shopON\" (BVBank), as a percent",
+      "site": "https://bvbank.net.vn/",
+      "answer": {
+        "value": 6,
+        "quote": "Phí chậm thanh toán 6% số tiền chậm thanh toán (tối thiểu 100.000/lần)",
+        "url": "https://bvbank.net.vn/wp-content/uploads/2026/10/BIEU-PHI-VA-LAI-SUAT-THE-BVBANK_02102026.pdf"
+      },
+      "shown": 6,
+      "verdict": "agree"
+    },
+    {
+      "card": "bvbank-napas-shopon",
+      "card_url": "https://openwallet.vn/the/bvbank-napas-shopon",
+      "bank": "bvbank",
+      "stratum": "cashback",
+      "field": "fees.issuance",
+      "unit": "VND",
+      "question": "The issuance fee (phí phát hành) of the main card of the card \"BVBank NAPAS shopON\" (BVBank), in VND",
+      "site": "https://bvbank.net.vn/",
+      "answer": {
+        "value": 0,
+        "quote": "1 Phí phát hành Miễn phí",
+        "url": "https://bvbank.net.vn/wp-content/uploads/2026/10/BIEU-PHI-VA-LAI-SUAT-THE-BVBANK_02102026.pdf"
+      },
+      "shown": 0,
+      "verdict": "agree"
+    },
+    {
+      "card": "bvbank-napas-shopon",
+      "card_url": "https://openwallet.vn/the/bvbank-napas-shopon",
+      "bank": "bvbank",
+      "stratum": "cashback",
+      "field": "interest_rate",
+      "unit": "%",
+      "question": "The yearly interest rate (lãi suất) on purchases of the credit card \"BVBank NAPAS shopON\" (BVBank), as a percent per year",
+      "site": "https://bvbank.net.vn/",
+      "answer": {
+        "value": 38,
+        "quote": "KHCN (bao gồm KH thông thường và KH phát hành thẻ theo chính sách Phongtỏa/cầmcố tài khoản tiết kiệm) 30% 35% 38% 48% 30% 33%",
+        "url": "https://bvbank.net.vn/wp-content/uploads/2026/10/BIEU-PHI-VA-LAI-SUAT-THE-BVBANK_02102026.pdf"
+      },
+      "shown": 38,
+      "verdict": "agree"
+    },
+    {
+      "card": "bvbank-napas-shopon",
+      "card_url": "https://openwallet.vn/the/bvbank-napas-shopon",
+      "bank": "bvbank",
+      "stratum": "cashback",
+      "field": "interest_free_days",
+      "unit": "days",
+      "question": "The longest interest-free period (miễn lãi tối đa) of the credit card \"BVBank NAPAS shopON\" (BVBank), in days",
+      "site": "https://bvbank.net.vn/",
+      "answer": {
+        "value": 55,
+        "quote": "Miễn lãi lên đến 55 ngày",
+        "url": "https://bvbank.net.vn/card/the-tin-dung-napas-shopon/"
+      },
+      "shown": 55,
+      "verdict": "agree"
+    }
+  ],
+  "tiebreak_cost_usd": 0.3467
+}
