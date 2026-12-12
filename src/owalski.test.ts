@@ -107,6 +107,17 @@ test('image documents: only on the bank\'s own site, once each however the name 
     assert.deepEqual(imageUrls(fetched, undefined), []);
 });
 
+test('interest rates are asked in the period the card states them; business cards say so', () => {
+    const monthly = {...card('m'), interest_rate: {min: 3.99, max: 3.99, period: 'month'}};
+    const yearly = {...card('y'), interest_rate: {min: 33, max: 33, period: 'year'}};
+    assert.match(KINDS.interest_rate.ask(monthly, 'interest_rate', '%'), /per month/);
+    assert.match(KINDS.interest_rate.ask(yearly, 'interest_rate', '%'), /per year \(if/);
+    assert.match(KINDS.interest_rate.ask(card('x'), 'interest_rate', '%'), /per year \(if/); // no period: yearly, as before
+    assert.ok(!KINDS.interest_rate.ask(monthly, 'interest_rate', '%').includes('3.99'));
+    assert.match(KINDS['fees.annual'].ask({...card('b'), for_business: true}, 'fees.annual', 'VND'), /thẻ doanh nghiệp/);
+    assert.ok(!KINDS['fees.annual'].ask(card('p'), 'fees.annual', 'VND').includes('doanh nghiệp'));
+});
+
 test('groups: cards with cashback rules, and the rest; weighted overall by group size', () => {
     assert.equal(stratumOf(card('x')), 'cashback');
     assert.equal(stratumOf({...card('y'), cashback: null}), 'other');
