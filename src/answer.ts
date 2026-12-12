@@ -123,7 +123,7 @@ async function run(client: Anthropic, messages: Anthropic.MessageParam[], tools:
         return r;
     };
     let r: any;
-    for (let turn = 0; turn < 4; turn++) {
+    for (let turn = 0; turn < 6; turn++) {
         r = await call();
         if (r.stop_reason !== 'pause_turn') break;
         messages.push({role: 'assistant', content: r.content});
@@ -147,9 +147,11 @@ export async function answerCard(client: Anthropic, questions: {field: string; q
     : Promise<{answers: FieldAnswer[]; searches: number; fetched: string[]; cost_usd: number; raw: string; stops: string[]; images?: string[]}> {
     const list = (qs: typeof questions) => qs.map((q, i) => `${i + 1}. [${q.field}] ${q.question}`).join('\n');
     const shape = 'Reply with JSON only: {"answers": [{"field": "<the [tag] of the question>", "value": <number or null>, "quote": "<exact text>", "url": "<document>"}]}, one per question.';
+    // Every card used all 3 searches until 2026-12-12, and 18 of 44 "not found" were documents it didn't reach in time
+    // (Lotte's fee schedule PDF, MB Hi Biz's): 5 searches and 8 fetches, with turns to match in run().
     const tools: any[] = [
-        {type: 'web_search_20250305', name: 'web_search', max_uses: 3, blocked_domains: BLOCKED},
-        {type: 'web_fetch_20250910', name: 'web_fetch', max_uses: 5, blocked_domains: BLOCKED},
+        {type: 'web_search_20250305', name: 'web_search', max_uses: 5, blocked_domains: BLOCKED},
+        {type: 'web_fetch_20250910', name: 'web_fetch', max_uses: 8, blocked_domains: BLOCKED},
     ];
     const first = await run(client, [{role: 'user', content:
         `Check these facts about one card on the bank's own documents:\n${list(questions)}\n\nThe bank's website: ${site ?? '(unknown)'}\n\n${shape}`}], tools);
