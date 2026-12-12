@@ -18,7 +18,11 @@ const kindOf = (field: string) => field.startsWith('cashback.rules.') ? 'cashbac
 export function scorecard(runs: any[]) {
     const checks = runs.flatMap(r => r.checks.map((c: any) => ({...c, month: r.date.slice(0, 7)})));
     const real = checks.filter(c => !c.planted);
-    const planted = checks.filter(c => c.planted);
+    // Planted errors count only where Owalski found a value (week.ts plants only there since 2026-12-12). Earlier runs
+    // also planted on numbers it couldn't find: those can't be caught or missed, so they are only counted apart
+    // (planted_unanswered).
+    const plantedAll = checks.filter(c => c.planted);
+    const planted = plantedAll.filter(c => c.answer?.value != null);
     // Data accuracy: a real check counts when Owalski found the value; a "differ" counts against OpenWallet only when
     // the tiebreak says the bank's value is right.
     const judged = real.filter(c => c.verdict === 'agree' || (c.verdict === 'differ' && ['bank', 'openwallet'].includes(c.tiebreak?.winner)));
@@ -65,6 +69,7 @@ export function scorecard(runs: any[]) {
         },
         auditor: {
             planted: planted.length, planted_caught: caught.length, catch_rate: planted.length ? caught.length / planted.length : null,
+            planted_unanswered: plantedAll.length - planted.length,
             false_alarms: falseAlarms.length, real_checks: real.length,
             not_found: real.filter(c => c.verdict === 'not-found').length,
             not_found_rate: real.length ? real.filter(c => c.verdict === 'not-found').length / real.length : null,
@@ -123,6 +128,7 @@ function main() {
         '## Owalski itself',
         '',
         `- Planted errors caught: **${s.auditor.planted_caught} of ${s.auditor.planted}** (${pct(s.auditor.catch_rate)})`,
+        ...(s.auditor.planted_unanswered ? [`  (${s.auditor.planted_unanswered} more were planted before 2026-12-12 on numbers Owalski couldn't find; with no answer they can't be caught or missed, so they aren't counted)`] : []),
         `- False alarms (tiebreak sided with openwallet.vn): ${s.auditor.false_alarms}`,
         `- Not found on the bank's own pages: ${s.auditor.not_found} of ${s.auditor.real_checks} (${pct(s.auditor.not_found_rate)})`,
         `- Undecided: ${s.auditor.undecided}`,

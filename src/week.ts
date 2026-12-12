@@ -11,10 +11,25 @@ import Anthropic from '@anthropic-ai/sdk';
 import {answerCard, MODEL} from './answer.js';
 import {kindOf} from './fields.js';
 import {bankSite, cardIds, getCard} from './public.js';
-import {keyFields, rng, seedOf, stratumOf, type Stratum} from './sample.js';
+import {keyFields, rng, seedFor, stratumOf, type Stratum} from './sample.js';
 import {acquireLock, releaseLock, runner} from './run.js';
 
 export type Verdict = 'agree' | 'differ' | 'not-found';
+
+/** The trace of the day's k-th run: runs/<date>-week.json, then -week-2.json, ... Earlier traces are never overwritten. */
+export const runFile = (date: string, k: number) => `runs/${date}-week${k > 1 ? `-${k}` : ''}.json`;
+
+/**
+ * Which checks get a planted error: one a week, and a second one week in four (~5 a month), only among the numbers
+ * Owalski found. A planted error on a number it couldn't find can't be caught, so counting it as a miss measured the
+ * bank's pages, not Owalski (4 of the first 10 were). The answers are in before this runs, and the answering step
+ * never sees what openwallet.vn shows, so it still can't know which checks are planted.
+ */
+export function choosePlanted(answered: {key: string; value: number | null}[], r: () => number): Set<string> {
+    const candidates = answered.filter(a => a.value != null).map(a => a.key).sort();
+    const count = Math.min(candidates.length, 1 + (r() < 0.25 ? 1 : 0));
+    return new Set(candidates.sort(() => r() - 0.5).slice(0, count));
+}
 
 /** Equal within the unit's precision: VND and days exactly, percents to 0.001. */
 export function same(a: number, b: number, unit: string): boolean {
@@ -37,7 +52,12 @@ async function main() {
     const date = args.includes('--date') ? args[args.indexOf('--date') + 1] : new Date().toISOString().slice(0, 10);
     acquireLock('week');
     try {
-        const seed = seedOf(date);
+        // A second run on the same day (a manual re-run) gets its own file and its own seed, so it samples other cards
+        // (until 2026-12-12 it reused the date's seed and checked the same cards again). The first run's seed is the date.
+        let k = 1;
+        while (fs.existsSync(runFile(date, k))) k++;
+        const file = runFile(date, k);
+        const seed = seedFor(date, k);
         const ids = await cardIds();
         // Stratified sample: read cards through the public MCP in a random order (seeded) and keep each one until its
         // group's quota is filled. How many of each group were read tells the scorecard how big each group is.
@@ -59,14 +79,8 @@ async function main() {
             cards.push(card);
             picks.push({card: id, fields, stratum});
         }
-        // ~5 planted checks a month: one a week, and a second one week in four, on one key number each.
-        const plantR = rng(seed ^ 0x5eed);
-        const all = picks.flatMap(p => p.fields.map(f => `${p.card}|${f}`));
-        const plantCount = Math.min(all.length, 1 + (plantR() < 0.25 ? 1 : 0));
-        const planted = new Set([...all].sort(() => plantR() - 0.5).slice(0, plantCount));
-
         const client = new Anthropic();
-        const checks: any[] = [];
+        const answered: any[] = [];
         let cost = 0;
         for (const p of picks) {
             const card = cards.find(c => c.id === p.card)!;
@@ -78,27 +92,26 @@ async function main() {
             const site = await bankSite(card.bank.id);
             const a = await answerCard(client, qs.map(q => ({field: q.field, question: q.question})), site);
             cost += a.cost_usd;
-            qs.forEach((q, i) => {
-                const ans = a.answers.find(x => x.field === q.field)!;
-                const isPlanted = planted.has(`${p.card}|${q.field}`);
-                const shown = isPlanted ? plantedValue(q.shown.value, q.shown.unit, plantR) : q.shown.value;
-                const verdict: Verdict = ans.value == null ? 'not-found' : same(ans.value, shown, q.shown.unit) ? 'agree' : 'differ';
-                checks.push({card: p.card, card_url: card.url, bank: card.bank.id, stratum: p.stratum, field: q.field, unit: q.shown.unit, question: q.question, site,
-                    answer: {value: ans.value, quote: ans.quote, url: ans.url},
-                    // The card's one call (pages read, searches, cost, raw answer) is kept once, on its first check.
-                    ...(i === 0 && {call: {searches: a.searches, fetched: a.fetched, cost_usd: a.cost_usd, raw: a.raw}}),
-                    shown, ...(isPlanted && {planted: true, shown_real: q.shown.value}), verdict});
-                console.log(`${verdict.padEnd(9)} ${isPlanted ? '[planted] ' : ''}${p.card} ${q.field}: shown ${shown} ${q.shown.unit}, bank ${ans.value}`);
-            });
-            console.log(`  ${p.card}: ${qs.length} numbers, $${a.cost_usd}`);
+            qs.forEach((q, i) => answered.push({p, card, q, site, ans: a.answers.find(x => x.field === q.field)!,
+                // The card's one call (pages read, searches, cost, raw answer, why it stopped) is kept once, on its first check.
+                ...(i === 0 && {call: {searches: a.searches, fetched: a.fetched, cost_usd: a.cost_usd, raw: a.raw, stops: a.stops, ...(a.images && {images: a.images})}})}));
+            console.log(`  ${p.card}: ${qs.length} numbers, $${a.cost_usd}${a.images ? `, read ${a.images.length} image(s)` : ''}`);
         }
+        const plantR = rng(seed ^ 0x5eed);
+        const planted = choosePlanted(answered.map(x => ({key: `${x.p.card}|${x.q.field}`, value: x.ans.value})), plantR);
+        const checks = answered.map(({p, card, q, ans, site, call}) => {
+            const isPlanted = planted.has(`${p.card}|${q.field}`);
+            const shown = isPlanted ? plantedValue(q.shown.value, q.shown.unit, plantR) : q.shown.value;
+            const verdict: Verdict = ans.value == null ? 'not-found' : same(ans.value, shown, q.shown.unit) ? 'agree' : 'differ';
+            console.log(`${verdict.padEnd(9)} ${isPlanted ? '[planted] ' : ''}${p.card} ${q.field}: shown ${shown} ${q.shown.unit}, bank ${ans.value}`);
+            return {card: p.card, card_url: card.url, bank: card.bank.id, stratum: p.stratum, field: q.field, unit: q.shown.unit, question: q.question, site,
+                answer: {value: ans.value, quote: ans.quote, url: ans.url}, ...(call && {call}),
+                shown, ...(isPlanted && {planted: true, shown_real: q.shown.value}), verdict};
+        });
         const log = {date, at: new Date().toISOString(), task: 'week', bot: 'owalski', runner: runner(), model: MODEL, seed,
             sampling: 'stratified-cards', cards: picks.length, strata: {cashback: {quota: quota.cashback, scanned: scanned.cashback}, other: {quota: quota.other, scanned: scanned.other}},
             cost_usd: +cost.toFixed(4), checks};
         fs.mkdirSync('runs', {recursive: true});
-        // A second run on the same day (a manual re-run) gets its own file; earlier traces are never overwritten.
-        let file = `runs/${date}-week.json`;
-        for (let k = 2; fs.existsSync(file); k++) file = `runs/${date}-week-${k}.json`;
         fs.writeFileSync(file, JSON.stringify(log, null, 2) + '\n');
         console.log(`${file}: ${picks.length} cards, ${checks.length} checks, $${cost.toFixed(4)}`);
     } finally {

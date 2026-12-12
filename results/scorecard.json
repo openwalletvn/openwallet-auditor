@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T09:24:05.762Z",
+  "updated": "2026-12-12T15:04:41.391Z",
   "data": {
     "accuracy": 0.98125,
     "checked": 160,
@@ -87,9 +87,10 @@
     }
   },
   "auditor": {
-    "planted": 10,
+    "planted": 6,
     "planted_caught": 6,
-    "catch_rate": 0.6,
+    "catch_rate": 1,
+    "planted_unanswered": 4,
     "false_alarms": 5,
     "real_checks": 205,
     "not_found": 44,

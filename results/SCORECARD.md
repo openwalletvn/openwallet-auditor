@@ -1,6 +1,6 @@
 # Owalski scorecard
 
-Updated 2026-12-09 from 6 run(s).
+Updated 2026-12-12 from 6 run(s).
 
 ## OpenWallet's data
 
@@ -28,7 +28,8 @@ Weighted by group size: **97.6%**.
 
 ## Owalski itself
 
-- Planted errors caught: **6 of 10** (60.0%)
+- Planted errors caught: **6 of 6** (100.0%)
+  (4 more were planted before 2026-12-12 on numbers Owalski couldn't find; with no answer they can't be caught or missed, so they aren't counted)
 - False alarms (tiebreak sided with openwallet.vn): 5
 - Not found on the bank's own pages: 44 of 205 (21.5%)
 - Undecided: 1

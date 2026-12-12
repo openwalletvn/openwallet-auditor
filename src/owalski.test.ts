@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {KINDS} from './fields.js';
-import {pick, pickCards, rng, seedOf, stratumOf} from './sample.js';
+import {pick, pickCards, rng, seedFor, seedOf, stratumOf} from './sample.js';
 import {cardChecks, wilson, scorecard} from './scorecard.js';
-import {plantedValue, same} from './week.js';
+import {choosePlanted, plantedValue, runFile, same} from './week.js';
+import {imageUrls, onBankSite} from './answer.js';
 import {issueBody} from './report.js';
 
 const card = (id: string) => ({id, name: id, bank: {id: 'b', name: 'B'}, fees: {annual: {amount: 800000, type: 'currency'}, foreign: {amount: 2.27, type: 'rate'}},
@@ -73,6 +74,37 @@ test('whole-card sample: reproducible, every key number of each card', () => {
     assert.deepEqual(a, b);
     assert.equal(a.length, 5);
     assert.deepEqual([...a[0].fields].sort(), ['cashback.rules.0', 'fees.annual', 'fees.foreign', 'interest_rate']);
+});
+
+test('planted errors go only where Owalski found a value; a planted check with no answer is not a miss', () => {
+    const answered = [{key: 'a|fees.annual', value: 1}, {key: 'a|fees.foreign', value: null}, {key: 'b|fees.annual', value: null}];
+    for (let s = 0; s < 50; s++) assert.deepEqual([...choosePlanted(answered, rng(s))], ['a|fees.annual']);
+    assert.equal(choosePlanted([{key: 'x', value: null}], rng(1)).size, 0);
+    const run = {date: '2026-12-04', checks: [
+        {card: 'd', bank: 'b', field: 'fees.annual', verdict: 'differ', planted: true, shown: 9, shown_real: 5, answer: {value: 5}},
+        {card: 'e', bank: 'b', field: 'fees.late_payment', verdict: 'not-found', planted: true, shown: 4.5, shown_real: 5, answer: {value: null}},
+    ]};
+    const s = scorecard([run]);
+    assert.deepEqual([s.auditor.planted, s.auditor.planted_caught, s.auditor.catch_rate, s.auditor.planted_unanswered], [1, 1, 1, 1]);
+});
+
+test('a re-run the same day gets its own seed and file; the first run keeps the date', () => {
+    assert.equal(seedFor('2026-12-04', 1), seedOf('2026-12-04'));
+    assert.equal(seedFor('2026-12-04', 2), 2026120402);
+    assert.notEqual(seedFor('2026-12-04', 2), seedFor('2026-12-04', 3));
+    assert.deepEqual([runFile('2026-12-04', 1), runFile('2026-12-04', 2)], ['runs/2026-12-04-week.json', 'runs/2026-12-04-week-2.json']);
+});
+
+test('image documents: only on the bank\'s own site, once each however the name is encoded', () => {
+    const site = 'https://www.msb.com.vn/';
+    const fetched = ['https://www.msb.com.vn/khach-hang-ca-nhan/the/msb-visa-m-wave/',
+        'https://www.msb.com.vn/msb-website/MSB_Biểu-phí-thẻ-2026-1-scaled.png',
+        'https://www.msb.com.vn/msb-website/MSB_Bi%E1%BB%83u-ph%C3%AD-th%E1%BA%BB-2026-1-scaled.png',
+        'https://cdn.example.com/fees.png'];
+    assert.deepEqual(imageUrls(fetched, site), ['https://www.msb.com.vn/msb-website/MSB_Biểu-phí-thẻ-2026-1-scaled.png']);
+    assert.ok(onBankSite('https://static.msb.com.vn/a.png', site));
+    assert.ok(!onBankSite('https://msb.com.vn.evil.io/a.png', site));
+    assert.deepEqual(imageUrls(fetched, undefined), []);
 });
 
 test('groups: cards with cashback rules, and the rest; weighted overall by group size', () => {

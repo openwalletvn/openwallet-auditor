@@ -8,7 +8,7 @@ description: Run Owalski's audit by hand from this repo - the weekly sample, the
 1. Check nothing automatic is running: `gh run list --status in_progress`. If something is, wait. `src/run.ts` refuses to start anyway.
 2. Make sure `ANTHROPIC_API_KEY` is set (Owalski's own key). Never print it.
 3. Run the steps the workflow runs, in order:
-   - `npm run audit:week -- --n 25` (`--date YYYY-MM-DD` repeats a given week's sample, since the date is the seed)
+   - `npm run audit:week -- --cards 8` (`--date YYYY-MM-DD` uses that date's seed; a date that already has a run gets the next run's seed, date × 100 + run number, so it samples other cards)
    - `npm run audit:tiebreak`
    - `npm run audit:report` (files issues with `gh`; ask the owner first when running by hand)
    - `npm run audit:scorecard`

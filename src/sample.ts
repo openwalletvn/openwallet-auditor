@@ -19,6 +19,9 @@ export function rng(seed: number) {
 /** The seed of a run: the date (YYYY-MM-DD) as a number, written in the run log. */
 export const seedOf = (date: string) => Number(date.replaceAll('-', ''));
 
+/** The seed of the day's k-th run: the date for the first, then date × 100 + k (2026-12-04, run 2 → 2026120402). */
+export const seedFor = (date: string, k: number) => (k > 1 ? seedOf(date) * 100 + k : seedOf(date));
+
 /** Weighted pick of `n` (card, field) pairs from the cards given; at most one field per card. */
 export function pick(cards: any[], n: number, seed: number): Pick[] {
     const pool: {card: string; field: string; w: number}[] = [];
