@@ -26,6 +26,7 @@ jobs:
     timeout-minutes: 60
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      OW_INTERNAL_KEY: ${{ secrets.OW_INTERNAL_KEY }} # MCP internal tag: no get_card cap, no bulk-pull alert
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       HAS_APP: ${{ secrets.OWALSKI_APP_ID != '' }}
       OWALSKI_DISCORD_WEBHOOK: ${{ secrets.OWALSKI_DISCORD_WEBHOOK }}

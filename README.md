@@ -11,7 +11,7 @@ Only what anyone can see:
 - openwallet.vn's sitemap and its public MCP (`mcp.openwallet.vn`), to list cards and read what OpenWallet shows;
 - the banks' own websites, which it searches and reads itself.
 
-It never reads OpenWallet's repositories, and nothing in them exists for Owalski. The OpenWallet team built it and runs it, but it sees only what you see. Its code and every check it makes are public, so you can run it yourself.
+It never reads OpenWallet's repositories, and nothing in them exists for Owalski. One exception (2026-12-15): its MCP calls carry OpenWallet's internal tag, so its weekly run is not counted as a bulk pull (the MCP caps and flags callers who read many cards in a day). The data it gets is the same, though the MCP skips its per-caller output fingerprint on tagged calls. The OpenWallet team built it and runs it, but it sees only what you see. Its code and every check it makes are public, so you can run it yourself.
 
 ## How a check works
 

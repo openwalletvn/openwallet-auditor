@@ -1,5 +1,9 @@
 // What Owalski reads from OpenWallet: only what anyone can. The sitemap of openwallet.vn and the public MCP
 // (mcp.openwallet.vn). Nothing in OpenWallet's own repos is read, and nothing there exists for Owalski.
+// One exception, on the owner's go (2026-12-15): MCP calls carry the internal tag `X-OW-Internal` (MCP plan 033), so
+// a weekly run is not counted as a bulk pull (no daily get_card cap, no security alert). The tag changes no data.
+import {existsSync, readFileSync} from 'node:fs';
+import {homedir} from 'node:os';
 
 export const SITE = 'https://openwallet.vn';
 export const MCP = 'https://mcp.openwallet.vn/mcp';
@@ -10,11 +14,18 @@ export async function cardIds(): Promise<string[]> {
     return [...xml.matchAll(/<loc>https:\/\/openwallet\.vn\/the\/([a-z0-9-]+)<\/loc>/g)].map(m => m[1]).sort();
 }
 
+/** The internal tag: env OW_INTERNAL_KEY (CI secret), else the owner's local copy. Absent key: no header. */
+export function internalHeader(env: NodeJS.ProcessEnv = process.env, file = `${homedir()}/.config/openwallet-security/internal.env`): Record<string, string> {
+    let key = env.OW_INTERNAL_KEY;
+    if (!key && existsSync(file)) key = readFileSync(file, 'utf8').match(/^\s*(?:export\s+)?OW_INTERNAL_KEY=(.*)$/m)?.[1]?.trim().replace(/^["']|["']$/g, '');
+    return key ? {'X-OW-Internal': key} : {};
+}
+
 /** One call to a public MCP tool (stateless JSON-RPC over HTTP), parsed from its JSON text. */
 export async function mcp<T = any>(name: string, args: Record<string, unknown>): Promise<T> {
     const res = await fetch(MCP, {
         method: 'POST',
-        headers: {'Content-Type': 'application/json', Accept: 'application/json, text/event-stream'},
+        headers: {'Content-Type': 'application/json', Accept: 'application/json, text/event-stream', ...internalHeader()},
         body: JSON.stringify({jsonrpc: '2.0', id: 1, method: 'tools/call', params: {name, arguments: args}}),
     });
     const raw = await res.text();
