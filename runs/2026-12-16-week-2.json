@@ -1,0 +1,182 @@
+{
+  "date": "2026-12-16",
+  "at": "2026-12-16T12:13:41.761Z",
+  "task": "week",
+  "bot": "owalski",
+  "runner": "actions",
+  "model": "claude-haiku-5-5",
+  "seed": 2026121602,
+  "sampling": "stratified-cards",
+  "cards": 1,
+  "strata": {
+    "cashback": {
+      "quota": 1,
+      "scanned": 1
+    },
+    "other": {
+      "quota": 0,
+      "scanned": 0
+    }
+  },
+  "cost_usd": 0.0412,
+  "checks": [
+    {
+      "card": "vib-super-card",
+      "card_url": "https://openwallet.vn/the/vib-super-card",
+      "bank": "vib",
+      "stratum": "cashback",
+      "field": "fees.annual",
+      "unit": "VND",
+      "question": "The annual fee (phí thường niên) of the main card (thẻ chính) of the card \"VIB Super Card\" (VIB), in VND",
+      "site": "http://vib.com.vn/",
+      "answer": {
+        "value": 999000,
+        "quote": "Phí thường niên thẻ chính · 999.000 VNĐ",
+        "url": "https://www.vib.com.vn/vn/the-tin-dung/vib-supercard/bieu-phi-va-dieu-kien"
+      },
+      "call": {
+        "searches": 3,
+        "fetched": [],
+        "cost_usd": 0.04123,
+        "raw": "```json\n{\"answers\": [\n{\"field\": \"fees.annual\", \"value\": 999000, \"quote\": \"Phí thường niên thẻ chính · 999.000 VNĐ\", \"url\": \"https://www.vib.com.vn/vn/the-tin-dung/vib-supercard/bieu-phi-va-dieu-kien\"},\n{\"field\": \"fees.foreign\", \"value\": 3, \"quote\": \"Phí quản lý giao dịch ngoại tệ (không thu VAT) · 3% (tối thiểu: 10.000 VNĐ)\", \"url\": \"https://www.vib.com.vn/vn/the-tin-dung/vib-supercard/bieu-phi-va-dieu-kien\"},\n{\"field\": \"fees.cash_advance\", \"value\": 4, \"quote\": \"Phí ứng/rút tiền mặt · 4% (tối thiểu: 100.000 VNĐ)\", \"url\": \"https://www.vib.com.vn/vn/the-tin-dung/vib-supercard/bieu-phi-va-dieu-kien\"},\n{\"field\": \"fees.late_payment\", \"value\": 4, \"quote\": \"Phí chậm thanh toán (không thu VAT) · 4%/số tiền chậm thanh toán (tối thiểu: 200.000 VNĐ, tối đa: 2.000.000 VNĐ)\", \"url\": \"https://www.vib.com.vn/vn/the-tin-dung/vib-supercard/bieu-phi-va-dieu-kien\"},\n{\"field\": \"fees.issuance\", \"value\": 0, \"quote\": \"Phí phát hành · Miễn phí\", \"url\": \"https://www.vib.com.vn/vn/the-tin-dung/vib-supercard/bieu-phi-va-dieu-kien\"},\n{\"field\": \"fees.annual_supplementary\", \"value\": 499000, \"quote\": \"Phí thường niên thẻ phụ · 499.000 VNĐ\", \"url\": \"https://www.vib.com.vn/vn/the-tin-dung/vib-supercard/bieu-phi-va-dieu-kien\"},\n{\"field\": \"interest_free_days\", \"value\": 55, \"quote\": \"Lãi suất áp dụng cho các giao dịch mua sắm · Miễn lãi lên đến 55 ngày\", \"url\": \"https://www.vib.com.vn/vn/the-tin-dung/vib-supercard/bieu-phi-va-dieu-kien\"},\n{\"field\": \"cashback.rules.5\", \"value\": 0.1, \"quote\": \"Nhận số Điểm thưởng bằng 0.1% nhân (x) giá trị Giao dịch chi tiêu còn lại không thuộc Nhóm Danh Mục Chi Tiêu đã đăng ký\", \"url\": \"https://www.vib.com.vn/vn/the-tin-dung/vib-supercard/chuong-trinh-diem-thuong\"}\n]}\n```",
+        "stops": [
+          "end_turn"
+        ]
+      },
+      "shown": 999000,
+      "verdict": "agree"
+    },
+    {
+      "card": "vib-super-card",
+      "card_url": "https://openwallet.vn/the/vib-super-card",
+      "bank": "vib",
+      "stratum": "cashback",
+      "field": "fees.foreign",
+      "unit": "%",
+      "question": "The fee on a transaction in a foreign currency (phí giao dịch ngoại tệ / phí xử lý giao dịch nước ngoài) of the card \"VIB Super Card\" (VIB), as a percent",
+      "site": "http://vib.com.vn/",
+      "answer": {
+        "value": 3,
+        "quote": "Phí quản lý giao dịch ngoại tệ (không thu VAT) · 3% (tối thiểu: 10.000 VNĐ)",
+        "url": "https://www.vib.com.vn/vn/the-tin-dung/vib-supercard/bieu-phi-va-dieu-kien"
+      },
+      "shown": 3,
+      "verdict": "agree"
+    },
+    {
+      "card": "vib-super-card",
+      "card_url": "https://openwallet.vn/the/vib-super-card",
+      "bank": "vib",
+      "stratum": "cashback",
+      "field": "fees.cash_advance",
+      "unit": "%",
+      "question": "The cash advance / cash withdrawal fee (phí rút tiền mặt / ứng tiền mặt) of the card \"VIB Super Card\" (VIB), as a percent",
+      "site": "http://vib.com.vn/",
+      "answer": {
+        "value": 4,
+        "quote": "Phí ứng/rút tiền mặt · 4% (tối thiểu: 100.000 VNĐ)",
+        "url": "https://www.vib.com.vn/vn/the-tin-dung/vib-supercard/bieu-phi-va-dieu-kien"
+      },
+      "shown": 3.5,
+      "planted": true,
+      "shown_real": 4,
+      "verdict": "differ",
+      "tiebreak": {
+        "winner": "bank",
+        "planted": true
+      }
+    },
+    {
+      "card": "vib-super-card",
+      "card_url": "https://openwallet.vn/the/vib-super-card",
+      "bank": "vib",
+      "stratum": "cashback",
+      "field": "fees.late_payment",
+      "unit": "%",
+      "question": "The late payment fee (phí chậm thanh toán) of the card \"VIB Super Card\" (VIB), as a percent",
+      "site": "http://vib.com.vn/",
+      "answer": {
+        "value": 4,
+        "quote": "Phí chậm thanh toán (không thu VAT) · 4%/số tiền chậm thanh toán (tối thiểu: 200.000 VNĐ, tối đa: 2.000.000 VNĐ)",
+        "url": "https://www.vib.com.vn/vn/the-tin-dung/vib-supercard/bieu-phi-va-dieu-kien"
+      },
+      "shown": 4.5,
+      "planted": true,
+      "shown_real": 4,
+      "verdict": "differ",
+      "tiebreak": {
+        "winner": "bank",
+        "planted": true
+      }
+    },
+    {
+      "card": "vib-super-card",
+      "card_url": "https://openwallet.vn/the/vib-super-card",
+      "bank": "vib",
+      "stratum": "cashback",
+      "field": "fees.issuance",
+      "unit": "VND",
+      "question": "The issuance fee (phí phát hành) of the main card of the card \"VIB Super Card\" (VIB), in VND",
+      "site": "http://vib.com.vn/",
+      "answer": {
+        "value": 0,
+        "quote": "Phí phát hành · Miễn phí",
+        "url": "https://www.vib.com.vn/vn/the-tin-dung/vib-supercard/bieu-phi-va-dieu-kien"
+      },
+      "shown": 0,
+      "verdict": "agree"
+    },
+    {
+      "card": "vib-super-card",
+      "card_url": "https://openwallet.vn/the/vib-super-card",
+      "bank": "vib",
+      "stratum": "cashback",
+      "field": "fees.annual_supplementary",
+      "unit": "VND",
+      "question": "The annual fee of a supplementary card (thẻ phụ) of the card \"VIB Super Card\" (VIB), in VND",
+      "site": "http://vib.com.vn/",
+      "answer": {
+        "value": 499000,
+        "quote": "Phí thường niên thẻ phụ · 499.000 VNĐ",
+        "url": "https://www.vib.com.vn/vn/the-tin-dung/vib-supercard/bieu-phi-va-dieu-kien"
+      },
+      "shown": 499000,
+      "verdict": "agree"
+    },
+    {
+      "card": "vib-super-card",
+      "card_url": "https://openwallet.vn/the/vib-super-card",
+      "bank": "vib",
+      "stratum": "cashback",
+      "field": "interest_free_days",
+      "unit": "days",
+      "question": "The longest interest-free period (miễn lãi tối đa) of the credit card \"VIB Super Card\" (VIB), in days",
+      "site": "http://vib.com.vn/",
+      "answer": {
+        "value": 55,
+        "quote": "Lãi suất áp dụng cho các giao dịch mua sắm · Miễn lãi lên đến 55 ngày",
+        "url": "https://www.vib.com.vn/vn/the-tin-dung/vib-supercard/bieu-phi-va-dieu-kien"
+      },
+      "shown": 55,
+      "verdict": "agree"
+    },
+    {
+      "card": "vib-super-card",
+      "card_url": "https://openwallet.vn/the/vib-super-card",
+      "bank": "vib",
+      "stratum": "cashback",
+      "field": "cashback.rules.5",
+      "unit": "%",
+      "question": "The cashback rate (hoàn tiền) of the card \"VIB Super Card\" (VIB) on everyday spending, any category, as a percent",
+      "site": "http://vib.com.vn/",
+      "answer": {
+        "value": 0.1,
+        "quote": "Nhận số Điểm thưởng bằng 0.1% nhân (x) giá trị Giao dịch chi tiêu còn lại không thuộc Nhóm Danh Mục Chi Tiêu đã đăng ký",
+        "url": "https://www.vib.com.vn/vn/the-tin-dung/vib-supercard/chuong-trinh-diem-thuong"
+      },
+      "shown": 0.1,
+      "verdict": "agree"
+    }
+  ],
+  "tiebreak_cost_usd": 0
+}

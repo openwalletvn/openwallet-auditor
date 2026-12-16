@@ -361,6 +361,78 @@
     "trace": "https://github.com/openwalletvn/openwallet-auditor/blob/main/runs/2026-12-16-week.json"
   },
   {
+    "card": "vib-super-card",
+    "field": "fees.annual",
+    "date": "2026-12-16",
+    "result": "match",
+    "stratum": "cashback",
+    "unit": "VND",
+    "shown": 999000,
+    "bank_value": 999000,
+    "source_url": "https://www.vib.com.vn/vn/the-tin-dung/vib-supercard/bieu-phi-va-dieu-kien",
+    "trace": "https://github.com/openwalletvn/openwallet-auditor/blob/main/runs/2026-12-16-week-2.json"
+  },
+  {
+    "card": "vib-super-card",
+    "field": "fees.foreign",
+    "date": "2026-12-16",
+    "result": "match",
+    "stratum": "cashback",
+    "unit": "%",
+    "shown": 3,
+    "bank_value": 3,
+    "source_url": "https://www.vib.com.vn/vn/the-tin-dung/vib-supercard/bieu-phi-va-dieu-kien",
+    "trace": "https://github.com/openwalletvn/openwallet-auditor/blob/main/runs/2026-12-16-week-2.json"
+  },
+  {
+    "card": "vib-super-card",
+    "field": "fees.issuance",
+    "date": "2026-12-16",
+    "result": "match",
+    "stratum": "cashback",
+    "unit": "VND",
+    "shown": 0,
+    "bank_value": 0,
+    "source_url": "https://www.vib.com.vn/vn/the-tin-dung/vib-supercard/bieu-phi-va-dieu-kien",
+    "trace": "https://github.com/openwalletvn/openwallet-auditor/blob/main/runs/2026-12-16-week-2.json"
+  },
+  {
+    "card": "vib-super-card",
+    "field": "fees.annual_supplementary",
+    "date": "2026-12-16",
+    "result": "match",
+    "stratum": "cashback",
+    "unit": "VND",
+    "shown": 499000,
+    "bank_value": 499000,
+    "source_url": "https://www.vib.com.vn/vn/the-tin-dung/vib-supercard/bieu-phi-va-dieu-kien",
+    "trace": "https://github.com/openwalletvn/openwallet-auditor/blob/main/runs/2026-12-16-week-2.json"
+  },
+  {
+    "card": "vib-super-card",
+    "field": "interest_free_days",
+    "date": "2026-12-16",
+    "result": "match",
+    "stratum": "cashback",
+    "unit": "days",
+    "shown": 55,
+    "bank_value": 55,
+    "source_url": "https://www.vib.com.vn/vn/the-tin-dung/vib-supercard/bieu-phi-va-dieu-kien",
+    "trace": "https://github.com/openwalletvn/openwallet-auditor/blob/main/runs/2026-12-16-week-2.json"
+  },
+  {
+    "card": "vib-super-card",
+    "field": "cashback.rules.5",
+    "date": "2026-12-16",
+    "result": "match",
+    "stratum": "cashback",
+    "unit": "%",
+    "shown": 0.1,
+    "bank_value": 0.1,
+    "source_url": "https://www.vib.com.vn/vn/the-tin-dung/vib-supercard/chuong-trinh-diem-thuong",
+    "trace": "https://github.com/openwalletvn/openwallet-auditor/blob/main/runs/2026-12-16-week-2.json"
+  },
+  {
     "card": "vietcombank-visa-business-debit",
     "field": "fees.annual",
     "date": "2026-12-16",

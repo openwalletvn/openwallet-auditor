@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-16T10:59:18.416Z",
+  "updated": "2026-12-16T12:13:42.902Z",
   "data": {
-    "accuracy": 0.9744897959183674,
-    "checked": 196,
+    "accuracy": 0.9752475247524752,
+    "checked": 202,
     "wrong": 5,
     "margin_95": {
-      "low": 0.9416815457725644,
-      "high": 0.9890555980453394
+      "low": 0.9433739812974352,
+      "high": 0.9893820796737193
     },
-    "weighted_accuracy": 0.9632175547069164,
+    "weighted_accuracy": 0.9636950914252571,
     "strata": {
       "all": {
         "checked": 19,
@@ -28,47 +28,47 @@
           "low": 0.8575121280614056,
           "high": 0.9882519706294303
         },
-        "share": 0.7037037037037037
+        "share": 0.6951219512195121
       },
       "cashback": {
-        "checked": 130,
-        "correct": 127,
-        "accuracy": 0.9769230769230769,
+        "checked": 136,
+        "correct": 133,
+        "accuracy": 0.9779411764705882,
         "margin_95": {
-          "low": 0.9343469804875119,
-          "high": 0.9921213223421016
+          "low": 0.9371530197753909,
+          "high": 0.9924702110800913
         },
-        "share": 0.2962962962962963
+        "share": 0.3048780487804878
       }
     },
     "by_kind": {
       "fees.annual": {
-        "checked": 36,
-        "correct": 35
+        "checked": 37,
+        "correct": 36
       },
       "fees.foreign": {
-        "checked": 31,
-        "correct": 27
+        "checked": 32,
+        "correct": 28
       },
       "fees.issuance": {
-        "checked": 28,
-        "correct": 28
+        "checked": 29,
+        "correct": 29
       },
       "fees.cash_advance": {
         "checked": 22,
         "correct": 22
       },
       "fees.annual_supplementary": {
-        "checked": 14,
-        "correct": 14
+        "checked": 15,
+        "correct": 15
       },
       "interest_free_days": {
-        "checked": 19,
-        "correct": 19
+        "checked": 20,
+        "correct": 20
       },
       "cashback": {
-        "checked": 9,
-        "correct": 9
+        "checked": 10,
+        "correct": 10
       },
       "fees.late_payment": {
         "checked": 22,
@@ -81,24 +81,24 @@
     },
     "by_month": {
       "2026-12": {
-        "checked": 196,
-        "correct": 191
+        "checked": 202,
+        "correct": 197
       }
     }
   },
   "auditor": {
-    "planted": 7,
-    "planted_caught": 7,
+    "planted": 9,
+    "planted_caught": 9,
     "catch_rate": 1,
     "planted_unanswered": 4,
     "false_alarms": 9,
-    "real_checks": 246,
+    "real_checks": 252,
     "not_found": 49,
-    "not_found_rate": 0.1991869918699187,
+    "not_found_rate": 0.19444444444444445,
     "undecided": 1,
-    "cards_covered": 42,
+    "cards_covered": 43,
     "banks_covered": 27,
-    "cost_usd": 5.2497,
-    "runs": 7
+    "cost_usd": 5.2909,
+    "runs": 8
   }
 }
