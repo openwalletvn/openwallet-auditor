@@ -61,6 +61,19 @@ jobs:
         run: |
           npm run audit:scorecard
           cat results/SCORECARD.md >> "$GITHUB_STEP_SUMMARY"
+      # One Discord message every week, findings or not: silence then always means the audit did not run.
+      - name: Weekly message on Discord
+        if: success()
+        run: |
+          [ -n "$OWALSKI_DISCORD_WEBHOOK" ] || exit 0
+          npm run -s audit:message > /tmp/discord.json
+          curl -sS -X POST -H 'Content-Type: application/json' "$OWALSKI_DISCORD_WEBHOOK" -d @/tmp/discord.json >/dev/null || true
+      - name: Tell Discord the audit failed
+        if: failure()
+        run: |
+          [ -n "$OWALSKI_DISCORD_WEBHOOK" ] || exit 0
+          curl -sS -X POST -H 'Content-Type: application/json' "$OWALSKI_DISCORD_WEBHOOK" \
+            -d "{\"content\": \"Owalski's weekly audit failed: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}\", \"allowed_mentions\": {\"parse\": []}}" >/dev/null || true
       - name: Commit the traces and the scorecard
         if: always()
         run: |

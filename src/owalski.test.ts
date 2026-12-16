@@ -130,3 +130,16 @@ test('groups: cards with cashback rules, and the rest; weighted overall by group
     assert.equal(s.data.strata.other.accuracy, 1);
     assert.equal(s.data.weighted_accuracy, 0.75); // other cards are 3 of 4
 });
+
+test('weekly Discord message: a quiet week says so, filed findings are listed', async () => {
+    const {weeklyMessage} = await import('./weekly-message.js');
+    const c = (card: string, verdict: string, extra = {}) => ({card, field: 'fees.annual', verdict, ...extra});
+    const quiet = weeklyMessage({date: '2026-12-16', checks: [c('a', 'agree'), c('a', 'not-found'), c('b', 'differ', {planted: true})]}, {data: {accuracy: 0.981, checked: 160}});
+    assert.match(quiet, /2 numbers checked/);
+    assert.match(quiet, /Planted errors caught: 1 of 1/);
+    assert.match(quiet, /No finding filed/);
+    assert.match(quiet, /98\.1%/);
+    const filed = weeklyMessage({date: '2026-12-16', checks: [c('x', 'differ', {reported: {url: 'https://github.com/o/r/issues/9'}})]}, null);
+    assert.match(filed, /Findings filed \(1\)/);
+    assert.match(filed, /issues\/9/);
+});
