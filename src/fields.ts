@@ -50,7 +50,7 @@ function feeKind(key: string, words: string, weight: number): FieldKind {
 
 export const KINDS: Record<string, FieldKind> = {
     'fees.annual': feeKind('annual', 'The annual fee (phí thường niên) of the main card (thẻ chính)', 3),
-    'fees.foreign': feeKind('foreign', 'The fee on a transaction in a foreign currency (phí giao dịch ngoại tệ / phí xử lý giao dịch nước ngoài)', 2),
+    'fees.foreign': feeKind('foreign', 'The total fee on a purchase in a foreign currency, every percentage fee added up (phí xử lý giao dịch ngoại tệ + phí chuyển đổi ngoại tệ / phí chênh lệch tỷ giá)', 2),
     'fees.cash_advance': feeKind('cash_advance', 'The cash advance / cash withdrawal fee (phí rút tiền mặt / ứng tiền mặt)', 1),
     'fees.late_payment': feeKind('late_payment', 'The late payment fee (phí chậm thanh toán)', 1),
     'fees.issuance': feeKind('issuance', 'The issuance fee (phí phát hành) of the main card', 1),

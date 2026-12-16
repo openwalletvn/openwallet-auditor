@@ -32,6 +32,7 @@ When the bank's own documents disagree, Owalski counts them in this order (the a
 1. The fee schedule ("biểu phí") wins over the card page.
 2. When a fee depends on the customer group (for example priority customers "KHUT" against everyone else), the fee is the standard customer's.
 3. A promotion or a waiver condition ("miễn phí năm đầu", fee refunded after some spending) doesn't change the fee itself.
+4. The foreign-currency transaction fee is the total of every percentage fee the bank charges on a purchase in a foreign currency (for example "phí xử lý giao dịch ngoại tệ" + "phí chênh lệch tỷ giá"), before VAT. Added on 2026-12-16 after three false alarms ([#3](https://github.com/openwalletvn/openwallet-auditor/issues/3), [#10](https://github.com/openwalletvn/openwallet-auditor/issues/10), [#11](https://github.com/openwalletvn/openwallet-auditor/issues/11)) each read only one of the two fees.
 
 These were added on 2026-12-01, after Owalski's first two findings ([#1](https://github.com/openwalletvn/openwallet-auditor/issues/1), [#2](https://github.com/openwalletvn/openwallet-auditor/issues/2)) trusted a card page's "Miễn phí thường niên" over the fee schedule's "KHUT: Miễn phí | KH khác: 200.000 VND/năm". Both were decided again under these criteria; the earlier decision stays in the trace.
 
