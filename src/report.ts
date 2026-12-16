@@ -49,7 +49,9 @@ function main() {
         console.log(`filed ${url}`);
         if (discord) {
             fetch(discord, {method: 'POST', headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify({content: `Owalski: ${title} ${url}`, allowed_mentions: {parse: []}})}).catch(() => {});
+                body: JSON.stringify({content: `Owalski: ${title} ${url}`, allowed_mentions: {parse: []}})})
+                .then(r => { if (!r.ok) console.log(`::warning::Discord webhook refused the message (${r.status})`); })
+                .catch(e => console.log(`::warning::Discord webhook failed: ${e.message}`));
         }
     }
     fs.writeFileSync(file, JSON.stringify(run, null, 2) + '\n');
