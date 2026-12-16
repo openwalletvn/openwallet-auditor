@@ -8,6 +8,7 @@
     "audit:tiebreak": "tsx src/tiebreak.ts",
     "audit:report": "tsx src/report.ts",
     "audit:scorecard": "tsx src/scorecard.ts",
+    "audit:message": "tsx src/weekly-message.ts",
     "test": "tsx --test src/*.test.ts"
   },
   "dependencies": {
