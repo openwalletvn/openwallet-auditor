@@ -48,7 +48,7 @@ jobs:
       - run: npm test
       - name: Label for findings
         run: |
-          gh label create de-xuat-sua --color D93F0B --description "Owalski's finding - openwallet.vn differs from the bank's page" 2>/dev/null || true
+          gh label create de-xuat-sua --color D93F0B --description "Owalski's finding - openwallet.vn differs from the bank's page" 2>/dev/null || echo "::warning::Discord webhook (OWALSKI_DISCORD_WEBHOOK) refused the message"
       - name: Weekly sample, blind answers, compare
         run: npm run audit:week -- --cards "${{ inputs.cards || '8' }}"
       - name: Tiebreak the disagreements
@@ -67,13 +67,13 @@ jobs:
         run: |
           [ -n "$OWALSKI_DISCORD_WEBHOOK" ] || exit 0
           npm run -s audit:message > /tmp/discord.json
-          curl -sS -X POST -H 'Content-Type: application/json' "$OWALSKI_DISCORD_WEBHOOK" -d @/tmp/discord.json >/dev/null || true
+          curl -fsS -X POST -H 'Content-Type: application/json' "$OWALSKI_DISCORD_WEBHOOK" -d @/tmp/discord.json >/dev/null || echo "::warning::Discord webhook (OWALSKI_DISCORD_WEBHOOK) refused the message"
       - name: Tell Discord the audit failed
         if: failure()
         run: |
           [ -n "$OWALSKI_DISCORD_WEBHOOK" ] || exit 0
-          curl -sS -X POST -H 'Content-Type: application/json' "$OWALSKI_DISCORD_WEBHOOK" \
-            -d "{\"content\": \"Owalski's weekly audit failed: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}\", \"allowed_mentions\": {\"parse\": []}}" >/dev/null || true
+          curl -fsS -X POST -H 'Content-Type: application/json' "$OWALSKI_DISCORD_WEBHOOK" \
+            -d "{\"content\": \"Owalski's weekly audit failed: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}\", \"allowed_mentions\": {\"parse\": []}}" >/dev/null || echo "::warning::Discord webhook (OWALSKI_DISCORD_WEBHOOK) refused the message"
       - name: Commit the traces and the scorecard
         if: always()
         run: |
