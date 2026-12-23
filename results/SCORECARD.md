@@ -1,37 +1,37 @@
 # Owalski scorecard
 
-Updated 2026-12-16 from 8 run(s).
+Updated 2026-12-23 from 9 run(s).
 
 ## OpenWallet's data
 
-Accuracy of what openwallet.vn shows: **97.5%** (n=202, 95% margin 94.3%–98.9%), 5 wrong.
+Accuracy of what openwallet.vn shows: **97.1%** (n=242, 95% margin 94.2%–98.6%), 7 wrong.
 
-Weighted by group size: **96.4%**.
+Weighted by group size: **96.6%**.
 
 | Group | Checked | Correct | Accuracy (95% margin) |
 |---|---|---|---|
 | before groups | 19 | 19 | 100.0% (83.2%–100.0%) |
-| other cards | 47 | 45 | 95.7% (85.8%–98.8%) |
-| cards with cashback | 136 | 133 | 97.8% (93.7%–99.2%) |
+| other cards | 57 | 55 | 96.5% (88.1%–99.0%) |
+| cards with cashback | 166 | 161 | 97.0% (93.1%–98.7%) |
 
 | Fact | Checked | Correct |
 |---|---|---|
-| fees.annual | 37 | 36 |
-| fees.foreign | 32 | 28 |
-| fees.issuance | 29 | 29 |
-| fees.cash_advance | 22 | 22 |
-| fees.annual_supplementary | 15 | 15 |
-| interest_free_days | 20 | 20 |
-| cashback | 10 | 10 |
-| fees.late_payment | 22 | 22 |
-| interest_rate | 15 | 15 |
+| fees.annual | 45 | 43 |
+| fees.foreign | 35 | 31 |
+| fees.issuance | 34 | 34 |
+| fees.cash_advance | 27 | 27 |
+| fees.annual_supplementary | 18 | 17 |
+| interest_free_days | 25 | 25 |
+| cashback | 14 | 14 |
+| fees.late_payment | 27 | 27 |
+| interest_rate | 17 | 17 |
 
 ## Owalski itself
 
-- Planted errors caught: **9 of 9** (100.0%)
+- Planted errors caught: **11 of 11** (100.0%)
   (4 more were planted before 2026-12-12 on numbers Owalski couldn't find; with no answer they can't be caught or missed, so they aren't counted)
-- False alarms (tiebreak sided with openwallet.vn): 9
-- Not found on the bank's own pages: 49 of 252 (19.4%)
+- False alarms (tiebreak sided with openwallet.vn): 12
+- Not found on the bank's own pages: 54 of 297 (18.2%)
 - Undecided: 1
-- Coverage: 43 cards, 27 banks
-- Cost: $5.2909
+- Coverage: 50 cards, 32 banks
+- Cost: $6.6154
